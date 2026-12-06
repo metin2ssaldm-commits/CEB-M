@@ -85,25 +85,17 @@
 
     @keyframes syncAlertBlink {
       0%, 100% {
-        background: rgba(220, 38, 38, 0.18);
+        background: rgba(220, 38, 38, 0.2);
         border-color: #ef4444;
         color: #fecaca;
         box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55);
       }
       50% {
-        background: rgba(185, 28, 28, 0.42);
+        background: rgba(185, 28, 28, 0.46);
         border-color: #f87171;
         color: #ffffff;
         box-shadow: 0 0 16px 3px rgba(239, 68, 68, 0.45);
       }
-    }
-
-    body:not([data-mode="dark"]) .cloud-bar.sync-error {
-      animation: syncAlertBlinkLight 1.05s infinite ease-in-out;
-    }
-
-    body[data-mode="dark"] .cloud-bar.sync-error {
-      animation: syncAlertBlink 1.05s infinite ease-in-out;
     }
 
     @keyframes syncAlertBlinkLight {
@@ -111,17 +103,25 @@
         background: #fee2e2;
         border-color: #ef4444;
         color: #991b1b;
-        box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4);
+        box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.42);
       }
       50% {
         background: #fca5a5;
         border-color: #dc2626;
         color: #7f1d1d;
-        box-shadow: 0 0 14px 3px rgba(220, 38, 38, 0.35);
+        box-shadow: 0 0 14px 3px rgba(220, 38, 38, 0.36);
       }
     }
 
-    .cloud-bar.sync-error .cloud-timestamps {
+    body:not([data-mode="dark"]) .cloud-bar.sync-blink {
+      animation: syncAlertBlinkLight 1.05s infinite ease-in-out;
+    }
+
+    body[data-mode="dark"] .cloud-bar.sync-blink {
+      animation: syncAlertBlink 1.05s infinite ease-in-out;
+    }
+
+    .cloud-bar.sync-blink .cloud-timestamps {
       color: inherit;
       opacity: 0.92;
     }
@@ -1107,7 +1107,6 @@
       border-color: #2563eb;
     }
 
-    /* MASAÜSTÜ PARA SAÇAN YEŞİL KALIN PUNTOLU ÇÖP ADAM */
     #moneyStickmanStage {
       display: none;
       position: fixed;
@@ -1900,19 +1899,12 @@
     <div id="moneyStickmanStage" aria-hidden="true">
       <div id="stickmanRunner">
         <svg viewBox="0 0 80 96" width="68" height="84" xmlns="http://www.w3.org/2000/svg">
-          <!-- Kafa -->
           <circle cx="40" cy="15" r="9.5" fill="none" stroke="#10b981" stroke-width="5.5" />
-          <!-- Gövde -->
           <line x1="40" y1="24.5" x2="40" y2="55" stroke="#10b981" stroke-width="6" stroke-linecap="round" />
-          <!-- Sol Kol (para saçan el) -->
           <line x1="40" y1="33" x2="17" y2="22" stroke="#10b981" stroke-width="5.5" stroke-linecap="round" />
-          <!-- Sağ Kol -->
           <line x1="40" y1="33" x2="63" y2="44" stroke="#10b981" stroke-width="5.5" stroke-linecap="round" />
-          <!-- Sol Bacak -->
           <line x1="40" y1="55" x2="22" y2="85" stroke="#10b981" stroke-width="6" stroke-linecap="round" />
-          <!-- Sağ Bacak -->
           <line x1="40" y1="55" x2="58" y2="85" stroke="#10b981" stroke-width="6" stroke-linecap="round" />
-          <!-- Para Simgesi (₺) -->
           <text x="4" y="18" fill="#059669" font-size="16" font-weight="900" font-family="Plus Jakarta Sans, sans-serif">₺</text>
         </svg>
       </div>
@@ -2545,17 +2537,18 @@
       setUnlocked(false);
     }
 
-    function setCloudStatus(msg, isError = false) {
+    function setCloudStatus(msg, isError = false, isPendingDrive = false) {
       syncFailedState = Boolean(isError);
+      const shouldBlink = Boolean(isError || isPendingDrive);
       const el = document.getElementById('cloudStatusText');
       const bar = document.getElementById('cloudBar');
       const syncBtn = document.getElementById('syncNowBtn');
       if (el) el.textContent = msg;
       if (bar) {
-        bar.classList.toggle('sync-error', syncFailedState);
+        bar.classList.toggle('sync-blink', shouldBlink);
       }
       if (syncBtn) {
-        syncBtn.style.color = syncFailedState ? 'currentColor' : 'var(--primary)';
+        syncBtn.style.color = shouldBlink ? 'currentColor' : 'var(--primary)';
       }
     }
 
@@ -2564,13 +2557,22 @@
       if (sub) sub.textContent = DISPLAY_OWNER_NAME;
 
       if (syncFailedState) {
-        setCloudStatus('Yedekleme yapılamadı — Drive bağlantısını kontrol edin', true);
+        setCloudStatus('Yedekleme yapılamadı — Drive bağlantısını kontrol edin', true, false);
       } else if (googleAccessToken) {
-        setCloudStatus(hasUnsavedDriveChanges ? `${DISPLAY_OWNER_NAME} (Otomatik yedekleniyor...)` : `${DISPLAY_OWNER_NAME} bağlı`, false);
+        setCloudStatus(
+          hasUnsavedDriveChanges ? `${DISPLAY_OWNER_NAME} (Otomatik yedekleniyor...)` : `${DISPLAY_OWNER_NAME} bağlı`,
+          false,
+          hasUnsavedDriveChanges
+        );
       } else if (isAuthorizedToday()) {
-        setCloudStatus(hasUnsavedDriveChanges ? `${DISPLAY_OWNER_NAME} — Yerel kaydedildi (Drive yedeği bekliyor)` : `${DISPLAY_OWNER_NAME} — Bugün onaylandı`, false);
+        const pending = Boolean(hasUnsavedDriveChanges);
+        setCloudStatus(
+          pending ? `${DISPLAY_OWNER_NAME} — Yerel kaydedildi (Drive yedeği bekliyor)` : `${DISPLAY_OWNER_NAME} — Bugün onaylandı`,
+          false,
+          pending
+        );
       } else {
-        setCloudStatus('Yerel veriler hazır', false);
+        setCloudStatus('Yerel veriler hazır', false, false);
       }
       updateTimestampsUi();
     }
@@ -2655,15 +2657,15 @@
 
     async function pullFromGoogleDrive(showAlert = false) {
       if (!googleAccessToken) {
-        setCloudStatus('Yedekleme / indirme yapılamadı — Google oturumu kapalı', true);
+        setCloudStatus('Yedekleme / indirme yapılamadı — Google oturumu kapalı', true, false);
         if (showAlert) connectGoogleDrive();
         return;
       }
       try {
-        setCloudStatus('Google Drive verileri kontrol ediliyor...', false);
+        setCloudStatus('Google Drive verileri kontrol ediliyor...', false, false);
         const file = await findDriveBackupFile();
         if (!file) {
-          setCloudStatus(`${DISPLAY_OWNER_NAME} bağlı — ilk yedek oluşturuluyor...`, false);
+          setCloudStatus(`${DISPLAY_OWNER_NAME} bağlı — ilk yedek oluşturuluyor...`, false, false);
           await syncDriveNow(false);
           return;
         }
@@ -2690,19 +2692,19 @@
         }
       } catch (err) {
         console.error(err);
-        setCloudStatus('Yedekleme yapılamadı — Drive yükleme hatası', true);
+        setCloudStatus('Yedekleme yapılamadı — Drive yükleme hatası', true, false);
         if (showAlert) alert('Drive yükleme hatası: ' + err.message);
       }
     }
 
     async function syncDriveNow(showAlert = false) {
       if (!googleAccessToken) {
-        setCloudStatus('Yedekleme yapılamadı — Google oturumu açık değil', true);
+        setCloudStatus('Yedekleme yapılamadı — Google oturumu açık değil', true, false);
         if (showAlert) connectGoogleDrive();
         return false;
       }
       try {
-        setCloudStatus('Google Drive\'a kaydediliyor...', false);
+        setCloudStatus('Google Drive\'a kaydediliyor...', false, false);
         const nowIso = new Date().toISOString();
         state.lastDriveBackupAt = nowIso;
         if (!state.lastLocalSaveAt) state.lastLocalSaveAt = nowIso;
@@ -2748,12 +2750,12 @@
         hasUnsavedDriveChanges = false;
         syncFailedState = false;
         updateGoogleUi();
-        setCloudStatus('Drive\'a kaydedildi', false);
+        setCloudStatus('Drive\'a kaydedildi', false, false);
         if (showAlert) alert('Veriler Google Drive\'a kaydedildi!');
         return true;
       } catch (err) {
         console.error(err);
-        setCloudStatus('Yedekleme yapılamadı — Drive kayıt hatası', true);
+        setCloudStatus('Yedekleme yapılamadı — Drive kayıt hatası', true, false);
         if (showAlert) alert('Drive kayıt hatası: ' + err.message);
         return false;
       }
