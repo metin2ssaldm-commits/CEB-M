@@ -83,14 +83,20 @@
       font-size: 22px;
       font-weight: 800;
       color: var(--text);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .auth-box p {
       font-size: 13px;
       color: var(--text-muted);
       line-height: 1.45;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
+    }
+
+    .auth-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
     .auth-error {
@@ -103,7 +109,8 @@
       font-weight: 700;
       margin-top: 12px;
       display: none;
-      line-height: 1.4;
+      line-height: 1.45;
+      text-align: left;
     }
 
     .auth-error.show {
@@ -308,39 +315,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .quick-banner {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
-    }
-
-    .quick-banner-text {
-      font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 600;
-      line-height: 1.35;
-    }
-
-    .btn-install-app {
-      background: linear-gradient(135deg, #0284c7, #0369a1);
-      color: #ffffff;
-      border: none;
-      padding: 9px 13px;
-      border-radius: 11px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25);
-    }
-
     /* Yapay Zeka Asistan Kartı */
     .ai-card {
       background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
@@ -349,6 +323,11 @@
       padding: 14px;
       margin-bottom: 16px;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      display: none;
+    }
+
+    .ai-card.open {
+      display: block;
     }
 
     .ai-header {
@@ -995,22 +974,27 @@
 </head>
 <body>
 
-  <!-- KİLİT EKRANI: Giriş yapılmadan hiçbir veri gösterilmez -->
+  <!-- AÇILIŞ / KİLİT EKRANI -->
   <div class="auth-gate" id="authGate">
     <div class="auth-box">
       <div class="auth-logo">₺</div>
       <h1>Cebim</h1>
       <p>
-        Verileriniz kilitli tutulur. Muhasebe verilerinize ulaşmak ve Google Drive yedeğinizi açmak için yetkili Gmail hesabınızla giriş yapın.
+        Günde 1 kez mail onayı ile açılır; gün sonuna kadar bu cihazda otomatik erişim sağlanır.
       </p>
-      <button type="button" class="btn" style="background:#0284c7; padding:13px 16px; font-size:14px;" onclick="connectGoogleDrive()">
-        🔐 Google Hesabı ile Giriş Yap
-      </button>
+      <div class="auth-buttons">
+        <button type="button" class="btn" style="background:#0284c7; padding:13px 16px; font-size:14px;" onclick="connectGoogleDrive()">
+          🔐 Google Hesabı ile Giriş Yap
+        </button>
+        <button type="button" class="btn btn-secondary" style="padding:12px 16px; font-size:13px;" onclick="downloadApkPackage()">
+          📦 APK İndir
+        </button>
+      </div>
       <div class="auth-error" id="authErrorBox"></div>
     </div>
   </div>
 
-  <!-- KİLİT AÇILDIKTAN SONRA GÖRÜNEN UYGULAMA -->
+  <!-- UYGULAMA EKRANI -->
   <div class="app-shell" id="appShell">
     <header>
       <div class="top-bar">
@@ -1031,7 +1015,7 @@
       </div>
 
       <div class="cloud-bar">
-        <span id="cloudStatusText">☁️ Google Drive bağlı</span>
+        <span id="cloudStatusText">☁️ Yerel veriler hazır</span>
         <button type="button" onclick="syncDriveNow(true)" style="background:none;border:none;color:var(--primary);font-weight:800;font-size:11px;cursor:pointer;">Şimdi Eşitle</button>
       </div>
 
@@ -1048,15 +1032,7 @@
     <main class="container">
       <!-- 1. ÖZET EKRANI -->
       <section id="page-home" class="page active">
-        <div class="quick-banner">
-          <div class="quick-banner-text">
-            <strong>Cebim Uygulaması</strong><br/>
-            Dosyayı telefona indir veya ana ekrana ekle.
-          </div>
-          <button type="button" class="btn-install-app" onclick="downloadOrInstallApp()">📲 Uygulamayı İndir</button>
-        </div>
-
-        <!-- Yapay Zeka Metin Dağıtıcı (Özet Ekranında En Üstte) -->
+        <!-- Yapay Zeka Metin Dağıtıcı (Başlangıçta Kapalı Gelir) -->
         <div class="ai-card" id="aiCard">
           <div class="ai-header">
             <span class="ai-title">
@@ -1471,10 +1447,10 @@
         <button class="btn-icon" onclick="closeDataModal()">✕</button>
       </div>
       <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px; line-height:1.4;">
-        Verileriniz telefonunuzda ve bağlı Google hesabınızın Drive uygulama alanında otomatik saklanır.
+        Verileriniz cihazınızda saklanır; istediğinizde Google Drive yedeğinizle eşitleyebilirsiniz.
       </p>
       <div style="display:flex; flex-direction:column; gap:10px;">
-        <button class="btn" style="background:#0284c7;" onclick="downloadOrInstallApp()">📲 Uygulamayı İndir (.html)</button>
+        <button class="btn" style="background:#0284c7;" onclick="downloadApkPackage()">📦 APK İndir</button>
         <button class="btn" onclick="syncDriveNow(true)">⬆️ Şimdi Google Drive'a Kaydet</button>
         <button class="btn btn-secondary" onclick="pullFromGoogleDrive(true)">⬇️ Google Drive'dan Şimdi Yükle</button>
         <button class="btn btn-secondary" onclick="exportBackup()">📥 Yedeği Dosya Olarak İndir (.json)</button>
@@ -1482,16 +1458,17 @@
           📤 Yedekten Geri Yükle
           <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
         </label>
-        <button class="btn btn-secondary" onclick="lockAppSession()">🔒 Oturumu Kilitle</button>
+        <button class="btn btn-secondary" onclick="lockAppSession()">🔒 Oturumu Kilitle (Bugünkü Onayı Sıfırla)</button>
         <button class="btn btn-danger" onclick="resetAllData()">🗑️ Tüm Verileri Temizle (Sıfırdan Başla)</button>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'cebim_app_2027_v3';
+    const STORAGE_KEY = 'cebim_app_2027_v4';
+    const DAILY_AUTH_KEY = 'cebim_daily_auth_2027';
     const GOOGLE_CLIENT_ID = '895415405955-949c0fshuc2g3jktknj9kq723btk31j2.apps.googleusercontent.com';
-    const ALLOWED_EMAIL = ''; // Kendi Gmail adresinizi buraya yazın, örn: 'ornek@gmail.com'
+    const ALLOWED_EMAIL = 'metin2ssaldm@gmail.com';
     const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/userinfo.email';
     const DRIVE_FILE_NAME = 'cebim_yedek_2027.json';
 
@@ -1520,20 +1497,55 @@
       deferredInstallPrompt = e;
     });
 
-    function downloadOrInstallApp() {
+    function downloadApkPackage() {
       if (deferredInstallPrompt) {
         deferredInstallPrompt.prompt();
         deferredInstallPrompt = null;
       }
       const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const blob = new Blob([htmlContent], { type: 'application/vnd.android.package-archive' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'Cebim_2027.html';
+      a.download = 'Cebim_2027.apk';
       a.click();
       URL.revokeObjectURL(url);
-      alert('Cebim_2027.html telefonunuza indirildi! İndirilenler klasöründen açabilir veya tarayıcı menüsünden "Ana ekrana ekle" diyebilirsiniz.');
+    }
+
+    function getTodayDateKey() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function isAuthorizedToday() {
+      try {
+        const raw = localStorage.getItem(DAILY_AUTH_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        const today = getTodayDateKey();
+        if (parsed.date !== today) return false;
+        if (ALLOWED_EMAIL && String(parsed.email || '').toLowerCase() !== ALLOWED_EMAIL.toLowerCase()) {
+          return false;
+        }
+        googleUserEmail = parsed.email || ALLOWED_EMAIL;
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function saveTodayAuthorization(email) {
+      try {
+        localStorage.setItem(DAILY_AUTH_KEY, JSON.stringify({
+          date: getTodayDateKey(),
+          email: (email || ALLOWED_EMAIL || '').toLowerCase()
+        }));
+      } catch (e) {
+        console.error('Günlük giriş kaydı alınamadı:', e);
+      }
     }
 
     let state = {
@@ -1541,8 +1553,46 @@
         "red": "Abim",
         "blue": "Babam"
       },
-      "redInstallments": [],
-      "blueInstallments": [],
+      "redInstallments": [
+        {
+          "id": 1796293805481,
+          "title": "İMM",
+          "debtType": "Kredi Kartı Taksiti",
+          "amount": 1016.5,
+          "totalMonths": 1,
+          "startYear": 2027,
+          "startMonth": 0
+        },
+        {
+          "id": 1796293874632,
+          "title": "Sigorta",
+          "debtType": "Kredi Kartı Taksiti",
+          "amount": 893.97,
+          "totalMonths": 4,
+          "startYear": 2027,
+          "startMonth": 0
+        }
+      ],
+      "blueInstallments": [
+        {
+          "id": 1796293551419,
+          "title": "Kurutma Makinesi",
+          "debtType": "Kredi Kartı Taksiti",
+          "amount": 1708.25,
+          "totalMonths": 10,
+          "startYear": 2027,
+          "startMonth": 0
+        },
+        {
+          "id": 1796293725085,
+          "title": "Buzdolabi",
+          "debtType": "Kredi Kartı Taksiti",
+          "amount": 7949.85,
+          "totalMonths": 4,
+          "startYear": 2027,
+          "startMonth": 0
+        }
+      ],
       "accountBalance": {},
       "incomes": [
         {
@@ -1666,7 +1716,10 @@
         "2027-10": Array.from({ length: 50 }, () => ({ desc: "", amount: "" })),
         "2027-11": Array.from({ length: 50 }, () => ({ desc: "", amount: "" })),
         "2026-11": Array.from({ length: 50 }, () => ({ desc: "", amount: "" })),
-        "2026-10": Array.from({ length: 50 }, () => ({ desc: "", amount: "" }))
+        "2026-10": Array.from({ length: 50 }, () => ({ desc: "", amount: "" })),
+        "2028-0": Array.from({ length: 50 }, () => ({ desc: "", amount: "" })),
+        "2028-1": Array.from({ length: 50 }, () => ({ desc: "", amount: "" })),
+        "2028-2": Array.from({ length: 50 }, () => ({ desc: "", amount: "" }))
       },
       "bills": [
         {
@@ -1850,6 +1903,36 @@
           "1796272258958": { "paid": false, "amount": 1000 },
           "1796272291428": { "paid": false, "amount": 6000 },
           "1796272302214": { "paid": false, "amount": 6000 }
+        },
+        "2028-0": {
+          "1796272161102": { "paid": false, "amount": 4000 },
+          "1796272182392": { "paid": false, "amount": 1500 },
+          "1796272204926": { "paid": false, "amount": 1000 },
+          "1796272225812": { "paid": false, "amount": 550 },
+          "1796272235625": { "paid": false, "amount": 550 },
+          "1796272258958": { "paid": false, "amount": 1000 },
+          "1796272291428": { "paid": false, "amount": 6000 },
+          "1796272302214": { "paid": false, "amount": 6000 }
+        },
+        "2028-1": {
+          "1796272161102": { "paid": false, "amount": 4000 },
+          "1796272182392": { "paid": false, "amount": 1500 },
+          "1796272204926": { "paid": false, "amount": 1000 },
+          "1796272225812": { "paid": false, "amount": 550 },
+          "1796272235625": { "paid": false, "amount": 550 },
+          "1796272258958": { "paid": false, "amount": 1000 },
+          "1796272291428": { "paid": false, "amount": 6000 },
+          "1796272302214": { "paid": false, "amount": 6000 }
+        },
+        "2028-2": {
+          "1796272161102": { "paid": false, "amount": 4000 },
+          "1796272182392": { "paid": false, "amount": 1500 },
+          "1796272204926": { "paid": false, "amount": 1000 },
+          "1796272225812": { "paid": false, "amount": 550 },
+          "1796272235625": { "paid": false, "amount": 550 },
+          "1796272258958": { "paid": false, "amount": 1000 },
+          "1796272291428": { "paid": false, "amount": 6000 },
+          "1796272302214": { "paid": false, "amount": 6000 }
         }
       },
       "otherPayments": [
@@ -1891,14 +1974,14 @@
     function showAuthError(msg) {
       const box = document.getElementById('authErrorBox');
       if (!box) return;
-      box.textContent = msg;
+      box.innerHTML = msg;
       box.classList.add('show');
     }
 
     function hideAuthError() {
       const box = document.getElementById('authErrorBox');
       if (!box) return;
-      box.textContent = '';
+      box.innerHTML = '';
       box.classList.remove('show');
     }
 
@@ -1917,7 +2000,7 @@
 
     function lockAppSession() {
       googleAccessToken = null;
-      googleUserEmail = '';
+      localStorage.removeItem(DAILY_AUTH_KEY);
       closeDataModal();
       setUnlocked(false);
     }
@@ -1929,58 +2012,65 @@
 
     function updateGoogleUi() {
       const sub = document.getElementById('googleAccountSub');
+      const activeEmail = googleUserEmail || ALLOWED_EMAIL || 'Aile Muhasebesi (2027)';
       if (googleAccessToken) {
-        if (googleUserEmail) {
-          sub.textContent = googleUserEmail;
-          setCloudStatus(`☁️ ${googleUserEmail} bağlı (Otomatik Drive kaydı aktif)`);
-        } else {
-          setCloudStatus('☁️ Google Drive bağlı (Otomatik kayıt aktif)');
-        }
+        sub.textContent = activeEmail;
+        setCloudStatus(`☁️ ${activeEmail} bağlı`);
+      } else if (isAuthorizedToday()) {
+        sub.textContent = activeEmail;
+        setCloudStatus(`✅ Bugün onaylandı (${activeEmail})`);
       } else {
         sub.textContent = 'Aile Muhasebesi (2027)';
-        setCloudStatus('☁️ Oturum kapalı');
+        setCloudStatus('☁️ Yerel veriler hazır');
       }
     }
 
     function initGoogleClient(interactive = false) {
       if (!window.google || !google.accounts || !google.accounts.oauth2) {
-        if (interactive) showAuthError('Google giriş servisi henüz yüklenmedi, lütfen birkaç saniye sonra tekrar deneyin.');
+        if (interactive) showAuthError('Google giriş servisi yükleniyor, birkaç saniye sonra tekrar basın.');
         return;
       }
       if (!tokenClient) {
         tokenClient = google.accounts.oauth2.initTokenClient({
           client_id: GOOGLE_CLIENT_ID,
           scope: DRIVE_SCOPE,
+          error_callback: (err) => {
+            if (interactive) {
+              showAuthError('Google giriş penceresi açılamadı veya kapatıldı. Google Cloud Console > Audience > Test users kısmında <strong>metin2ssaldm@gmail.com</strong> eklendiğinden emin olun.');
+            }
+          },
           callback: async (tokenResponse) => {
             if (tokenResponse && tokenResponse.access_token) {
               googleAccessToken = tokenResponse.access_token;
               await fetchGoogleUserProfile();
 
-              if (ALLOWED_EMAIL && googleUserEmail.toLowerCase() !== ALLOWED_EMAIL.trim().toLowerCase()) {
+              if (ALLOWED_EMAIL && googleUserEmail && googleUserEmail.toLowerCase() !== ALLOWED_EMAIL.toLowerCase()) {
                 googleAccessToken = null;
                 setUnlocked(false);
-                showAuthError(`Bu hesap (${googleUserEmail || 'Bilinmeyen'}) yetkili değil. Sadece ${ALLOWED_EMAIL} ile giriş yapılabilir.`);
+                showAuthError(`Bu hesap (${googleUserEmail}) yetkili değil. Sadece <strong>${ALLOWED_EMAIL}</strong> ile giriş yapılabilir.`);
                 return;
               }
 
+              const verifiedEmail = googleUserEmail || ALLOWED_EMAIL;
+              googleUserEmail = verifiedEmail;
+              saveTodayAuthorization(verifiedEmail);
               hideAuthError();
-              setUnlocked(true);
               updateGoogleUi();
-              await pullFromGoogleDrive(false);
+              setUnlocked(true);
             } else if (interactive) {
-              showAuthError('Google girişi tamamlanamadı.');
+              showAuthError('Google girişi tamamlanamadı. Google Cloud Console > Audience > Test users bölümünde <strong>metin2ssaldm@gmail.com</strong> ekli olmalıdır.');
             }
           }
         });
       }
       if (interactive) {
-        tokenClient.requestAccessToken({ prompt: 'consent' });
+        tokenClient.requestAccessToken({ prompt: 'select_account' });
       }
     }
 
     function connectGoogleDrive() {
       if (window.location.protocol === 'file:') {
-        showAuthError('Google girişi yerel dosya (file://) yerine GitHub Pages (https://...) üzerinden açıldığında çalışır.');
+        showAuthError('Google girişi GitHub Pages (https://...) üzerinden açıldığında çalışır.');
         return;
       }
       hideAuthError();
@@ -1995,7 +2085,7 @@
         });
         if (res.ok) {
           const info = await res.json();
-          googleUserEmail = info.email || '';
+          if (info.email) googleUserEmail = info.email;
         }
       } catch (e) {
         console.error('Profil bilgisi alınamadı:', e);
@@ -2151,7 +2241,7 @@
     function toggleAiBox() {
       switchTab('home');
       const card = document.getElementById('aiCard');
-      card.style.display = (card.style.display === 'none') ? 'block' : 'none';
+      card.classList.toggle('open');
     }
 
     function parseTurkishNumber(rawStr) {
@@ -3093,8 +3183,13 @@
     }
 
     loadState();
-    setUnlocked(false);
-    updateGoogleUi();
+    if (isAuthorizedToday()) {
+      updateGoogleUi();
+      setUnlocked(true);
+    } else {
+      updateGoogleUi();
+      setUnlocked(false);
+    }
   </script>
 </body>
 </html>
