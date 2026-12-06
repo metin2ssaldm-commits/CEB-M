@@ -165,8 +165,8 @@
       margin-bottom: 10px;
       font-size: 11.5px;
       font-weight: 800;
-      cursor: pointer;
       text-align: center;
+      pointer-events: none;
       transition: transform 0.14s ease;
     }
 
@@ -180,10 +180,6 @@
 
     body[data-mode="dark"] .new-drive-backup-bar.visible {
       animation: newBackupBlinkDark 1.05s infinite ease-in-out;
-    }
-
-    .new-drive-backup-bar:active {
-      transform: scale(0.98);
     }
 
     .auth-gate {
@@ -208,8 +204,8 @@
     }
 
     .auth-logo {
-      width: 64px;
-      height: 64px;
+      width: 68px;
+      height: 68px;
       border-radius: 18px;
       background: #ffffff;
       border: 1px solid var(--border);
@@ -294,25 +290,15 @@
 
     .top-bar {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
+      gap: 10px;
       margin-bottom: 10px;
-      gap: 6px;
-      flex-wrap: nowrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-      flex: 1 1 auto;
     }
 
     .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
       background: #ffffff;
       border: 1px solid var(--border);
       display: flex;
@@ -320,7 +306,22 @@
       justify-content: center;
       overflow: hidden;
       flex-shrink: 0;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.07);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    .brand-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+      width: 100%;
     }
 
     .brand-title {
@@ -330,7 +331,7 @@
 
     .brand-title h1 {
       font-family: var(--font-display);
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 800;
       letter-spacing: 0.1em;
       line-height: 1.15;
@@ -338,21 +339,33 @@
       white-space: nowrap;
     }
 
-    .brand-title span {
+    .brand-owner-name {
       font-family: var(--font-display);
-      font-size: 10.5px;
+      font-size: 11.5px;
       color: var(--text-muted);
       font-weight: 700;
       letter-spacing: 0.02em;
       display: block;
+      margin-top: 2px;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    }
+
+    .brand-last-update {
+      font-family: var(--font-display);
+      font-size: 10px;
+      color: var(--text-muted);
+      font-weight: 600;
+      opacity: 0.88;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 3px;
+      white-space: nowrap;
     }
 
     .header-actions {
       display: flex;
-      gap: 4px;
+      gap: 5px;
       flex-shrink: 0;
       align-items: center;
     }
@@ -361,12 +374,16 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 6px 8px;
+      padding: 0 9px;
+      height: 32px;
       border-radius: 9px;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       transition: transform 0.14s ease, background-color 0.18s ease;
     }
 
@@ -378,15 +395,16 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 6px 8px;
+      width: 32px;
+      height: 32px;
+      padding: 0;
       border-radius: 9px;
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 15px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 3px;
-      white-space: nowrap;
+      justify-content: center;
+      flex-shrink: 0;
       transition: transform 0.14s ease, background-color 0.18s ease;
     }
 
@@ -398,14 +416,16 @@
       background: linear-gradient(135deg, #0f172a, #1e293b);
       border: 1px solid #334155;
       color: #ffffff;
-      padding: 6px 8px;
+      padding: 0 9px;
+      height: 32px;
       border-radius: 9px;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      justify-content: center;
+      gap: 4px;
       white-space: nowrap;
       transition: transform 0.14s ease;
     }
@@ -1240,34 +1260,44 @@
       }
 
       .top-bar {
-        gap: 10px;
-      }
-
-      .brand {
-        gap: 10px;
+        gap: 14px;
       }
 
       .brand-icon {
-        width: 42px;
-        height: 42px;
+        width: 56px;
+        height: 56px;
+        border-radius: 15px;
       }
 
       .brand-title h1 {
-        font-size: 19px;
+        font-size: 20px;
         letter-spacing: 0.12em;
       }
 
-      .brand-title span {
-        font-size: 12px;
+      .brand-owner-name {
+        font-size: 13px;
+      }
+
+      .brand-last-update {
+        font-size: 11px;
+        gap: 12px;
       }
 
       .header-actions {
         gap: 8px;
       }
 
-      .btn-data, .btn-mode-toggle, .btn-ai-toggle {
-        padding: 10px 14px;
+      .btn-data, .btn-ai-toggle {
+        padding: 0 14px;
+        height: 38px;
         font-size: 13px;
+        border-radius: 12px;
+      }
+
+      .btn-mode-toggle {
+        width: 38px;
+        height: 38px;
+        font-size: 17px;
         border-radius: 12px;
       }
 
@@ -1496,43 +1526,45 @@
     <header>
       <div class="header-inner">
         <div class="top-bar">
-          <div class="brand">
-            <div class="brand-icon">
-              <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="CEBİM Logosu">
-                <defs>
-                  <linearGradient id="cGradHdr" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#10b981"/>
-                    <stop offset="55%" stop-color="#059669"/>
-                    <stop offset="100%" stop-color="#047857"/>
-                  </linearGradient>
-                  <radialGradient id="starGlowHdr" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#ffffff"/>
-                    <stop offset="40%" stop-color="#6ee7b7"/>
-                    <stop offset="100%" stop-color="#059669"/>
-                  </radialGradient>
-                </defs>
-                <path d="M92 28 A42 42 0 1 0 92 92" fill="none" stroke="url(#cGradHdr)" stroke-width="18" stroke-linecap="round"/>
-                <path d="M78 18 A42 42 0 0 0 22 46" fill="none" stroke="#a7f3d0" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
-                <path d="M24 76 A42 42 0 0 0 76 102" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
-                <polygon points="60,34 66,51 84,48 71,60 84,72 66,69 60,86 54,69 36,72 49,60 36,48 54,51" fill="url(#starGlowHdr)"/>
-                <circle cx="60" cy="60" r="6" fill="#ffffff"/>
-              </svg>
-            </div>
-            <div class="brand-title">
-              <h1>CEBİM</h1>
-              <span id="googleAccountSub">Metin ALSAÇ</span>
-            </div>
+          <div class="brand-icon">
+            <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="CEBİM Logosu">
+              <defs>
+                <linearGradient id="cGradHdr" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#10b981"/>
+                  <stop offset="55%" stop-color="#059669"/>
+                  <stop offset="100%" stop-color="#047857"/>
+                </linearGradient>
+                <radialGradient id="starGlowHdr" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="40%" stop-color="#6ee7b7"/>
+                  <stop offset="100%" stop-color="#059669"/>
+                </radialGradient>
+              </defs>
+              <path d="M92 28 A42 42 0 1 0 92 92" fill="none" stroke="url(#cGradHdr)" stroke-width="18" stroke-linecap="round"/>
+              <path d="M78 18 A42 42 0 0 0 22 46" fill="none" stroke="#a7f3d0" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+              <path d="M24 76 A42 42 0 0 0 76 102" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+              <polygon points="60,34 66,51 84,48 71,60 84,72 66,69 60,86 54,69 36,72 49,60 36,48 54,51" fill="url(#starGlowHdr)"/>
+              <circle cx="60" cy="60" r="6" fill="#ffffff"/>
+            </svg>
           </div>
-          <div class="header-actions">
-            <button type="button" class="btn-ai-toggle" onclick="toggleAiBox()">
-              <span class="ai-spark-badge">✦</span>
-              <span>AI</span>
-            </button>
-            <button type="button" class="btn-mode-toggle" id="modeToggleBtn" onclick="cycleColorMode()" title="Açık / Koyu Mod">
-              <span id="modeToggleIcon">🌙</span>
-              <span id="modeToggleText">Koyu</span>
-            </button>
-            <button type="button" class="btn-data" onclick="openDataModal()">⚙️ Yedek</button>
+          <div class="brand-content">
+            <div class="brand-top-row">
+              <div class="brand-title">
+                <h1>CEBİM</h1>
+                <span class="brand-owner-name" id="googleAccountSub">Metin ALSAÇ</span>
+              </div>
+              <div class="header-actions">
+                <button type="button" class="btn-ai-toggle" onclick="toggleAiBox()">
+                  <span class="ai-spark-badge">✦</span>
+                  <span>AI</span>
+                </button>
+                <button type="button" class="btn-mode-toggle" id="modeToggleBtn" onclick="cycleColorMode()" title="Açık / Koyu Mod" aria-label="Açık / Koyu Mod">
+                  <span id="modeToggleIcon">🌙</span>
+                </button>
+                <button type="button" class="btn-data" onclick="openDataModal()">⚙️ Yedek</button>
+              </div>
+            </div>
+            <div class="brand-last-update" id="headerLastUpdateSub">—</div>
           </div>
         </div>
 
@@ -1544,9 +1576,9 @@
           <button type="button" id="syncNowBtn" onclick="syncDriveNow(true)" style="background:none;border:none;color:var(--primary);font-weight:800;font-size:11px;cursor:pointer;flex-shrink:0;">Şimdi Eşitle</button>
         </div>
 
-        <button type="button" class="new-drive-backup-bar" id="newDriveBackupBar" onclick="applyLatestDriveBackupFromBar()">
-          <span id="newDriveBackupText">🟢 Drive'da yeni yedek var — Son sürümü yüklemek için tıkla</span>
-        </button>
+        <div class="new-drive-backup-bar" id="newDriveBackupBar" aria-live="polite">
+          <span id="newDriveBackupText">🟢 Drive'da yeni yedek algılandı — Son sürüm otomatik yükleniyor...</span>
+        </div>
 
         <div class="month-selector">
           <button type="button" class="month-btn" onclick="changeMonth(-1)">‹</button>
@@ -2378,6 +2410,7 @@
     let deferredInstallPrompt = null;
     let hasUnsavedDriveChanges = false;
     let isBackingUpNow = false;
+    let isAutoPullingDrive = false;
     let syncFailedState = false;
     let hasNewerDriveBackup = false;
     let latestRemoteBackupStamp = '';
@@ -2408,21 +2441,13 @@
       const txt = document.getElementById('newDriveBackupText');
       if (!bar || !txt) return;
 
-      if (hasNewerDriveBackup && googleAccessToken) {
+      if ((hasNewerDriveBackup || isAutoPullingDrive) && googleAccessToken) {
         const stampText = latestRemoteBackupStamp ? ` (${formatDateTimeTr(latestRemoteBackupStamp)})` : '';
-        txt.textContent = `🟢 Drive'da yeni yedek var${stampText} — Son sürümü yüklemek için tıkla`;
+        txt.textContent = `🟢 Drive'da yeni yedek algılandı${stampText} — Son sürüm otomatik yükleniyor...`;
         bar.classList.add('visible');
       } else {
         bar.classList.remove('visible');
       }
-    }
-
-    async function applyLatestDriveBackupFromBar() {
-      if (!googleAccessToken) {
-        connectGoogleDrive();
-        return;
-      }
-      await pullFromGoogleDrive(true);
     }
 
     function resolveEffectiveDarkMode() {
@@ -2441,22 +2466,18 @@
       }
 
       const iconEl = document.getElementById('modeToggleIcon');
-      const textEl = document.getElementById('modeToggleText');
       const btnEl = document.getElementById('modeToggleBtn');
       const mode = (state && state.colorMode) || 'auto';
 
-      if (iconEl && textEl && btnEl) {
+      if (iconEl && btnEl) {
         if (mode === 'auto') {
           iconEl.textContent = isDark ? '🌓' : '🌗';
-          textEl.textContent = isDark ? 'Oto (Koyu)' : 'Oto (Açık)';
           btnEl.title = 'Mod: Otomatik (Cihaz sistemine göre) — Tıklayarak Koyu/Açık seçin';
         } else if (isDark) {
           iconEl.textContent = '☀️';
-          textEl.textContent = 'Açık';
           btnEl.title = 'Şu an Koyu Mod aktif — Açık Moda geçmek için tıklayın';
         } else {
           iconEl.textContent = '🌙';
-          textEl.textContent = 'Koyu';
           btnEl.title = 'Şu an Açık Mod aktif — Koyu Moda geçmek için tıklayın';
         }
       }
@@ -2486,20 +2507,57 @@
       if (!isoOrDate) return '—';
       const d = isoOrDate instanceof Date ? isoOrDate : new Date(isoOrDate);
       if (isNaN(d.getTime())) return '—';
-      return d.toLocaleString('tr-TR', {
+      const datePart = d.toLocaleDateString('tr-TR', {
         day: '2-digit',
         month: '2-digit',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit'
+        year: 'numeric'
       });
+      const timePart = d.toLocaleTimeString('tr-TR', {
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+      return `${datePart}   ${timePart}`;
+    }
+
+    function formatDateAndTimeParts(isoOrDate) {
+      if (!isoOrDate) return { date: '—', time: '' };
+      const d = isoOrDate instanceof Date ? isoOrDate : new Date(isoOrDate);
+      if (isNaN(d.getTime())) return { date: '—', time: '' };
+      return {
+        date: d.toLocaleDateString('tr-TR', {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric'
+        }),
+        time: d.toLocaleTimeString('tr-TR', {
+          hour: '2-digit',
+          minute: '2-digit'
+        })
+      };
+    }
+
+    function getLatestUpdateStamp() {
+      const localMs = state.lastLocalSaveAt ? new Date(state.lastLocalSaveAt).getTime() : 0;
+      const driveMs = state.lastDriveBackupAt ? new Date(state.lastDriveBackupAt).getTime() : 0;
+      if (!localMs && !driveMs) return '';
+      return driveMs >= localMs ? state.lastDriveBackupAt : state.lastLocalSaveAt;
     }
 
     function updateTimestampsUi() {
       const el = document.getElementById('syncTimestampsText');
-      if (!el) return;
-      el.textContent = `Son Kayıt: ${formatDateTimeTr(state.lastLocalSaveAt)} • Son Yedek: ${formatDateTimeTr(state.lastDriveBackupAt)}`;
+      if (el) {
+        el.textContent = `Son Kayıt: ${formatDateTimeTr(state.lastLocalSaveAt)} • Son Yedek: ${formatDateTimeTr(state.lastDriveBackupAt)}`;
+      }
+      const headerSub = document.getElementById('headerLastUpdateSub');
+      if (headerSub) {
+        const latest = getLatestUpdateStamp();
+        const parts = formatDateAndTimeParts(latest);
+        if (parts.time) {
+          headerSub.innerHTML = `<span>${parts.date}</span><span>${parts.time}</span>`;
+        } else {
+          headerSub.textContent = parts.date;
+        }
+      }
     }
 
     window.addEventListener('beforeinstallprompt', (e) => {
@@ -2629,6 +2687,7 @@
       hasUnsavedDriveChanges = false;
       hasNewerDriveBackup = false;
       isBackingUpNow = false;
+      isAutoPullingDrive = false;
       updateNewDriveBackupBar();
       googleAccessToken = null;
       localStorage.removeItem(DAILY_AUTH_KEY);
@@ -2760,7 +2819,7 @@
     }
 
     async function checkForNewerDriveBackup() {
-      if (!googleAccessToken || hasUnsavedDriveChanges) return;
+      if (!googleAccessToken || hasUnsavedDriveChanges || isAutoPullingDrive) return;
       try {
         const file = await findDriveBackupFile();
         if (!file || !file.modifiedTime) {
@@ -2774,11 +2833,13 @@
         if (!isNaN(remoteMs) && remoteMs > localBackupMs + 2000) {
           hasNewerDriveBackup = true;
           latestRemoteBackupStamp = file.modifiedTime;
+          updateNewDriveBackupBar();
+          await pullFromGoogleDrive(false);
         } else {
           hasNewerDriveBackup = false;
           latestRemoteBackupStamp = '';
+          updateNewDriveBackupBar();
         }
-        updateNewDriveBackupBar();
       } catch (e) {
         console.error('Drive yeni yedek kontrolü başarısız:', e);
       }
@@ -2790,12 +2851,14 @@
         if (showAlert) connectGoogleDrive();
         return;
       }
+      isAutoPullingDrive = true;
       isBackingUpNow = true;
       updateGoogleUi();
       try {
         const file = await findDriveBackupFile();
         if (!file) {
           hasNewerDriveBackup = false;
+          isAutoPullingDrive = false;
           updateNewDriveBackupBar();
           isBackingUpNow = false;
           await syncDriveNow(false);
@@ -2820,6 +2883,7 @@
           hasNewerDriveBackup = false;
           latestRemoteBackupStamp = '';
           syncFailedState = false;
+          isAutoPullingDrive = false;
           isBackingUpNow = false;
           renderAll();
           updateGoogleUi();
@@ -2827,11 +2891,15 @@
         }
       } catch (err) {
         console.error(err);
+        isAutoPullingDrive = false;
         isBackingUpNow = false;
+        updateNewDriveBackupBar();
         setCloudStatus('Yedekleme yapılamadı — Drive yükleme hatası', true, false, true);
         if (showAlert) alert('Drive yükleme hatası: ' + err.message);
       } finally {
+        isAutoPullingDrive = false;
         isBackingUpNow = false;
+        updateNewDriveBackupBar();
       }
     }
 
