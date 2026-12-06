@@ -430,6 +430,7 @@
     }
 
     .cloud-bar {
+      display: none;
       font-size: 11px;
       font-weight: 700;
       color: var(--text-muted);
@@ -438,11 +439,14 @@
       border-radius: 10px;
       padding: 7px 10px;
       margin-bottom: 8px;
-      display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
       transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .cloud-bar.visible {
+      display: flex;
     }
 
     .cloud-meta {
@@ -1447,7 +1451,7 @@
 </head>
 <body>
 
-  <!-- AÇILIŞ / KİLİT EKRANI -->
+  <!-- AÇILIŞ / DRIVE YÖNLENDİRME EKRANI -->
   <div class="auth-gate" id="authGate">
     <div class="auth-box">
       <div class="auth-logo">
@@ -1473,11 +1477,11 @@
       </div>
       <h1>CEBİM</h1>
       <p>
-        Günde 1 kez mail onayı ile açılır; gün sonuna kadar bu cihazda otomatik erişim sağlanır.
+        Güncel verileri almak için önce Google Drive oturumunu açın; giriş sonrası son sürüm otomatik yüklenir.
       </p>
       <div class="auth-buttons">
-        <button type="button" class="btn" style="background:#0284c7; padding:13px 16px; font-size:14px;" onclick="connectGoogleDrive()">
-          🔐 Google Hesabı ile Giriş Yap
+        <button type="button" id="driveLoginPrimaryBtn" class="btn" style="background:#0284c7; padding:14px 16px; font-size:14px;" onclick="connectGoogleDrive()">
+          🔐 Google Drive Oturumunu Aç ve Son Sürümü Yükle
         </button>
         <button type="button" class="btn btn-secondary" style="padding:12px 16px; font-size:13px;" onclick="downloadApkPackage()">
           📦 APK İndir
@@ -1534,7 +1538,7 @@
 
         <div class="cloud-bar" id="cloudBar">
           <div class="cloud-meta">
-            <span id="cloudStatusText">☁️ Yerel veriler hazır</span>
+            <span id="cloudStatusText">☁️ Yedekleme yapılıyor...</span>
             <span class="cloud-timestamps" id="syncTimestampsText">Son Kayıt: — • Son Yedek: —</span>
           </div>
           <button type="button" id="syncNowBtn" onclick="syncDriveNow(true)" style="background:none;border:none;color:var(--primary);font-weight:800;font-size:11px;cursor:pointer;flex-shrink:0;">Şimdi Eşitle</button>
@@ -2373,6 +2377,7 @@
     let tokenClient = null;
     let deferredInstallPrompt = null;
     let hasUnsavedDriveChanges = false;
+    let isBackingUpNow = false;
     let syncFailedState = false;
     let hasNewerDriveBackup = false;
     let latestRemoteBackupStamp = '';
@@ -2623,14 +2628,16 @@
       }
       hasUnsavedDriveChanges = false;
       hasNewerDriveBackup = false;
+      isBackingUpNow = false;
       updateNewDriveBackupBar();
       googleAccessToken = null;
       localStorage.removeItem(DAILY_AUTH_KEY);
       closeDataModal();
       setUnlocked(false);
+      updateGoogleUi();
     }
 
-    function setCloudStatus(msg, isError = false, isPendingDrive = false) {
+    function setCloudStatus(msg, isError = false, isPendingDrive = false, showBar = false) {
       syncFailedState = Boolean(isError);
       const shouldBlink = Boolean(isError || isPendingDrive);
       const el = document.getElementById('cloudStatusText');
@@ -2639,6 +2646,7 @@
       if (el) el.textContent = msg;
       if (bar) {
         bar.classList.toggle('sync-blink', shouldBlink);
+        bar.classList.toggle('visible', Boolean(showBar || isBackingUpNow || isPendingDrive || isError));
       }
       if (syncBtn) {
         syncBtn.style.color = shouldBlink ? 'currentColor' : 'var(--primary)';
@@ -2650,22 +2658,13 @@
       if (sub) sub.textContent = DISPLAY_OWNER_NAME;
 
       if (syncFailedState) {
-        setCloudStatus('Yedekleme yapılamadı — Drive bağlantısını kontrol edin', true, false);
-      } else if (googleAccessToken) {
-        setCloudStatus(
-          hasUnsavedDriveChanges ? `${DISPLAY_OWNER_NAME} (Otomatik yedekleniyor...)` : `${DISPLAY_OWNER_NAME} bağlı`,
-          false,
-          hasUnsavedDriveChanges
-        );
-      } else if (isAuthorizedToday()) {
-        const pending = Boolean(hasUnsavedDriveChanges);
-        setCloudStatus(
-          pending ? `${DISPLAY_OWNER_NAME} — Yerel kaydedildi (Drive yedeği bekliyor)` : `${DISPLAY_OWNER_NAME} — Bugün onaylandı`,
-          false,
-          pending
-        );
+        setCloudStatus('Yedekleme yapılamadı — Drive bağlantısını kontrol edin', true, false, true);
+      } else if (isBackingUpNow) {
+        setCloudStatus(`${DISPLAY_OWNER_NAME} — Google Drive yedekleniyor...`, false, false, true);
+      } else if (hasUnsavedDriveChanges) {
+        setCloudStatus(`${DISPLAY_OWNER_NAME} — Yedekleme bekleniyor...`, false, true, true);
       } else {
-        setCloudStatus('Yerel veriler hazır', false, false);
+        setCloudStatus(`${DISPLAY_OWNER_NAME} — Güncel`, false, false, false);
       }
       updateTimestampsUi();
       updateNewDriveBackupBar();
@@ -2690,7 +2689,7 @@
           client_id: GOOGLE_CLIENT_ID,
           scope: DRIVE_SCOPE,
           error_callback: () => {
-            if (interactive) showAuthError('Google giriş penceresi açılamadı veya kapatıldı.');
+            if (interactive) showAuthError('Google Drive oturum penceresi açılamadı veya kapatıldı.');
           },
           callback: async (tokenResponse) => {
             if (tokenResponse && tokenResponse.access_token) {
@@ -2709,13 +2708,13 @@
               saveTodayAuthorization(verifiedEmail);
               hideAuthError();
               syncFailedState = false;
-              updateGoogleUi();
               setUnlocked(true);
               startDrivePolling();
-              await checkForNewerDriveBackup();
+              await pullFromGoogleDrive(false);
               if (hasUnsavedDriveChanges) syncDriveNow(false);
+              updateGoogleUi();
             } else if (interactive) {
-              showAuthError('Google girişi tamamlanamadı.');
+              showAuthError('Google Drive oturumu tamamlanamadı.');
             }
           }
         });
@@ -2727,7 +2726,7 @@
 
     function connectGoogleDrive() {
       if (window.location.protocol === 'file:') {
-        showAuthError('Google girişi HTTPS / uygulama ortamı üzerinden açıldığında çalışır.');
+        showAuthError('Google Drive oturumu HTTPS / uygulama ortamı üzerinden açıldığında çalışır.');
         return;
       }
       hideAuthError();
@@ -2787,17 +2786,18 @@
 
     async function pullFromGoogleDrive(showAlert = false) {
       if (!googleAccessToken) {
-        setCloudStatus('Yedekleme / indirme yapılamadı — Google oturumu kapalı', true, false);
+        setCloudStatus('Yedekleme / indirme yapılamadı — Drive oturumu kapalı', true, false, true);
         if (showAlert) connectGoogleDrive();
         return;
       }
+      isBackingUpNow = true;
+      updateGoogleUi();
       try {
-        setCloudStatus('Google Drive verileri kontrol ediliyor...', false, false);
         const file = await findDriveBackupFile();
         if (!file) {
           hasNewerDriveBackup = false;
           updateNewDriveBackupBar();
-          setCloudStatus(`${DISPLAY_OWNER_NAME} bağlı — ilk yedek oluşturuluyor...`, false, false);
+          isBackingUpNow = false;
           await syncDriveNow(false);
           return;
         }
@@ -2820,25 +2820,30 @@
           hasNewerDriveBackup = false;
           latestRemoteBackupStamp = '';
           syncFailedState = false;
+          isBackingUpNow = false;
           renderAll();
           updateGoogleUi();
           if (showAlert) alert('Google Drive\'daki son sürüm bu ekrana yüklendi!');
         }
       } catch (err) {
         console.error(err);
-        setCloudStatus('Yedekleme yapılamadı — Drive yükleme hatası', true, false);
+        isBackingUpNow = false;
+        setCloudStatus('Yedekleme yapılamadı — Drive yükleme hatası', true, false, true);
         if (showAlert) alert('Drive yükleme hatası: ' + err.message);
+      } finally {
+        isBackingUpNow = false;
       }
     }
 
     async function syncDriveNow(showAlert = false) {
       if (!googleAccessToken) {
-        setCloudStatus('Yedekleme yapılamadı — Google oturumu açık değil', true, false);
+        setCloudStatus('Yedekleme yapılamadı — Google oturumu açık değil', true, false, true);
         if (showAlert) connectGoogleDrive();
         return false;
       }
+      isBackingUpNow = true;
+      updateGoogleUi();
       try {
-        setCloudStatus('Google Drive\'a kaydediliyor...', false, false);
         const nowIso = new Date().toISOString();
         state.lastDriveBackupAt = nowIso;
         if (!state.lastLocalSaveAt) state.lastLocalSaveAt = nowIso;
@@ -2885,15 +2890,18 @@
         hasNewerDriveBackup = false;
         latestRemoteBackupStamp = '';
         syncFailedState = false;
+        isBackingUpNow = false;
         updateGoogleUi();
-        setCloudStatus('Drive\'a kaydedildi', false, false);
         if (showAlert) alert('Veriler Google Drive\'a kaydedildi!');
         return true;
       } catch (err) {
         console.error(err);
-        setCloudStatus('Yedekleme yapılamadı — Drive kayıt hatası', true, false);
+        isBackingUpNow = false;
+        setCloudStatus('Yedekleme yapılamadı — Drive kayıt hatası', true, false, true);
         if (showAlert) alert('Drive kayıt hatası: ' + err.message);
         return false;
+      } finally {
+        isBackingUpNow = false;
       }
     }
 
@@ -3877,7 +3885,7 @@
       closeDataModal();
     }
 
-    /* MASAÜSTÜ PARA SAÇAN YEŞİL ÇÖP ADAM MOTORU (BOŞLUKLARA DÜŞER, BİLGİLERİN ÜZERİNE DÜŞMEZ) */
+    /* MASAÜSTÜ PARA SAÇAN YEŞİL ÇÖP ADAM MOTORU */
     (function initMoneyStickmanRunner() {
       const stage = document.getElementById('moneyStickmanStage');
       const runner = document.getElementById('stickmanRunner');
@@ -4053,13 +4061,23 @@
     })();
 
     loadState();
-    if (isAuthorizedToday()) {
-      updateGoogleUi();
-      setUnlocked(true);
-    } else {
-      updateGoogleUi();
-      setUnlocked(false);
-    }
+    updateGoogleUi();
+    setUnlocked(false);
+
+    window.addEventListener('load', () => {
+      initGoogleClient(false);
+      if (!isAuthorizedToday() && window.location.protocol !== 'file:') {
+        setTimeout(() => {
+          if (!googleAccessToken && tokenClient) {
+            try {
+              tokenClient.requestAccessToken({ prompt: 'select_account' });
+            } catch (e) {
+              // Tarayıcı otomatik açılır pencereyi engellerse kullanıcı ana butona tıklar
+            }
+          }
+        }, 250);
+      }
+    });
   </script>
 </body>
 </html>
