@@ -4,7 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#059669" />
-  <title>Cebim - Aile Muhasebesi</title>
+  <title>CEBİM - Aile Muhasebesi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     :root {
@@ -28,55 +31,10 @@
       --nav-height: 70px;
       --ad-safe-area: 26px;
       --ad-bar-color: #ffffff;
+      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
-    /* 1: Zümrüt & Ferah Nane */
-    body[data-theme="1"] {
-      --bg: #eef7f3;
-      --surface: #ffffff;
-      --surface-2: #e2f1ea;
-      --border: #cbe3d8;
-      --text: #0d261d;
-      --text-muted: #4b6b5e;
-      --primary: #059669;
-      --primary-dark: #047857;
-      --primary-soft: #d1fae5;
-      --hero-grad: linear-gradient(135deg, #10b981 0%, #047857 100%);
-      --hero-shadow: 0 12px 26px rgba(5, 150, 105, 0.24);
-    }
-
-    /* 2: İndigo & Safir Mavisi */
-    body[data-theme="2"] {
-      --bg: #eef2f8;
-      --surface: #ffffff;
-      --surface-2: #e2e8f4;
-      --border: #cfd9ea;
-      --text: #0f172a;
-      --text-muted: #52627a;
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --primary-soft: #dbeafe;
-      --hero-grad: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
-      --hero-shadow: 0 12px 26px rgba(37, 99, 235, 0.24);
-    }
-
-    /* 3: Kiremit & Sıcak Krem */
-    body[data-theme="3"] {
-      --bg: #faf5ef;
-      --surface: #fffdf9;
-      --surface-2: #f3eadf;
-      --border: #e5d8c8;
-      --text: #291d14;
-      --text-muted: #755f4f;
-      --primary: #c2410c;
-      --primary-dark: #9a3412;
-      --primary-soft: #ffedd5;
-      --hero-grad: linear-gradient(135deg, #ea580c 0%, #9a3412 100%);
-      --hero-shadow: 0 12px 26px rgba(194, 65, 12, 0.22);
-    }
-
-    /* 4: Koyu Slate & Zümrüt */
-    body[data-theme="4"] {
+    body[data-mode="dark"] {
       --bg: #0b1220;
       --surface: #131c2e;
       --surface-2: #1c2942;
@@ -91,26 +49,11 @@
       --ad-bar-color: #131c2e;
     }
 
-    body[data-theme="4"] input,
-    body[data-theme="4"] select,
-    body[data-theme="4"] textarea {
+    body[data-mode="dark"] input,
+    body[data-mode="dark"] select,
+    body[data-mode="dark"] textarea {
       color: var(--text);
       background: var(--surface-2);
-    }
-
-    /* 5: Krem & Orman Yeşili */
-    body[data-theme="5"] {
-      --bg: #f6f4ee;
-      --surface: #ffffff;
-      --surface-2: #ece8de;
-      --border: #dcd6c7;
-      --text: #14221b;
-      --text-muted: #57665e;
-      --primary: #166534;
-      --primary-dark: #14532d;
-      --primary-soft: #dcfce7;
-      --hero-grad: linear-gradient(135deg, #166534 0%, #14532d 100%);
-      --hero-shadow: 0 12px 24px rgba(22, 101, 52, 0.22);
     }
 
     * {
@@ -126,7 +69,7 @@
       color: var(--text);
       padding-bottom: calc(var(--nav-height) + var(--ad-safe-area) + 18px);
       min-height: 100vh;
-      transition: background-color 0.28s ease, color 0.28s ease;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     @keyframes fadeSlideUp {
@@ -138,11 +81,6 @@
         opacity: 1;
         transform: translateY(0);
       }
-    }
-
-    @keyframes pulseSoft {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.015); }
     }
 
     .auth-gate {
@@ -163,27 +101,35 @@
       padding: 24px 20px;
       box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
       text-align: center;
-      animation: fadeSlideUp 0.3s ease-out;
+      animation: fadeSlideUp 0.28s ease-out;
     }
 
     .auth-logo {
-      width: 56px;
-      height: 56px;
+      width: 64px;
+      height: 64px;
       border-radius: 18px;
-      background: var(--hero-grad);
-      color: #ffffff;
-      font-size: 28px;
-      font-weight: 800;
+      background: #ffffff;
+      border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
       margin: 0 auto 12px;
-      box-shadow: var(--hero-shadow);
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    .auth-logo svg,
+    .brand-icon svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     .auth-box h1 {
-      font-size: 22px;
+      font-family: var(--font-display);
+      font-size: 23px;
       font-weight: 800;
+      letter-spacing: 0.12em;
       color: var(--text);
       margin-bottom: 6px;
     }
@@ -230,7 +176,7 @@
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 14px 16px;
+      padding: 11px 12px;
       position: sticky;
       top: 0;
       z-index: 50;
@@ -248,42 +194,53 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 10px;
-      gap: 8px;
+      gap: 6px;
+      flex-wrap: nowrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       min-width: 0;
+      flex: 1 1 auto;
     }
 
     .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: var(--hero-grad);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-size: 19px;
-      color: #ffffff;
-      box-shadow: var(--hero-shadow);
+      overflow: hidden;
       flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.07);
+    }
+
+    .brand-title {
+      min-width: 0;
+      flex: 1;
     }
 
     .brand-title h1 {
-      font-size: 19px;
+      font-family: var(--font-display);
+      font-size: 15px;
       font-weight: 800;
-      line-height: 1.1;
+      letter-spacing: 0.1em;
+      line-height: 1.15;
       color: var(--text);
+      white-space: nowrap;
     }
 
     .brand-title span {
-      font-size: 11px;
+      font-family: var(--font-display);
+      font-size: 10.5px;
       color: var(--text-muted);
-      font-weight: 500;
+      font-weight: 700;
+      letter-spacing: 0.02em;
       display: block;
       white-space: nowrap;
       overflow: hidden;
@@ -292,19 +249,21 @@
 
     .header-actions {
       display: flex;
-      gap: 6px;
+      gap: 4px;
       flex-shrink: 0;
+      align-items: center;
     }
 
     .btn-data {
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 8px 10px;
-      border-radius: 10px;
-      font-size: 12px;
+      padding: 6px 8px;
+      border-radius: 9px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
       transition: transform 0.14s ease, background-color 0.18s ease;
     }
 
@@ -312,18 +271,39 @@
       transform: scale(0.96);
     }
 
-    .btn-ai-toggle {
-      background: linear-gradient(135deg, #0f172a, #1e293b);
-      border: 1px solid #334155;
-      color: #ffffff;
-      padding: 8px 10px;
-      border-radius: 10px;
-      font-size: 12px;
+    .btn-mode-toggle {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 8px;
+      border-radius: 9px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
+      white-space: nowrap;
+      transition: transform 0.14s ease, background-color 0.18s ease;
+    }
+
+    .btn-mode-toggle:active {
+      transform: scale(0.96);
+    }
+
+    .btn-ai-toggle {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      border: 1px solid #334155;
+      color: #ffffff;
+      padding: 6px 8px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      white-space: nowrap;
       transition: transform 0.14s ease;
     }
 
@@ -335,12 +315,12 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 20px;
-      height: 20px;
-      border-radius: 6px;
+      width: 16px;
+      height: 16px;
+      border-radius: 5px;
       background: linear-gradient(135deg, #6366f1 0%, #06b6d4 100%);
       color: #ffffff;
-      font-size: 11px;
+      font-size: 9.5px;
       font-weight: 800;
       box-shadow: 0 2px 6px rgba(99, 102, 241, 0.35);
       flex-shrink: 0;
@@ -375,46 +355,6 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-
-    .theme-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
-    .theme-strip-label {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--text-muted);
-    }
-
-    .theme-pills {
-      display: flex;
-      gap: 5px;
-      flex-wrap: wrap;
-    }
-
-    .theme-pill {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .theme-pill.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
     }
 
     .month-selector {
@@ -456,9 +396,10 @@
     }
 
     .month-display .month-name {
+      font-family: var(--font-display);
       font-size: 18px;
       font-weight: 800;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.06em;
       color: var(--text);
     }
 
@@ -481,7 +422,7 @@
 
     .page.active {
       display: block;
-      animation: fadeSlideUp 0.24s ease-out;
+      animation: fadeSlideUp 0.22s ease-out;
     }
 
     .ai-card {
@@ -587,7 +528,7 @@
       margin-bottom: 16px;
       box-shadow: var(--hero-shadow);
       color: #ffffff;
-      transition: transform 0.22s ease, box-shadow 0.25s ease;
+      transition: transform 0.2s ease, box-shadow 0.25s ease;
     }
 
     .hero-card:hover {
@@ -624,6 +565,7 @@
     }
 
     .hero-amount {
+      font-family: var(--font-display);
       font-size: 36px;
       font-weight: 800;
       letter-spacing: -0.5px;
@@ -666,7 +608,7 @@
       padding: 14px;
       cursor: pointer;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
     }
 
     .stat-card:hover {
@@ -697,6 +639,7 @@
     }
 
     .stat-value {
+      font-family: var(--font-display);
       font-size: 19px;
       font-weight: 800;
       margin-bottom: 4px;
@@ -799,7 +742,7 @@
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
-      transition: transform 0.14s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.14s ease, background-color 0.18s ease;
     }
 
     .btn:hover {
@@ -859,7 +802,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      transition: transform 0.16s ease, box-shadow 0.18s ease, background-color 0.2s ease;
+      transition: transform 0.15s ease, box-shadow 0.18s ease;
     }
 
     .list-item:hover {
@@ -955,6 +898,7 @@
     }
 
     .item-amount {
+      font-family: var(--font-display);
       font-size: 15px;
       font-weight: 800;
       white-space: nowrap;
@@ -1117,7 +1061,6 @@
       border-color: #2563eb;
     }
 
-    /* MASAÜSTÜ / PC GÖRÜNÜMÜ (768px ve üzeri) */
     @media (min-width: 768px) {
       body {
         padding-bottom: 36px;
@@ -1141,21 +1084,33 @@
         max-width: 1120px;
       }
 
+      .top-bar {
+        gap: 10px;
+      }
+
+      .brand {
+        gap: 10px;
+      }
+
       .brand-icon {
-        width: 44px;
-        height: 44px;
-        font-size: 22px;
+        width: 42px;
+        height: 42px;
       }
 
       .brand-title h1 {
-        font-size: 22px;
+        font-size: 19px;
+        letter-spacing: 0.12em;
       }
 
       .brand-title span {
         font-size: 12px;
       }
 
-      .btn-data, .btn-ai-toggle {
+      .header-actions {
+        gap: 8px;
+      }
+
+      .btn-data, .btn-mode-toggle, .btn-ai-toggle {
         padding: 10px 14px;
         font-size: 13px;
         border-radius: 12px;
@@ -1267,7 +1222,6 @@
         gap: 10px;
       }
 
-      /* Özet Sayfası: Üstte tam genişlik hero + 3 sütun özet, en altta 2 sütunlu simetrik faturalar */
       #page-home.active {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1340,13 +1294,33 @@
     }
   </style>
 </head>
-<body data-theme="1">
+<body>
 
   <!-- AÇILIŞ / KİLİT EKRANI -->
   <div class="auth-gate" id="authGate">
     <div class="auth-box">
-      <div class="auth-logo">₺</div>
-      <h1>Cebim</h1>
+      <div class="auth-logo">
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="CEBİM Logosu">
+          <defs>
+            <linearGradient id="cGradAuth" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#10b981"/>
+              <stop offset="55%" stop-color="#059669"/>
+              <stop offset="100%" stop-color="#047857"/>
+            </linearGradient>
+            <radialGradient id="starGlowAuth" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="40%" stop-color="#6ee7b7"/>
+              <stop offset="100%" stop-color="#059669"/>
+            </radialGradient>
+          </defs>
+          <path d="M92 28 A42 42 0 1 0 92 92" fill="none" stroke="url(#cGradAuth)" stroke-width="18" stroke-linecap="round"/>
+          <path d="M78 18 A42 42 0 0 0 22 46" fill="none" stroke="#a7f3d0" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+          <path d="M24 76 A42 42 0 0 0 76 102" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+          <polygon points="60,34 66,51 84,48 71,60 84,72 66,69 60,86 54,69 36,72 49,60 36,48 54,51" fill="url(#starGlowAuth)"/>
+          <circle cx="60" cy="60" r="6" fill="#ffffff"/>
+        </svg>
+      </div>
+      <h1>CEBİM</h1>
       <p>
         Günde 1 kez mail onayı ile açılır; gün sonuna kadar bu cihazda otomatik erişim sağlanır.
       </p>
@@ -1368,29 +1342,42 @@
       <div class="header-inner">
         <div class="top-bar">
           <div class="brand">
-            <div class="brand-icon">₺</div>
+            <div class="brand-icon">
+              <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="CEBİM Logosu">
+                <defs>
+                  <linearGradient id="cGradHdr" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#10b981"/>
+                    <stop offset="55%" stop-color="#059669"/>
+                    <stop offset="100%" stop-color="#047857"/>
+                  </linearGradient>
+                  <radialGradient id="starGlowHdr" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="40%" stop-color="#6ee7b7"/>
+                    <stop offset="100%" stop-color="#059669"/>
+                  </radialGradient>
+                </defs>
+                <path d="M92 28 A42 42 0 1 0 92 92" fill="none" stroke="url(#cGradHdr)" stroke-width="18" stroke-linecap="round"/>
+                <path d="M78 18 A42 42 0 0 0 22 46" fill="none" stroke="#a7f3d0" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+                <path d="M24 76 A42 42 0 0 0 76 102" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+                <polygon points="60,34 66,51 84,48 71,60 84,72 66,69 60,86 54,69 36,72 49,60 36,48 54,51" fill="url(#starGlowHdr)"/>
+                <circle cx="60" cy="60" r="6" fill="#ffffff"/>
+              </svg>
+            </div>
             <div class="brand-title">
-              <h1>Cebim</h1>
-              <span id="googleAccountSub">Aile Muhasebesi (2027)</span>
+              <h1>CEBİM</h1>
+              <span id="googleAccountSub">Metin ALSAÇ</span>
             </div>
           </div>
           <div class="header-actions">
-            <button class="btn-ai-toggle" onclick="toggleAiBox()">
+            <button type="button" class="btn-ai-toggle" onclick="toggleAiBox()">
               <span class="ai-spark-badge">✦</span>
               <span>AI</span>
             </button>
-            <button class="btn-data" onclick="openDataModal()">⚙️ Yedek</button>
-          </div>
-        </div>
-
-        <div class="theme-strip">
-          <span class="theme-strip-label">🎨 Tema:</span>
-          <div class="theme-pills" id="themePills">
-            <button type="button" class="theme-pill active" data-theme-val="1" onclick="setTheme(1)">1. Zümrüt</button>
-            <button type="button" class="theme-pill" data-theme-val="2" onclick="setTheme(2)">2. İndigo</button>
-            <button type="button" class="theme-pill" data-theme-val="3" onclick="setTheme(3)">3. Kiremit</button>
-            <button type="button" class="theme-pill" data-theme-val="4" onclick="setTheme(4)">4. Koyu Slate</button>
-            <button type="button" class="theme-pill" data-theme-val="5" onclick="setTheme(5)">5. Orman Krem</button>
+            <button type="button" class="btn-mode-toggle" id="modeToggleBtn" onclick="cycleColorMode()" title="Açık / Koyu Mod">
+              <span id="modeToggleIcon">🌙</span>
+              <span id="modeToggleText">Koyu</span>
+            </button>
+            <button type="button" class="btn-data" onclick="openDataModal()">⚙️ Yedek</button>
           </div>
         </div>
 
@@ -1403,41 +1390,40 @@
         </div>
 
         <div class="month-selector">
-          <button class="month-btn" onclick="changeMonth(-1)">‹</button>
+          <button type="button" class="month-btn" onclick="changeMonth(-1)">‹</button>
           <div class="month-display">
             <div class="month-name" id="headerMonthTitle">OCAK 2027</div>
             <div class="month-sub" id="headerMonthSub">15 Ocak Maaş Dönemi</div>
           </div>
-          <button class="month-btn" onclick="changeMonth(1)">›</button>
+          <button type="button" class="month-btn" onclick="changeMonth(1)">›</button>
         </div>
 
-        <!-- Navigasyon Menüsü (Mobil: Alt, Masaüstü: Üst) -->
         <nav class="bottom-nav" id="mainNav">
-          <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
+          <button type="button" class="nav-btn active" data-tab="home" onclick="switchTab('home')">
             <span class="nav-ico">🏠</span>
             <span class="nav-lbl">Özet</span>
           </button>
-          <button class="nav-btn" data-tab="card" onclick="switchTab('card')">
+          <button type="button" class="nav-btn" data-tab="card" onclick="switchTab('card')">
             <span class="nav-ico">💳</span>
             <span class="nav-lbl">K. Kartı</span>
           </button>
-          <button class="nav-btn" data-tab="income" onclick="switchTab('income')">
+          <button type="button" class="nav-btn" data-tab="income" onclick="switchTab('income')">
             <span class="nav-ico">💰</span>
             <span class="nav-lbl">Gelirler</span>
           </button>
-          <button class="nav-btn" data-tab="bills" onclick="switchTab('bills')">
+          <button type="button" class="nav-btn" data-tab="bills" onclick="switchTab('bills')">
             <span class="nav-ico">🧾</span>
             <span class="nav-lbl">Faturalar</span>
           </button>
-          <button class="nav-btn" data-tab="other" onclick="switchTab('other')">
+          <button type="button" class="nav-btn" data-tab="other" onclick="switchTab('other')">
             <span class="nav-ico">📦</span>
             <span class="nav-lbl">Diğer</span>
           </button>
-          <button class="nav-btn tab-red" data-tab="red" onclick="switchTab('red')">
+          <button type="button" class="nav-btn tab-red" data-tab="red" onclick="switchTab('red')">
             <span class="nav-ico">🔴</span>
             <span class="nav-lbl" id="navLabelRed">Abim</span>
           </button>
-          <button class="nav-btn tab-blue" data-tab="blue" onclick="switchTab('blue')">
+          <button type="button" class="nav-btn tab-blue" data-tab="blue" onclick="switchTab('blue')">
             <span class="nav-ico">🔵</span>
             <span class="nav-lbl" id="navLabelBlue">Babam</span>
           </button>
@@ -1462,8 +1448,8 @@
           </div>
           <textarea class="ai-textarea" id="aiInput" placeholder="Komutu buraya yazın..."></textarea>
           <div class="ai-actions">
-            <button class="btn btn-secondary" onclick="parseAiCommand()">🔍 Çözümle</button>
-            <button class="btn" id="aiApplyBtn" onclick="applyAiParsed()" style="display:none;">✅ Uygula</button>
+            <button type="button" class="btn btn-secondary" onclick="parseAiCommand()">🔍 Çözümle</button>
+            <button type="button" class="btn" id="aiApplyBtn" onclick="applyAiParsed()" style="display:none;">✅ Uygula</button>
           </div>
           <div class="ai-status" id="aiStatus"></div>
           <div class="ai-preview" id="aiPreview"></div>
@@ -1554,7 +1540,7 @@
         </div>
       </section>
 
-      <!-- 2. KREDİ KARTI EKRANI (Harcamalar Üstte, Taksit Bilgileri Altta) -->
+      <!-- 2. KREDİ KARTI EKRANI -->
       <section id="page-card" class="page">
         <div class="card">
           <div class="card-title">
@@ -1587,7 +1573,7 @@
               <input type="number" id="ccInstMonths" placeholder="3" min="1" max="36" />
             </div>
           </div>
-          <button class="btn" onclick="addCardInstallment()">Taksiti Ekle (Bu Aydan Başlar)</button>
+          <button type="button" class="btn" onclick="addCardInstallment()">Taksiti Ekle (Bu Aydan Başlar)</button>
         </div>
 
         <div class="card">
@@ -1628,7 +1614,7 @@
           <div class="form-row">
             <div class="form-group">
               <label>Tutar (₺)</label>
-              <input type="number" id="incAmount" placeholder="45000" step="0.01" />
+              <input type="number" id="incAmount" placeholder="112500" step="0.01" />
             </div>
             <div class="form-group">
               <label>Gelir Tipi</label>
@@ -1638,7 +1624,7 @@
               </select>
             </div>
           </div>
-          <button class="btn" onclick="addIncome()">Geliri Kaydet</button>
+          <button type="button" class="btn" onclick="addIncome()">Geliri Kaydet</button>
         </div>
 
         <div class="card">
@@ -1664,7 +1650,7 @@
               <input type="number" id="billAmount" placeholder="850" step="0.01" />
             </div>
           </div>
-          <button class="btn" onclick="addBill()">Faturayı Ekle (Her Ay Tekrarlar)</button>
+          <button type="button" class="btn" onclick="addBill()">Faturayı Ekle (Her Ay Tekrarlar)</button>
         </div>
 
         <div class="card">
@@ -1699,7 +1685,7 @@
               <input type="number" id="othMonths" placeholder="1" min="0" max="60" value="1" />
             </div>
           </div>
-          <button class="btn" onclick="addOtherPayment()">Ödemeyi Ekle</button>
+          <button type="button" class="btn" onclick="addOtherPayment()">Ödemeyi Ekle</button>
         </div>
 
         <div class="card">
@@ -1752,7 +1738,7 @@
               <input type="number" id="redInstMonths" placeholder="6" min="1" max="60" />
             </div>
           </div>
-          <button class="btn btn-red" onclick="addPersonInstallment('red')">Taksiti Ekle (Seçili Aydan Başlar)</button>
+          <button type="button" class="btn btn-red" onclick="addPersonInstallment('red')">Taksiti Ekle (Seçili Aydan Başlar)</button>
         </div>
 
         <div class="card red-accent">
@@ -1805,7 +1791,7 @@
               <input type="number" id="blueInstMonths" placeholder="6" min="1" max="60" />
             </div>
           </div>
-          <button class="btn btn-blue" onclick="addPersonInstallment('blue')">Taksiti Ekle (Seçili Aydan Başlar)</button>
+          <button type="button" class="btn btn-blue" onclick="addPersonInstallment('blue')">Taksiti Ekle (Seçili Aydan Başlar)</button>
         </div>
 
         <div class="card blue-accent">
@@ -1826,31 +1812,32 @@
     <div class="modal-box">
       <div class="card-title">
         <span>⚙️ Veri Yönetimi ve Yedekleme</span>
-        <button class="btn-icon" onclick="closeDataModal()">✕</button>
+        <button type="button" class="btn-icon" onclick="closeDataModal()">✕</button>
       </div>
       <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px; line-height:1.4;">
         Verileriniz cihazınızda saklanır; istediğinizde Google Drive yedeğinizle eşitleyebilirsiniz.
       </p>
       <div style="display:flex; flex-direction:column; gap:10px;">
-        <button class="btn" style="background:#0284c7;" onclick="downloadApkPackage()">📦 APK İndir</button>
-        <button class="btn" onclick="syncDriveNow(true)">⬆️ Şimdi Google Drive'a Kaydet</button>
-        <button class="btn btn-secondary" onclick="pullFromGoogleDrive(true)">⬇️ Google Drive'dan Şimdi Yükle</button>
-        <button class="btn btn-secondary" onclick="exportBackup()">📥 Yedeği Dosya Olarak İndir (.json)</button>
+        <button type="button" class="btn" style="background:#0284c7;" onclick="downloadApkPackage()">📦 APK İndir</button>
+        <button type="button" class="btn" onclick="syncDriveNow(true)">⬆️ Şimdi Google Drive'a Kaydet</button>
+        <button type="button" class="btn btn-secondary" onclick="pullFromGoogleDrive(true)">⬇️ Google Drive'dan Şimdi Yükle</button>
+        <button type="button" class="btn btn-secondary" onclick="exportBackup()">📥 Yedeği Dosya Olarak İndir (.json)</button>
         <label class="btn btn-secondary" style="text-align:center; cursor:pointer;">
           📤 Yedekten Geri Yükle
           <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
         </label>
-        <button class="btn btn-secondary" onclick="lockAppSession()">🔒 Oturumu Kilitle (Bugünkü Onayı Sıfırla)</button>
-        <button class="btn btn-danger" onclick="resetAllData()">🗑️ Tüm Verileri Temizle (Sıfırdan Başla)</button>
+        <button type="button" class="btn btn-secondary" onclick="lockAppSession()">🔒 Oturumu Kilitle (Bugünkü Onayı Sıfırla)</button>
+        <button type="button" class="btn btn-danger" onclick="resetAllData()">🗑️ Tüm Verileri Temizle (Sıfırdan Başla)</button>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'cebim_app_2027_v5';
+    const STORAGE_KEY = 'cebim_app_2027_v8';
     const DAILY_AUTH_KEY = 'cebim_daily_auth_2027';
     const GOOGLE_CLIENT_ID = '895415405955-949c0fshuc2g3jktknj9kq723btk31j2.apps.googleusercontent.com';
     const ALLOWED_EMAIL = 'metin2ssaldm@gmail.com';
+    const DISPLAY_OWNER_NAME = 'Metin ALSAÇ';
     const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/userinfo.email';
     const DRIVE_FILE_NAME = 'cebim_yedek_2027.json';
 
@@ -1864,6 +1851,349 @@
       'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'
     ];
 
+    const BUNDLED_BACKUP_DATA = {
+      "customTabNames": {
+        "red": "Abim",
+        "blue": "Babam"
+      },
+      "redInstallments": [
+        {
+          "id": 1796293805481,
+          "title": "İMM",
+          "debtType": "Kredi Kartı Taksiti",
+          "amount": 1016.5,
+          "totalMonths": 1,
+          "startYear": 2027,
+          "startMonth": 0
+        },
+        {
+          "id": 1796293874632,
+          "title": "Sigorta",
+          "debtType": "Kredi Kartı Taksiti",
+          "amount": 893.97,
+          "totalMonths": 4,
+          "startYear": 2027,
+          "startMonth": 0
+        }
+      ],
+      "blueInstallments": [
+        {
+          "id": 1796293551419,
+          "title": "Kurutma Makinesi",
+          "debtType": "Kredi Kartı Taksiti",
+          "amount": 1708.25,
+          "totalMonths": 10,
+          "startYear": 2027,
+          "startMonth": 0
+        },
+        {
+          "id": 1796293725085,
+          "title": "Buzdolabi",
+          "debtType": "Kredi Kartı Taksiti",
+          "amount": 7949.85,
+          "totalMonths": 4,
+          "startYear": 2027,
+          "startMonth": 0
+        }
+      ],
+      "accountBalance": {},
+      "incomes": [
+        {
+          "id": 1796271560970,
+          "title": "MAAŞ",
+          "amount": 112500,
+          "type": "standard",
+          "year": 2027,
+          "month": 0
+        }
+      ],
+      "cardInstallments": [
+        {
+          "id": 1796271609451,
+          "title": "Doğum",
+          "amount": 2954.55,
+          "totalMonths": 2,
+          "startYear": 2027,
+          "startMonth": 0
+        },
+        {
+          "id": 1796271697105,
+          "title": "Bisiklet",
+          "amount": 5222.22,
+          "totalMonths": 3,
+          "startYear": 2027,
+          "startMonth": 0
+        },
+        {
+          "id": 1796271751277,
+          "title": "Bisiklet Parça",
+          "amount": 1019.9,
+          "totalMonths": 1,
+          "startYear": 2027,
+          "startMonth": 0
+        },
+        {
+          "id": 1796271784246,
+          "title": "Kasko",
+          "amount": 1635.95,
+          "totalMonths": 5,
+          "startYear": 2027,
+          "startMonth": 0
+        },
+        {
+          "id": 1796271873314,
+          "title": "Çorap",
+          "amount": 783.31,
+          "totalMonths": 1,
+          "startYear": 2027,
+          "startMonth": 0
+        },
+        {
+          "id": 1796271919904,
+          "title": "Ebebek1",
+          "amount": 1012.71,
+          "totalMonths": 3,
+          "startYear": 2027,
+          "startMonth": 0
+        },
+        {
+          "id": 1796271972462,
+          "title": "Bilezik",
+          "amount": 7333.33,
+          "totalMonths": 2,
+          "startYear": 2027,
+          "startMonth": 0
+        },
+        {
+          "id": 1796272016023,
+          "title": "Ebebek2",
+          "amount": 1265.3,
+          "totalMonths": 3,
+          "startYear": 2027,
+          "startMonth": 0
+        },
+        {
+          "id": 1796272082689,
+          "title": "Silecek",
+          "amount": 400,
+          "totalMonths": 2,
+          "startYear": 2027,
+          "startMonth": 0
+        },
+        {
+          "id": 1796272443076,
+          "title": "Diş",
+          "amount": 3500,
+          "totalMonths": 1,
+          "startYear": 2027,
+          "startMonth": 0
+        },
+        {
+          "id": 1796272608969,
+          "title": "Kurutma Parça",
+          "amount": 478.7,
+          "totalMonths": 1,
+          "startYear": 2027,
+          "startMonth": 0
+        },
+        {
+          "id": 1796272665220,
+          "title": "Kamera Araç",
+          "amount": 2200,
+          "totalMonths": 3,
+          "startYear": 2027,
+          "startMonth": 0
+        }
+      ],
+      "cardDaily": {},
+      "bills": [
+        { "id": 1796272161102, "title": "Doğalgaz", "defaultAmount": 4000 },
+        { "id": 1796272182392, "title": "Elektrik", "defaultAmount": 1500 },
+        { "id": 1796272204926, "title": "İnternet", "defaultAmount": 1000 },
+        { "id": 1796272225812, "title": "Sevgi Telefon", "defaultAmount": 550 },
+        { "id": 1796272235625, "title": "Metin Telefon", "defaultAmount": 550 },
+        { "id": 1796272258958, "title": "Su Faturası", "defaultAmount": 1000 },
+        { "id": 1796272291428, "title": "Benzin", "defaultAmount": 6000 },
+        { "id": 1796272302214, "title": "Pazar", "defaultAmount": 6000 }
+      ],
+      "billMonthlyStatus": {
+        "2027-0": {
+          "1796272161102": { "paid": false, "amount": 4000 },
+          "1796272182392": { "paid": false, "amount": 1500 },
+          "1796272204926": { "paid": false, "amount": 1000 },
+          "1796272225812": { "paid": false, "amount": 550 },
+          "1796272235625": { "paid": false, "amount": 550 },
+          "1796272258958": { "paid": false, "amount": 1000 },
+          "1796272291428": { "paid": false, "amount": 6000 },
+          "1796272302214": { "paid": false, "amount": 6000 }
+        },
+        "2027-1": {
+          "1796272161102": { "paid": false, "amount": 4000 },
+          "1796272182392": { "paid": false, "amount": 1500 },
+          "1796272204926": { "paid": false, "amount": 1000 },
+          "1796272225812": { "paid": false, "amount": 550 },
+          "1796272235625": { "paid": false, "amount": 550 },
+          "1796272258958": { "paid": false, "amount": 1000 },
+          "1796272291428": { "paid": false, "amount": 6000 },
+          "1796272302214": { "paid": false, "amount": 6000 }
+        },
+        "2027-2": {
+          "1796272161102": { "paid": false, "amount": 4000 },
+          "1796272182392": { "paid": false, "amount": 1500 },
+          "1796272204926": { "paid": false, "amount": 1000 },
+          "1796272225812": { "paid": false, "amount": 550 },
+          "1796272235625": { "paid": false, "amount": 550 },
+          "1796272258958": { "paid": false, "amount": 1000 },
+          "1796272291428": { "paid": false, "amount": 6000 },
+          "1796272302214": { "paid": false, "amount": 6000 }
+        },
+        "2027-3": {
+          "1796272161102": { "paid": false, "amount": 3000 },
+          "1796272182392": { "paid": false, "amount": 1500 },
+          "1796272204926": { "paid": false, "amount": 1000 },
+          "1796272225812": { "paid": false, "amount": 550 },
+          "1796272235625": { "paid": false, "amount": 550 },
+          "1796272258958": { "paid": false, "amount": 1000 },
+          "1796272291428": { "paid": false, "amount": 6000 },
+          "1796272302214": { "paid": false, "amount": 6000 }
+        },
+        "2027-4": {
+          "1796272161102": { "paid": false, "amount": 2000 },
+          "1796272182392": { "paid": false, "amount": 1500 },
+          "1796272204926": { "paid": false, "amount": 1000 },
+          "1796272225812": { "paid": false, "amount": 550 },
+          "1796272235625": { "paid": false, "amount": 550 },
+          "1796272258958": { "paid": false, "amount": 1000 },
+          "1796272291428": { "paid": false, "amount": 6000 },
+          "1796272302214": { "paid": false, "amount": 6000 }
+        },
+        "2027-5": {
+          "1796272161102": { "paid": false, "amount": 1000 },
+          "1796272182392": { "paid": false, "amount": 1500 },
+          "1796272204926": { "paid": false, "amount": 1000 },
+          "1796272225812": { "paid": false, "amount": 550 },
+          "1796272235625": { "paid": false, "amount": 550 },
+          "1796272258958": { "paid": false, "amount": 1000 },
+          "1796272291428": { "paid": false, "amount": 6000 },
+          "1796272302214": { "paid": false, "amount": 6000 }
+        },
+        "2027-6": {
+          "1796272161102": { "paid": false, "amount": 500 },
+          "1796272182392": { "paid": false, "amount": 1500 },
+          "1796272204926": { "paid": false, "amount": 1000 },
+          "1796272225812": { "paid": false, "amount": 550 },
+          "1796272235625": { "paid": false, "amount": 550 },
+          "1796272258958": { "paid": false, "amount": 1000 },
+          "1796272291428": { "paid": false, "amount": 6000 },
+          "1796272302214": { "paid": false, "amount": 6000 }
+        },
+        "2027-7": {
+          "1796272161102": { "paid": false, "amount": 500 },
+          "1796272182392": { "paid": false, "amount": 1500 },
+          "1796272204926": { "paid": false, "amount": 1000 },
+          "1796272225812": { "paid": false, "amount": 550 },
+          "1796272235625": { "paid": false, "amount": 550 },
+          "1796272258958": { "paid": false, "amount": 1000 },
+          "1796272291428": { "paid": false, "amount": 6000 },
+          "1796272302214": { "paid": false, "amount": 6000 }
+        },
+        "2027-8": {
+          "1796272161102": { "paid": false, "amount": 500 },
+          "1796272182392": { "paid": false, "amount": 1500 },
+          "1796272204926": { "paid": false, "amount": 1000 },
+          "1796272225812": { "paid": false, "amount": 550 },
+          "1796272235625": { "paid": false, "amount": 550 },
+          "1796272258958": { "paid": false, "amount": 1000 },
+          "1796272291428": { "paid": false, "amount": 6000 },
+          "1796272302214": { "paid": false, "amount": 6000 }
+        },
+        "2027-9": {
+          "1796272161102": { "paid": false, "amount": 1500 },
+          "1796272182392": { "paid": false, "amount": 1500 },
+          "1796272204926": { "paid": false, "amount": 1000 },
+          "1796272225812": { "paid": false, "amount": 550 },
+          "1796272235625": { "paid": false, "amount": 550 },
+          "1796272258958": { "paid": false, "amount": 1000 },
+          "1796272291428": { "paid": false, "amount": 6000 },
+          "1796272302214": { "paid": false, "amount": 6000 }
+        },
+        "2027-10": {
+          "1796272161102": { "paid": false, "amount": 2500 },
+          "1796272182392": { "paid": false, "amount": 1500 },
+          "1796272204926": { "paid": false, "amount": 1000 },
+          "1796272225812": { "paid": false, "amount": 550 },
+          "1796272235625": { "paid": false, "amount": 550 },
+          "1796272258958": { "paid": false, "amount": 1000 },
+          "1796272291428": { "paid": false, "amount": 6000 },
+          "1796272302214": { "paid": false, "amount": 6000 }
+        },
+        "2027-11": {
+          "1796272161102": { "paid": false, "amount": 4000 },
+          "1796272182392": { "paid": false, "amount": 1500 },
+          "1796272204926": { "paid": false, "amount": 1000 },
+          "1796272225812": { "paid": false, "amount": 550 },
+          "1796272235625": { "paid": false, "amount": 550 },
+          "1796272258958": { "paid": false, "amount": 1000 },
+          "1796272291428": { "paid": false, "amount": 6000 },
+          "1796272302214": { "paid": false, "amount": 6000 }
+        },
+        "2026-11": {
+          "1796272161102": { "paid": false, "amount": 4000 },
+          "1796272182392": { "paid": false, "amount": 1500 },
+          "1796272204926": { "paid": false, "amount": 1000 },
+          "1796272225812": { "paid": false, "amount": 550 },
+          "1796272235625": { "paid": false, "amount": 550 },
+          "1796272258958": { "paid": false, "amount": 1000 },
+          "1796272291428": { "paid": false, "amount": 6000 },
+          "1796272302214": { "paid": false, "amount": 6000 }
+        },
+        "2026-10": {
+          "1796272161102": { "paid": false, "amount": 4000 },
+          "1796272182392": { "paid": false, "amount": 1500 },
+          "1796272204926": { "paid": false, "amount": 1000 },
+          "1796272225812": { "paid": false, "amount": 550 },
+          "1796272235625": { "paid": false, "amount": 550 },
+          "1796272258958": { "paid": false, "amount": 1000 },
+          "1796272291428": { "paid": false, "amount": 6000 },
+          "1796272302214": { "paid": false, "amount": 6000 }
+        }
+      },
+      "otherPayments": [
+        {
+          "id": 1796272395333,
+          "title": "Ahmet Kredi",
+          "amount": 3750,
+          "totalMonths": 2,
+          "startYear": 2027,
+          "startMonth": 0
+        },
+        {
+          "id": 1796272529109,
+          "title": "Televizyon Hadi",
+          "amount": 2566.58,
+          "totalMonths": 10,
+          "startYear": 2027,
+          "startMonth": 0
+        },
+        {
+          "id": 1796272552933,
+          "title": "Kurutma Hadi",
+          "amount": 1771.66,
+          "totalMonths": 12,
+          "startYear": 2027,
+          "startMonth": 0
+        },
+        {
+          "id": 1796273236398,
+          "title": "Ayak Albaraka",
+          "amount": 7000,
+          "totalMonths": 5,
+          "startYear": 2027,
+          "startMonth": 0
+        }
+      ]
+    };
+
     let currentYear = 2027;
     let currentMonthIdx = 0;
     let pendingAiAction = null;
@@ -1876,15 +2206,78 @@
     let isInitialLoad = true;
     let autoSaveTimer = null;
 
-    function setTheme(themeNum) {
-      const valid = [1, 2, 3, 4, 5].includes(Number(themeNum)) ? Number(themeNum) : 1;
-      document.body.setAttribute('data-theme', String(valid));
-      document.querySelectorAll('.theme-pill').forEach(btn => {
-        btn.classList.toggle('active', Number(btn.dataset.themeVal) === valid);
-      });
-      if (state) {
-        state.theme = valid;
-        saveState();
+    let state = {
+      colorMode: 'auto',
+      lastLocalSaveAt: '',
+      lastDriveBackupAt: '',
+      customTabNames: { red: 'Abim', blue: 'Babam' },
+      redInstallments: [],
+      blueInstallments: [],
+      accountBalance: {},
+      incomes: [],
+      cardInstallments: [],
+      cardDaily: {},
+      bills: [],
+      billMonthlyStatus: {},
+      otherPayments: []
+    };
+
+    const systemDarkMedia = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+
+    function resolveEffectiveDarkMode() {
+      const mode = (state && state.colorMode) || 'auto';
+      if (mode === 'dark') return true;
+      if (mode === 'light') return false;
+      return Boolean(systemDarkMedia && systemDarkMedia.matches);
+    }
+
+    function applyColorMode() {
+      const isDark = resolveEffectiveDarkMode();
+      if (isDark) {
+        document.body.setAttribute('data-mode', 'dark');
+      } else {
+        document.body.removeAttribute('data-mode');
+      }
+
+      const iconEl = document.getElementById('modeToggleIcon');
+      const textEl = document.getElementById('modeToggleText');
+      const btnEl = document.getElementById('modeToggleBtn');
+      const mode = (state && state.colorMode) || 'auto';
+
+      if (iconEl && textEl && btnEl) {
+        if (mode === 'auto') {
+          iconEl.textContent = isDark ? '🌓' : '🌗';
+          textEl.textContent = isDark ? 'Oto (Koyu)' : 'Oto (Açık)';
+          btnEl.title = 'Mod: Otomatik (Cihaz sistemine göre) — Tıklayarak Koyu/Açık seçin';
+        } else if (isDark) {
+          iconEl.textContent = '☀️';
+          textEl.textContent = 'Açık';
+          btnEl.title = 'Şu an Koyu Mod aktif — Açık Moda geçmek için tıklayın';
+        } else {
+          iconEl.textContent = '🌙';
+          textEl.textContent = 'Koyu';
+          btnEl.title = 'Şu an Açık Mod aktif — Koyu Moda geçmek için tıklayın';
+        }
+      }
+    }
+
+    function cycleColorMode() {
+      const isDarkNow = resolveEffectiveDarkMode();
+      state.colorMode = isDarkNow ? 'light' : 'dark';
+      applyColorMode();
+      saveState();
+    }
+
+    if (systemDarkMedia) {
+      const onSystemThemeChange = () => {
+        if (!state || state.colorMode === 'auto') {
+          applyColorMode();
+        }
+      };
+      if (typeof systemDarkMedia.addEventListener === 'function') {
+        systemDarkMedia.addEventListener('change', onSystemThemeChange);
+      } else if (typeof systemDarkMedia.addListener === 'function') {
+        systemDarkMedia.addListener(onSystemThemeChange);
       }
     }
 
@@ -1990,27 +2383,6 @@
       }
     }
 
-    let state = {
-      theme: 1,
-      lastLocalSaveAt: '',
-      lastDriveBackupAt: '',
-      customTabNames: { red: 'Abim', blue: 'Babam' },
-      redInstallments: [],
-      blueInstallments: [],
-      accountBalance: {},
-      incomes: [],
-      cardInstallments: [],
-      cardDaily: {},
-      bills: [
-        { id: 1796272161102, title: 'Doğalgaz', defaultAmount: 4000 },
-        { id: 1796272182392, title: 'Elektrik', defaultAmount: 1500 },
-        { id: 1796272204926, title: 'İnternet', defaultAmount: 1000 },
-        { id: 1796272258958, title: 'Su Faturası', defaultAmount: 1000 }
-      ],
-      billMonthlyStatus: {},
-      otherPayments: []
-    };
-
     function showAuthError(msg) {
       const box = document.getElementById('authErrorBox');
       if (!box) return;
@@ -2065,15 +2437,13 @@
 
     function updateGoogleUi() {
       const sub = document.getElementById('googleAccountSub');
-      const activeEmail = googleUserEmail || ALLOWED_EMAIL || 'Aile Muhasebesi (2027)';
+      if (sub) sub.textContent = DISPLAY_OWNER_NAME;
+
       if (googleAccessToken) {
-        sub.textContent = activeEmail;
-        setCloudStatus(hasUnsavedDriveChanges ? `☁️ ${activeEmail} (Otomatik yedekleniyor...)` : `☁️ ${activeEmail} bağlı`);
+        setCloudStatus(hasUnsavedDriveChanges ? `☁️ ${DISPLAY_OWNER_NAME} (Otomatik yedekleniyor...)` : `☁️ ${DISPLAY_OWNER_NAME} bağlı`);
       } else if (isAuthorizedToday()) {
-        sub.textContent = activeEmail;
-        setCloudStatus(hasUnsavedDriveChanges ? `⚠️ Yerel kaydedildi (Drive oturumu kapalı)` : `✅ Bugün onaylandı (${activeEmail})`);
+        setCloudStatus(hasUnsavedDriveChanges ? `⚠️ ${DISPLAY_OWNER_NAME} — Yerel kaydedildi` : `✅ ${DISPLAY_OWNER_NAME} — Bugün onaylandı`);
       } else {
-        sub.textContent = 'Aile Muhasebesi (2027)';
         setCloudStatus('☁️ Yerel veriler hazır');
       }
       updateTimestampsUi();
@@ -2099,7 +2469,7 @@
               if (ALLOWED_EMAIL && googleUserEmail && googleUserEmail.toLowerCase() !== ALLOWED_EMAIL.toLowerCase()) {
                 googleAccessToken = null;
                 setUnlocked(false);
-                showAuthError(`Bu hesap (${googleUserEmail}) yetkili değil. Sadece <strong>${ALLOWED_EMAIL}</strong> ile giriş yapılabilir.`);
+                showAuthError('Bu hesap yetkili değil. Sadece yetkili hesap ile giriş yapılabilir.');
                 return;
               }
 
@@ -2165,7 +2535,7 @@
         setCloudStatus('☁️ Google Drive verileri kontrol ediliyor...');
         const file = await findDriveBackupFile();
         if (!file) {
-          setCloudStatus(`☁️ ${googleUserEmail || 'Google'} bağlı — ilk yedek oluşturuluyor...`);
+          setCloudStatus(`☁️ ${DISPLAY_OWNER_NAME} bağlı — ilk yedek oluşturuluyor...`);
           await syncDriveNow(false);
           return;
         }
@@ -2176,14 +2546,15 @@
         if (!dl.ok) throw new Error('Drive verisi indirilemedi');
         const cloudState = await dl.json();
         if (cloudState && typeof cloudState === 'object') {
-          state = { ...state, ...cloudState };
+          const preservedMode = state.colorMode;
+          state = { ...state, ...cloudState, colorMode: cloudState.colorMode || preservedMode || 'auto' };
           if (!state.lastDriveBackupAt && file.modifiedTime) {
             state.lastDriveBackupAt = file.modifiedTime;
           }
           normalizeState();
+          applyColorMode();
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           hasUnsavedDriveChanges = false;
-          setTheme(state.theme || 1);
           renderAll();
           updateGoogleUi();
           if (showAlert) alert('Google Drive yedeğiniz başarıyla yüklendi!');
@@ -2258,7 +2629,7 @@
     }
 
     function normalizeState() {
-      if (!state.theme) state.theme = 1;
+      if (!['auto', 'light', 'dark'].includes(state.colorMode)) state.colorMode = 'auto';
       if (!state.accountBalance) state.accountBalance = {};
       if (!state.customTabNames) state.customTabNames = { red: 'Abim', blue: 'Babam' };
       if (!state.customTabNames.red) state.customTabNames.red = 'Abim';
@@ -2277,16 +2648,30 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('cebim_app_2027_v4');
+        const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          state = { ...state, ...parsed };
+          state = {
+            ...BUNDLED_BACKUP_DATA,
+            ...parsed,
+            colorMode: parsed.colorMode || 'auto'
+          };
+        } else {
+          state = {
+            ...BUNDLED_BACKUP_DATA,
+            colorMode: 'auto',
+            lastLocalSaveAt: new Date().toISOString(),
+            lastDriveBackupAt: ''
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         }
         normalizeState();
-        setTheme(state.theme);
+        applyColorMode();
       } catch (e) {
         console.error('Veri okuma hatası:', e);
+        state = { ...BUNDLED_BACKUP_DATA, colorMode: 'auto' };
         normalizeState();
+        applyColorMode();
       } finally {
         isInitialLoad = false;
       }
@@ -2694,7 +3079,7 @@
 
     function ensureDailyRows() {
       const key = getMonthKey();
-      if (!state.cardDaily[key]) {
+      if (!state.cardDaily[key] || !Array.isArray(state.cardDaily[key]) || state.cardDaily[key].length === 0) {
         state.cardDaily[key] = Array.from({ length: 50 }, () => ({ desc: '', amount: '' }));
       }
       return state.cardDaily[key];
@@ -2977,7 +3362,7 @@
           </div>
           <div class="item-right">
             <span class="item-amount" style="color:${amountColor};">${formatMoney(inst.amount)}</span>
-            <button class="btn-icon del" onclick="deletePersonInstallment('${colorKey}', ${inst.id})">✕</button>
+            <button type="button" class="btn-icon del" onclick="deletePersonInstallment('${colorKey}', ${inst.id})">✕</button>
           </div>
         </div>
       `).join('');
@@ -2987,6 +3372,7 @@
       updateTabLabels();
       updateTotalsOnly();
       updateTimestampsUi();
+      applyColorMode();
 
       const accInput = document.getElementById('accountBalanceInput');
       if (accInput && document.activeElement !== accInput) {
@@ -3009,7 +3395,7 @@
               </div>
               <div class="item-right">
                 <span class="item-amount text-blue">${formatMoney(d.amount)}</span>
-                <button class="btn-icon check" onclick="toggleBillPaid(${b.id})" title="Ödendi İşaretle">✓</button>
+                <button type="button" class="btn-icon check" onclick="toggleBillPaid(${b.id})" title="Ödendi İşaretle">✓</button>
               </div>
             </div>
           `;
@@ -3034,7 +3420,7 @@
                    value="${escapeHtml(r.desc)}" ${onDescChangeAttr} onkeydown="handleDailyInputKeydown(event, ${idx})" />
             <input type="number" id="dailyAmountInput_${idx}" placeholder="0 ₺" step="0.01"
                    value="${r.amount}" ${onAmountChangeAttr} onkeydown="handleDailyInputKeydown(event, ${idx})" />
-            <button class="btn-icon del" onclick="clearDailyRow(${idx})" title="Satırı Temizle">✕</button>
+            <button type="button" class="btn-icon del" onclick="clearDailyRow(${idx})" title="Satırı Temizle">✕</button>
           </div>
         `;
       }).join('');
@@ -3055,7 +3441,7 @@
             </div>
             <div class="item-right">
               <span class="item-amount text-amber">${formatMoney(inst.amount)}</span>
-              <button class="btn-icon del" onclick="deleteCardInstallment(${inst.id})">✕</button>
+              <button type="button" class="btn-icon del" onclick="deleteCardInstallment(${inst.id})">✕</button>
             </div>
           </div>
         `).join('');
@@ -3093,7 +3479,7 @@
             </div>
             <div class="item-right">
               <span class="item-amount text-green">${formatMoney(inc.amount)}</span>
-              <button class="btn-icon del" onclick="deleteIncome(${inc.id})">✕</button>
+              <button type="button" class="btn-icon del" onclick="deleteIncome(${inc.id})">✕</button>
             </div>
           </div>
         `).join('');
@@ -3114,8 +3500,8 @@
               <div class="item-right">
                 <span class="item-amount text-blue" style="cursor:pointer; text-decoration:underline;"
                       onclick="editBillAmount(${b.id})" title="Tutarı Düzenle">${formatMoney(d.amount)}</span>
-                <button class="btn-icon check ${d.paid ? 'active' : ''}" onclick="toggleBillPaid(${b.id})">✓</button>
-                <button class="btn-icon del" onclick="deleteBill(${b.id})">✕</button>
+                <button type="button" class="btn-icon check ${d.paid ? 'active' : ''}" onclick="toggleBillPaid(${b.id})">✓</button>
+                <button type="button" class="btn-icon del" onclick="deleteBill(${b.id})">✕</button>
               </div>
             </div>
           `;
@@ -3140,7 +3526,7 @@
             </div>
             <div class="item-right">
               <span class="item-amount text-red">${formatMoney(o.amount)}</span>
-              <button class="btn-icon del" onclick="deleteOtherPayment(${o.id})">✕</button>
+              <button type="button" class="btn-icon del" onclick="deleteOtherPayment(${o.id})">✕</button>
             </div>
           </div>
         `).join('');
@@ -3184,9 +3570,10 @@
       reader.onload = function(e) {
         try {
           const imported = JSON.parse(e.target.result);
-          state = { ...state, ...imported };
+          const prevMode = state.colorMode;
+          state = { ...state, ...imported, colorMode: imported.colorMode || prevMode || 'auto' };
           normalizeState();
-          setTheme(state.theme || 1);
+          applyColorMode();
           saveState();
           renderAll();
           closeDataModal();
@@ -3201,7 +3588,7 @@
     function resetAllData() {
       if (!confirm('Tüm kayıtlı veriler silinip sıfırdan tertemiz bir sayfa açılacak. Emin misiniz?')) return;
       state = {
-        theme: state.theme || 1,
+        colorMode: state.colorMode || 'auto',
         lastLocalSaveAt: new Date().toISOString(),
         lastDriveBackupAt: state.lastDriveBackupAt || '',
         customTabNames: { red: 'Abim', blue: 'Babam' },
