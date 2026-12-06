@@ -43,6 +43,81 @@
       min-height: 100vh;
     }
 
+    /* Kilitli Giriş Ekranı */
+    .auth-gate {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(180deg, #ecfdf5 0%, #f3f6fa 55%, #eef2f7 100%);
+    }
+
+    .auth-box {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+      text-align: center;
+    }
+
+    .auth-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+      box-shadow: 0 8px 18px rgba(16, 185, 129, 0.28);
+    }
+
+    .auth-box h1 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .auth-box p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 18px;
+    }
+
+    .auth-error {
+      background: var(--danger-soft);
+      border: 1px solid #fecdd3;
+      color: #be123c;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 12px;
+      display: none;
+      line-height: 1.4;
+    }
+
+    .auth-error.show {
+      display: block;
+    }
+
+    .app-shell {
+      display: none;
+    }
+
+    .app-shell.unlocked {
+      display: block;
+    }
+
     /* Üst Başlık & Ay Seçici */
     header {
       background: var(--surface);
@@ -116,23 +191,6 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-    }
-
-    .btn-google {
-      background: #e0f2fe;
-      border: 1px solid #bae6fd;
-      color: #0369a1;
-      padding: 8px 10px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-google.connected {
-      background: #d1fae5;
-      border-color: #a7f3d0;
-      color: #047857;
     }
 
     .btn-ai-toggle {
@@ -248,6 +306,39 @@
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    .quick-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .quick-banner-text {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .btn-install-app {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #ffffff;
+      border: none;
+      padding: 9px 13px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25);
     }
 
     /* Yapay Zeka Asistan Kartı */
@@ -904,448 +995,473 @@
 </head>
 <body>
 
-  <header>
-    <div class="top-bar">
-      <div class="brand">
-        <div class="brand-icon">₺</div>
-        <div class="brand-title">
-          <h1>Cebim</h1>
-          <span id="googleAccountSub">Aile Muhasebesi (2027)</span>
+  <!-- KİLİT EKRANI: Giriş yapılmadan hiçbir veri gösterilmez -->
+  <div class="auth-gate" id="authGate">
+    <div class="auth-box">
+      <div class="auth-logo">₺</div>
+      <h1>Cebim</h1>
+      <p>
+        Verileriniz kilitli tutulur. Muhasebe verilerinize ulaşmak ve Google Drive yedeğinizi açmak için yetkili Gmail hesabınızla giriş yapın.
+      </p>
+      <button type="button" class="btn" style="background:#0284c7; padding:13px 16px; font-size:14px;" onclick="connectGoogleDrive()">
+        🔐 Google Hesabı ile Giriş Yap
+      </button>
+      <div class="auth-error" id="authErrorBox"></div>
+    </div>
+  </div>
+
+  <!-- KİLİT AÇILDIKTAN SONRA GÖRÜNEN UYGULAMA -->
+  <div class="app-shell" id="appShell">
+    <header>
+      <div class="top-bar">
+        <div class="brand">
+          <div class="brand-icon">₺</div>
+          <div class="brand-title">
+            <h1>Cebim</h1>
+            <span id="googleAccountSub">Aile Muhasebesi (2027)</span>
+          </div>
         </div>
-      </div>
-      <div class="header-actions">
-        <button class="btn-google" id="googleConnectBtn" onclick="connectGoogleDrive()">☁️ Google</button>
-        <button class="btn-ai-toggle" onclick="toggleAiBox()">
-          <span class="ai-spark-badge">✦</span>
-          <span>AI</span>
-        </button>
-        <button class="btn-data" onclick="openDataModal()">⚙️ Yedek</button>
-      </div>
-    </div>
-
-    <div class="cloud-bar">
-      <span id="cloudStatusText">☁️ Yerel mod aktif (Google bağlı değil)</span>
-      <button type="button" onclick="syncDriveNow(true)" style="background:none;border:none;color:var(--primary);font-weight:800;font-size:11px;cursor:pointer;">Şimdi Eşitle</button>
-    </div>
-
-    <div class="month-selector">
-      <button class="month-btn" onclick="changeMonth(-1)">‹</button>
-      <div class="month-display">
-        <div class="month-name" id="headerMonthTitle">OCAK 2027</div>
-        <div class="month-sub" id="headerMonthSub">15 Ocak Maaş Dönemi</div>
-      </div>
-      <button class="month-btn" onclick="changeMonth(1)">›</button>
-    </div>
-  </header>
-
-  <main class="container">
-    <!-- 1. ÖZET EKRANI -->
-    <section id="page-home" class="page active">
-      <!-- Yapay Zeka Metin Dağıtıcı (Özet Ekranında En Üstte) -->
-      <div class="ai-card" id="aiCard">
-        <div class="ai-header">
-          <span class="ai-title">
+        <div class="header-actions">
+          <button class="btn-ai-toggle" onclick="toggleAiBox()">
             <span class="ai-spark-badge">✦</span>
-            <span>Akıllı Taksit ve Sekme Dağıtıcı</span>
-          </span>
-          <span style="font-size:11px; color:var(--primary); font-weight:700;">Ekle + Güncelle</span>
-        </div>
-        <div class="ai-hint">
-          Ekleme: <em>"Abim 4 taksit 1500 tl klima"</em> / <em>"Babam kredi 6 ay 3200 tl araç"</em><br/>
-          Güncelleme: <em>"Güncelle abim klima 1800 tl"</em> / <em>"Değiştir doğalgaz 4500 tl"</em>
-        </div>
-        <textarea class="ai-textarea" id="aiInput" placeholder="Komutu buraya yazın..."></textarea>
-        <div class="ai-actions">
-          <button class="btn btn-secondary" onclick="parseAiCommand()">🔍 Çözümle</button>
-          <button class="btn" id="aiApplyBtn" onclick="applyAiParsed()" style="display:none;">✅ Uygula</button>
-        </div>
-        <div class="ai-status" id="aiStatus"></div>
-        <div class="ai-preview" id="aiPreview"></div>
-      </div>
-
-      <div class="hero-card" id="heroCard">
-        <div class="hero-top">
-          <span class="hero-label" id="heroMonthLabel">OCAK KALAN PARA</span>
-          <span class="hero-badge" id="heroStatusBadge">Bütçe Artıda</span>
-        </div>
-        <div class="hero-amount" id="heroRemaining">0,00 ₺</div>
-        <div class="hero-footer">
-          <span>Gelir: <strong id="heroIncome">0,00 ₺</strong></span>
-          <span>Gider: <strong id="heroExpense">0,00 ₺</strong></span>
-        </div>
-        <div class="hero-account-row">
-          <span>🏦 Hesabımdaki Para</span>
-          <strong id="heroAccountMoney">0,00 ₺</strong>
+            <span>AI</span>
+          </button>
+          <button class="btn-data" onclick="openDataModal()">⚙️ Yedek</button>
         </div>
       </div>
 
-      <div class="summary-grid">
-        <div class="stat-card" onclick="switchTab('income')">
-          <div class="stat-header">
-            <span>Aylık Gelirler</span>
-            <span>💰</span>
-          </div>
-          <div class="stat-value text-green" id="sumIncome">0,00 ₺</div>
-          <div class="stat-sub" id="sumIncomeCount">0 gelir kalemi</div>
-          <div class="stat-account-line">
-            <span>Hesabımdaki:</span>
-            <span id="sumAccountMoney">0,00 ₺</span>
-          </div>
-        </div>
-
-        <div class="stat-card" onclick="switchTab('card')">
-          <div class="stat-header">
-            <span>Kredi Kartı</span>
-            <span>💳</span>
-          </div>
-          <div class="stat-value text-amber" id="sumCard">0,00 ₺</div>
-          <div class="stat-sub" id="sumCardCount">0 taksit + 0 harcama</div>
-        </div>
-
-        <div class="stat-card" onclick="switchTab('bills')">
-          <div class="stat-header">
-            <span>Faturalar</span>
-            <span>🧾</span>
-          </div>
-          <div class="stat-value text-blue" id="sumBills">0,00 ₺</div>
-          <div class="stat-sub" id="sumBillsCount">0 fatura</div>
-        </div>
-
-        <div class="stat-card" onclick="switchTab('other')">
-          <div class="stat-header">
-            <span>Diğer Ödemeler</span>
-            <span>📦</span>
-          </div>
-          <div class="stat-value text-red" id="sumOther">0,00 ₺</div>
-          <div class="stat-sub" id="sumOtherCount">0 ödeme kalemi</div>
-        </div>
-
-        <div class="stat-card stat-red" onclick="switchTab('red')">
-          <div class="stat-header">
-            <span id="homeRedTitle">Abim Taksit</span>
-            <span>🔴</span>
-          </div>
-          <div class="stat-value" style="color:#dc2626;" id="sumRed">0,00 ₺</div>
-          <div class="stat-sub" id="sumRedCount">Bu ay 0 taksit</div>
-        </div>
-
-        <div class="stat-card stat-blue" onclick="switchTab('blue')">
-          <div class="stat-header">
-            <span id="homeBlueTitle">Babam Taksit</span>
-            <span>🔵</span>
-          </div>
-          <div class="stat-value" style="color:#2563eb;" id="sumBlue">0,00 ₺</div>
-          <div class="stat-sub" id="sumBlueCount">Bu ay 0 taksit</div>
-        </div>
+      <div class="cloud-bar">
+        <span id="cloudStatusText">☁️ Google Drive bağlı</span>
+        <button type="button" onclick="syncDriveNow(true)" style="background:none;border:none;color:var(--primary);font-weight:800;font-size:11px;cursor:pointer;">Şimdi Eşitle</button>
       </div>
 
-      <div class="card">
-        <div class="card-title">
-          <span>🔔 Bekleyen Faturalar</span>
-          <span style="font-size:12px; color:var(--primary); cursor:pointer;" onclick="switchTab('bills')">Tümünü Gör</span>
+      <div class="month-selector">
+        <button class="month-btn" onclick="changeMonth(-1)">‹</button>
+        <div class="month-display">
+          <div class="month-name" id="headerMonthTitle">OCAK 2027</div>
+          <div class="month-sub" id="headerMonthSub">15 Ocak Maaş Dönemi</div>
         </div>
-        <div class="item-list" id="homePendingBills"></div>
+        <button class="month-btn" onclick="changeMonth(1)">›</button>
       </div>
-    </section>
+    </header>
 
-    <!-- 2. KREDİ KARTI EKRANI -->
-    <section id="page-card" class="page">
-      <div class="card">
-        <div class="card-title">
-          <span>➕ Yeni Kredi Kartı Taksiti Ekle</span>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Açıklama (Örn: Elbise)</label>
-            <input type="text" id="ccInstTitle" placeholder="Elbise, Market, Beyaz Eşya..." />
+    <main class="container">
+      <!-- 1. ÖZET EKRANI -->
+      <section id="page-home" class="page active">
+        <div class="quick-banner">
+          <div class="quick-banner-text">
+            <strong>Cebim Uygulaması</strong><br/>
+            Dosyayı telefona indir veya ana ekrana ekle.
           </div>
+          <button type="button" class="btn-install-app" onclick="downloadOrInstallApp()">📲 Uygulamayı İndir</button>
         </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Aylık Taksit Tutarı (₺)</label>
-            <input type="number" id="ccInstAmount" placeholder="1250" step="0.01" />
-          </div>
-          <div class="form-group">
-            <label>Taksit Sayısı (Ay)</label>
-            <input type="number" id="ccInstMonths" placeholder="3" min="1" max="36" />
-          </div>
-        </div>
-        <button class="btn" onclick="addCardInstallment()">Taksiti Ekle (Bu Aydan Başlar)</button>
-      </div>
 
-      <div class="card">
-        <div class="card-title">
-          <span>📌 Aktif Kart Taksitleri</span>
-          <span class="text-amber" id="ccInstTotal">0,00 ₺</span>
+        <!-- Yapay Zeka Metin Dağıtıcı (Özet Ekranında En Üstte) -->
+        <div class="ai-card" id="aiCard">
+          <div class="ai-header">
+            <span class="ai-title">
+              <span class="ai-spark-badge">✦</span>
+              <span>Akıllı Taksit ve Sekme Dağıtıcı</span>
+            </span>
+            <span style="font-size:11px; color:var(--primary); font-weight:700;">Ekle + Güncelle</span>
+          </div>
+          <div class="ai-hint">
+            Ekleme: <em>"Abim 4 taksit 1500 tl klima"</em> / <em>"Babam kredi 6 ay 3200 tl araç"</em><br/>
+            Güncelleme: <em>"Güncelle abim klima 1800 tl"</em> / <em>"Değiştir doğalgaz 4500 tl"</em>
+          </div>
+          <textarea class="ai-textarea" id="aiInput" placeholder="Komutu buraya yazın..."></textarea>
+          <div class="ai-actions">
+            <button class="btn btn-secondary" onclick="parseAiCommand()">🔍 Çözümle</button>
+            <button class="btn" id="aiApplyBtn" onclick="applyAiParsed()" style="display:none;">✅ Uygula</button>
+          </div>
+          <div class="ai-status" id="aiStatus"></div>
+          <div class="ai-preview" id="aiPreview"></div>
         </div>
-        <div class="item-list" id="ccInstallmentList"></div>
-      </div>
 
-      <div class="card">
-        <div class="card-title">
-          <span>🛒 Günlük Kart Harcamaları (50 Satır)</span>
-          <span class="text-amber" id="ccDailyTotal">0,00 ₺</span>
+        <div class="hero-card" id="heroCard">
+          <div class="hero-top">
+            <span class="hero-label" id="heroMonthLabel">OCAK KALAN PARA</span>
+            <span class="hero-badge" id="heroStatusBadge">Bütçe Artıda</span>
+          </div>
+          <div class="hero-amount" id="heroRemaining">0,00 ₺</div>
+          <div class="hero-footer">
+            <span>Gelir: <strong id="heroIncome">0,00 ₺</strong></span>
+            <span>Gider: <strong id="heroExpense">0,00 ₺</strong></span>
+          </div>
+          <div class="hero-account-row">
+            <span>🏦 Hesabımdaki Para</span>
+            <strong id="heroAccountMoney">0,00 ₺</strong>
+          </div>
         </div>
-        <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
-          Satırlara yazdığınız harcamalar anında kaydedilir ve toplama eklenir.
-        </p>
-        <div class="daily-rows" id="ccDailyRows"></div>
-      </div>
-    </section>
 
-    <!-- 3. GELİRLER EKRANI -->
-    <section id="page-income" class="page">
-      <div class="card account-card">
-        <div class="card-title">
-          <span>🏦 Hesabımdaki Para</span>
-          <span class="text-green" id="accSectionTotal">0,00 ₺</span>
-        </div>
-        <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
-          Seçili ay için hesabınızda bulunan parayı girin; özet ekranında toplam gelire eklensin ve altında ayrıca görünsün.
-        </p>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Hesaptaki Tutar (₺)</label>
-            <input type="number" id="accountBalanceInput" placeholder="0.00" step="0.01" oninput="updateAccountBalance(this.value)" />
+        <div class="summary-grid">
+          <div class="stat-card" onclick="switchTab('income')">
+            <div class="stat-header">
+              <span>Aylık Gelirler</span>
+              <span>💰</span>
+            </div>
+            <div class="stat-value text-green" id="sumIncome">0,00 ₺</div>
+            <div class="stat-sub" id="sumIncomeCount">0 gelir kalemi</div>
+            <div class="stat-account-line">
+              <span>Hesabımdaki:</span>
+              <span id="sumAccountMoney">0,00 ₺</span>
+            </div>
           </div>
-        </div>
-      </div>
 
-      <div class="card">
-        <div class="card-title"><span>➕ Gelir Ekle</span></div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Gelir Adı</label>
-            <input type="text" id="incTitle" placeholder="Maaş, Ek Ders, Kira Geliri..." />
+          <div class="stat-card" onclick="switchTab('card')">
+            <div class="stat-header">
+              <span>Kredi Kartı</span>
+              <span>💳</span>
+            </div>
+            <div class="stat-value text-amber" id="sumCard">0,00 ₺</div>
+            <div class="stat-sub" id="sumCardCount">0 taksit + 0 harcama</div>
           </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Tutar (₺)</label>
-            <input type="number" id="incAmount" placeholder="45000" step="0.01" />
-          </div>
-          <div class="form-group">
-            <label>Gelir Tipi</label>
-            <select id="incType">
-              <option value="standard">Her Ay Standart (Otomatik)</option>
-              <option value="once">Sadece Seçili Ay (Tek Sefer)</option>
-            </select>
-          </div>
-        </div>
-        <button class="btn" onclick="addIncome()">Geliri Kaydet</button>
-      </div>
 
-      <div class="card">
-        <div class="card-title">
-          <span>💵 Bu Ayki Gelir Listesi (Hesap Dahil)</span>
-          <span class="text-green" id="incListTotal">0,00 ₺</span>
-        </div>
-        <div class="item-list" id="incomeList"></div>
-      </div>
-    </section>
+          <div class="stat-card" onclick="switchTab('bills')">
+            <div class="stat-header">
+              <span>Faturalar</span>
+              <span>🧾</span>
+            </div>
+            <div class="stat-value text-blue" id="sumBills">0,00 ₺</div>
+            <div class="stat-sub" id="sumBillsCount">0 fatura</div>
+          </div>
 
-    <!-- 4. FATURALAR EKRANI -->
-    <section id="page-bills" class="page">
-      <div class="card">
-        <div class="card-title"><span>➕ Sabit / Aylık Fatura Ekle</span></div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Fatura Adı</label>
-            <input type="text" id="billTitle" placeholder="Elektrik, Doğalgaz, Su, İnternet..." />
+          <div class="stat-card" onclick="switchTab('other')">
+            <div class="stat-header">
+              <span>Diğer Ödemeler</span>
+              <span>📦</span>
+            </div>
+            <div class="stat-value text-red" id="sumOther">0,00 ₺</div>
+            <div class="stat-sub" id="sumOtherCount">0 ödeme kalemi</div>
           </div>
-          <div class="form-group" style="max-width:130px;">
-            <label>Tutar (₺)</label>
-            <input type="number" id="billAmount" placeholder="850" step="0.01" />
-          </div>
-        </div>
-        <button class="btn" onclick="addBill()">Faturayı Ekle (Her Ay Tekrarlar)</button>
-      </div>
 
-      <div class="card">
-        <div class="card-title">
-          <span>🧾 Aylık Faturalar (Ödeme Takibi)</span>
-          <span class="text-blue" id="billListTotal">0,00 ₺</span>
-        </div>
-        <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
-          Tutara dokunarak o aya özel fatura tutarını güncelleyebilir, onay kutusuyla ödendi işaretleyebilirsiniz.
-        </p>
-        <div class="item-list" id="billList"></div>
-      </div>
-    </section>
+          <div class="stat-card stat-red" onclick="switchTab('red')">
+            <div class="stat-header">
+              <span id="homeRedTitle">Abim Taksit</span>
+              <span>🔴</span>
+            </div>
+            <div class="stat-value" style="color:#dc2626;" id="sumRed">0,00 ₺</div>
+            <div class="stat-sub" id="sumRedCount">Bu ay 0 taksit</div>
+          </div>
 
-    <!-- 5. DİĞER ÖDEMELER -->
-    <section id="page-other" class="page">
-      <div class="card">
-        <div class="card-title"><span>➕ Kart Dışı Ödeme / Taksit Ekle</span></div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Ödeme Açıklaması</label>
-            <input type="text" id="othTitle" placeholder="Kira, Elden Taksit, Kreş, Aidat..." />
+          <div class="stat-card stat-blue" onclick="switchTab('blue')">
+            <div class="stat-header">
+              <span id="homeBlueTitle">Babam Taksit</span>
+              <span>🔵</span>
+            </div>
+            <div class="stat-value" style="color:#2563eb;" id="sumBlue">0,00 ₺</div>
+            <div class="stat-sub" id="sumBlueCount">Bu ay 0 taksit</div>
           </div>
         </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Aylık Tutar (₺)</label>
-            <input type="number" id="othAmount" placeholder="5000" step="0.01" />
-          </div>
-          <div class="form-group">
-            <label>Kaç Ay Sürecek? (0 = Sürekli)</label>
-            <input type="number" id="othMonths" placeholder="1" min="0" max="60" value="1" />
-          </div>
-        </div>
-        <button class="btn" onclick="addOtherPayment()">Ödemeyi Ekle</button>
-      </div>
 
-      <div class="card">
-        <div class="card-title">
-          <span>📦 Bu Ayki Diğer Ödemeler</span>
-          <span class="text-red" id="othListTotal">0,00 ₺</span>
-        </div>
-        <div class="item-list" id="otherList"></div>
-      </div>
-    </section>
-
-    <!-- 6. KIRMIZI SEKME (ABİM) -->
-    <section id="page-red" class="page">
-      <div class="hero-card">
-        <div class="hero-top">
-          <span class="hero-label" id="redHeroLabel">OCAK ABİM TAKSİT TOPLAMI</span>
-          <span class="hero-badge">🔴 Abim</span>
-        </div>
-        <div class="hero-amount" id="redHeroAmount">0,00 ₺</div>
-        <div class="hero-footer">
-          <span>Bu Ayki Taksit: <strong id="redHeroCount">0 adet</strong></span>
-          <span>Özete Etkisiz</span>
-        </div>
-      </div>
-
-      <div class="card red-accent">
-        <div class="card-title">
-          <span style="color:#dc2626;">🔴 Yeni Taksit Girişi</span>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Açıklama</label>
-            <input type="text" id="redInstTitle" placeholder="Kredi / Kart taksit açıklaması..." />
+        <div class="card">
+          <div class="card-title">
+            <span>🔔 Bekleyen Faturalar</span>
+            <span style="font-size:12px; color:var(--primary); cursor:pointer;" onclick="switchTab('bills')">Tümünü Gör</span>
           </div>
-          <div class="form-group" style="max-width:140px;">
-            <label>Taksit Türü</label>
-            <select id="redInstType">
-              <option value="Kredi Kartı Taksiti">Kredi Kartı Taksiti</option>
-              <option value="Kredi Taksiti">Kredi Taksiti</option>
-            </select>
-          </div>
+          <div class="item-list" id="homePendingBills"></div>
         </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Aylık Taksit Tutarı (₺)</label>
-            <input type="number" id="redInstAmount" placeholder="2500" step="0.01" />
-          </div>
-          <div class="form-group">
-            <label>Taksit Sayısı (Ay)</label>
-            <input type="number" id="redInstMonths" placeholder="6" min="1" max="60" />
-          </div>
-        </div>
-        <button class="btn btn-red" onclick="addPersonInstallment('red')">Taksiti Ekle (Seçili Aydan Başlar)</button>
-      </div>
+      </section>
 
-      <div class="card red-accent">
-        <div class="card-title">
-          <span id="redListHeaderTitle">📌 Abim — Aktif Taksitler</span>
-          <span style="color:#dc2626; font-weight:800;" id="redInstTotal">0,00 ₺</span>
-        </div>
-        <div class="item-list" id="redInstallmentList"></div>
-      </div>
-    </section>
-
-    <!-- 7. MAVİ SEKME (BABAM) -->
-    <section id="page-blue" class="page">
-      <div class="hero-card">
-        <div class="hero-top">
-          <span class="hero-label" id="blueHeroLabel">OCAK BABAM TAKSİT TOPLAMI</span>
-          <span class="hero-badge">🔵 Babam</span>
-        </div>
-        <div class="hero-amount" id="blueHeroAmount">0,00 ₺</div>
-        <div class="hero-footer">
-          <span>Bu Ayki Taksit: <strong id="blueHeroCount">0 adet</strong></span>
-          <span>Özete Etkisiz</span>
-        </div>
-      </div>
-
-      <div class="card blue-accent">
-        <div class="card-title">
-          <span style="color:#2563eb;">🔵 Yeni Taksit Girişi</span>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Açıklama</label>
-            <input type="text" id="blueInstTitle" placeholder="Kredi / Kart taksit açıklaması..." />
+      <!-- 2. KREDİ KARTI EKRANI -->
+      <section id="page-card" class="page">
+        <div class="card">
+          <div class="card-title">
+            <span>➕ Yeni Kredi Kartı Taksiti Ekle</span>
           </div>
-          <div class="form-group" style="max-width:140px;">
-            <label>Taksit Türü</label>
-            <select id="blueInstType">
-              <option value="Kredi Kartı Taksiti">Kredi Kartı Taksiti</option>
-              <option value="Kredi Taksiti">Kredi Taksiti</option>
-            </select>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Açıklama (Örn: Elbise)</label>
+              <input type="text" id="ccInstTitle" placeholder="Elbise, Market, Beyaz Eşya..." />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Aylık Taksit Tutarı (₺)</label>
+              <input type="number" id="ccInstAmount" placeholder="1250" step="0.01" />
+            </div>
+            <div class="form-group">
+              <label>Taksit Sayısı (Ay)</label>
+              <input type="number" id="ccInstMonths" placeholder="3" min="1" max="36" />
+            </div>
+          </div>
+          <button class="btn" onclick="addCardInstallment()">Taksiti Ekle (Bu Aydan Başlar)</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>📌 Aktif Kart Taksitleri</span>
+            <span class="text-amber" id="ccInstTotal">0,00 ₺</span>
+          </div>
+          <div class="item-list" id="ccInstallmentList"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>🛒 Günlük Kart Harcamaları (50 Satır)</span>
+            <span class="text-amber" id="ccDailyTotal">0,00 ₺</span>
+          </div>
+          <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+            Satırlara yazdığınız harcamalar anında kaydedilir ve toplama eklenir.
+          </p>
+          <div class="daily-rows" id="ccDailyRows"></div>
+        </div>
+      </section>
+
+      <!-- 3. GELİRLER EKRANI -->
+      <section id="page-income" class="page">
+        <div class="card account-card">
+          <div class="card-title">
+            <span>🏦 Hesabımdaki Para</span>
+            <span class="text-green" id="accSectionTotal">0,00 ₺</span>
+          </div>
+          <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+            Seçili ay için hesabınızda bulunan parayı girin; özet ekranında toplam gelire eklensin ve altında ayrıca görünsün.
+          </p>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Hesaptaki Tutar (₺)</label>
+              <input type="number" id="accountBalanceInput" placeholder="0.00" step="0.01" oninput="updateAccountBalance(this.value)" />
+            </div>
           </div>
         </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Aylık Taksit Tutarı (₺)</label>
-            <input type="number" id="blueInstAmount" placeholder="2500" step="0.01" />
+
+        <div class="card">
+          <div class="card-title"><span>➕ Gelir Ekle</span></div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Gelir Adı</label>
+              <input type="text" id="incTitle" placeholder="Maaş, Ek Ders, Kira Geliri..." />
+            </div>
           </div>
-          <div class="form-group">
-            <label>Taksit Sayısı (Ay)</label>
-            <input type="number" id="blueInstMonths" placeholder="6" min="1" max="60" />
+          <div class="form-row">
+            <div class="form-group">
+              <label>Tutar (₺)</label>
+              <input type="number" id="incAmount" placeholder="45000" step="0.01" />
+            </div>
+            <div class="form-group">
+              <label>Gelir Tipi</label>
+              <select id="incType">
+                <option value="standard">Her Ay Standart (Otomatik)</option>
+                <option value="once">Sadece Seçili Ay (Tek Sefer)</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn" onclick="addIncome()">Geliri Kaydet</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>💵 Bu Ayki Gelir Listesi (Hesap Dahil)</span>
+            <span class="text-green" id="incListTotal">0,00 ₺</span>
+          </div>
+          <div class="item-list" id="incomeList"></div>
+        </div>
+      </section>
+
+      <!-- 4. FATURALAR EKRANI -->
+      <section id="page-bills" class="page">
+        <div class="card">
+          <div class="card-title"><span>➕ Sabit / Aylık Fatura Ekle</span></div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Fatura Adı</label>
+              <input type="text" id="billTitle" placeholder="Elektrik, Doğalgaz, Su, İnternet..." />
+            </div>
+            <div class="form-group" style="max-width:130px;">
+              <label>Tutar (₺)</label>
+              <input type="number" id="billAmount" placeholder="850" step="0.01" />
+            </div>
+          </div>
+          <button class="btn" onclick="addBill()">Faturayı Ekle (Her Ay Tekrarlar)</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>🧾 Aylık Faturalar (Ödeme Takibi)</span>
+            <span class="text-blue" id="billListTotal">0,00 ₺</span>
+          </div>
+          <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+            Tutara dokunarak o aya özel fatura tutarını güncelleyebilir, onay kutusuyla ödendi işaretleyebilirsiniz.
+          </p>
+          <div class="item-list" id="billList"></div>
+        </div>
+      </section>
+
+      <!-- 5. DİĞER ÖDEMELER -->
+      <section id="page-other" class="page">
+        <div class="card">
+          <div class="card-title"><span>➕ Kart Dışı Ödeme / Taksit Ekle</span></div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Ödeme Açıklaması</label>
+              <input type="text" id="othTitle" placeholder="Kira, Elden Taksit, Kreş, Aidat..." />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Aylık Tutar (₺)</label>
+              <input type="number" id="othAmount" placeholder="5000" step="0.01" />
+            </div>
+            <div class="form-group">
+              <label>Kaç Ay Sürecek? (0 = Sürekli)</label>
+              <input type="number" id="othMonths" placeholder="1" min="0" max="60" value="1" />
+            </div>
+          </div>
+          <button class="btn" onclick="addOtherPayment()">Ödemeyi Ekle</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>📦 Bu Ayki Diğer Ödemeler</span>
+            <span class="text-red" id="othListTotal">0,00 ₺</span>
+          </div>
+          <div class="item-list" id="otherList"></div>
+        </div>
+      </section>
+
+      <!-- 6. KIRMIZI SEKME (ABİM) -->
+      <section id="page-red" class="page">
+        <div class="hero-card">
+          <div class="hero-top">
+            <span class="hero-label" id="redHeroLabel">OCAK ABİM TAKSİT TOPLAMI</span>
+            <span class="hero-badge">🔴 Abim</span>
+          </div>
+          <div class="hero-amount" id="redHeroAmount">0,00 ₺</div>
+          <div class="hero-footer">
+            <span>Bu Ayki Taksit: <strong id="redHeroCount">0 adet</strong></span>
+            <span>Özete Etkisiz</span>
           </div>
         </div>
-        <button class="btn btn-blue" onclick="addPersonInstallment('blue')">Taksiti Ekle (Seçili Aydan Başlar)</button>
-      </div>
 
-      <div class="card blue-accent">
-        <div class="card-title">
-          <span id="blueListHeaderTitle">📌 Babam — Aktif Taksitler</span>
-          <span style="color:#2563eb; font-weight:800;" id="blueInstTotal">0,00 ₺</span>
+        <div class="card red-accent">
+          <div class="card-title">
+            <span style="color:#dc2626;">🔴 Yeni Taksit Girişi</span>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Açıklama</label>
+              <input type="text" id="redInstTitle" placeholder="Kredi / Kart taksit açıklaması..." />
+            </div>
+            <div class="form-group" style="max-width:140px;">
+              <label>Taksit Türü</label>
+              <select id="redInstType">
+                <option value="Kredi Kartı Taksiti">Kredi Kartı Taksiti</option>
+                <option value="Kredi Taksiti">Kredi Taksiti</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Aylık Taksit Tutarı (₺)</label>
+              <input type="number" id="redInstAmount" placeholder="2500" step="0.01" />
+            </div>
+            <div class="form-group">
+              <label>Taksit Sayısı (Ay)</label>
+              <input type="number" id="redInstMonths" placeholder="6" min="1" max="60" />
+            </div>
+          </div>
+          <button class="btn btn-red" onclick="addPersonInstallment('red')">Taksiti Ekle (Seçili Aydan Başlar)</button>
         </div>
-        <div class="item-list" id="blueInstallmentList"></div>
-      </div>
-    </section>
-  </main>
 
-  <!-- Alt Navigasyon Menüsü -->
-  <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
-      <span class="nav-ico">🏠</span>
-      <span class="nav-lbl">Özet</span>
-    </button>
-    <button class="nav-btn" data-tab="card" onclick="switchTab('card')">
-      <span class="nav-ico">💳</span>
-      <span class="nav-lbl">K. Kartı</span>
-    </button>
-    <button class="nav-btn" data-tab="income" onclick="switchTab('income')">
-      <span class="nav-ico">💰</span>
-      <span class="nav-lbl">Gelirler</span>
-    </button>
-    <button class="nav-btn" data-tab="bills" onclick="switchTab('bills')">
-      <span class="nav-ico">🧾</span>
-      <span class="nav-lbl">Faturalar</span>
-    </button>
-    <button class="nav-btn" data-tab="other" onclick="switchTab('other')">
-      <span class="nav-ico">📦</span>
-      <span class="nav-lbl">Diğer</span>
-    </button>
-    <button class="nav-btn tab-red" data-tab="red" onclick="switchTab('red')">
-      <span class="nav-ico">🔴</span>
-      <span class="nav-lbl" id="navLabelRed">Abim</span>
-    </button>
-    <button class="nav-btn tab-blue" data-tab="blue" onclick="switchTab('blue')">
-      <span class="nav-ico">🔵</span>
-      <span class="nav-lbl" id="navLabelBlue">Babam</span>
-    </button>
-  </nav>
+        <div class="card red-accent">
+          <div class="card-title">
+            <span id="redListHeaderTitle">📌 Abim — Aktif Taksitler</span>
+            <span style="color:#dc2626; font-weight:800;" id="redInstTotal">0,00 ₺</span>
+          </div>
+          <div class="item-list" id="redInstallmentList"></div>
+        </div>
+      </section>
 
-  <!-- Alt Tam Beyaz Şerit -->
-  <div class="ad-spacer"></div>
+      <!-- 7. MAVİ SEKME (BABAM) -->
+      <section id="page-blue" class="page">
+        <div class="hero-card">
+          <div class="hero-top">
+            <span class="hero-label" id="blueHeroLabel">OCAK BABAM TAKSİT TOPLAMI</span>
+            <span class="hero-badge">🔵 Babam</span>
+          </div>
+          <div class="hero-amount" id="blueHeroAmount">0,00 ₺</div>
+          <div class="hero-footer">
+            <span>Bu Ayki Taksit: <strong id="blueHeroCount">0 adet</strong></span>
+            <span>Özete Etkisiz</span>
+          </div>
+        </div>
+
+        <div class="card blue-accent">
+          <div class="card-title">
+            <span style="color:#2563eb;">🔵 Yeni Taksit Girişi</span>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Açıklama</label>
+              <input type="text" id="blueInstTitle" placeholder="Kredi / Kart taksit açıklaması..." />
+            </div>
+            <div class="form-group" style="max-width:140px;">
+              <label>Taksit Türü</label>
+              <select id="blueInstType">
+                <option value="Kredi Kartı Taksiti">Kredi Kartı Taksiti</option>
+                <option value="Kredi Taksiti">Kredi Taksiti</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Aylık Taksit Tutarı (₺)</label>
+              <input type="number" id="blueInstAmount" placeholder="2500" step="0.01" />
+            </div>
+            <div class="form-group">
+              <label>Taksit Sayısı (Ay)</label>
+              <input type="number" id="blueInstMonths" placeholder="6" min="1" max="60" />
+            </div>
+          </div>
+          <button class="btn btn-blue" onclick="addPersonInstallment('blue')">Taksiti Ekle (Seçili Aydan Başlar)</button>
+        </div>
+
+        <div class="card blue-accent">
+          <div class="card-title">
+            <span id="blueListHeaderTitle">📌 Babam — Aktif Taksitler</span>
+            <span style="color:#2563eb; font-weight:800;" id="blueInstTotal">0,00 ₺</span>
+          </div>
+          <div class="item-list" id="blueInstallmentList"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Alt Navigasyon Menüsü -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
+        <span class="nav-ico">🏠</span>
+        <span class="nav-lbl">Özet</span>
+      </button>
+      <button class="nav-btn" data-tab="card" onclick="switchTab('card')">
+        <span class="nav-ico">💳</span>
+        <span class="nav-lbl">K. Kartı</span>
+      </button>
+      <button class="nav-btn" data-tab="income" onclick="switchTab('income')">
+        <span class="nav-ico">💰</span>
+        <span class="nav-lbl">Gelirler</span>
+      </button>
+      <button class="nav-btn" data-tab="bills" onclick="switchTab('bills')">
+        <span class="nav-ico">🧾</span>
+        <span class="nav-lbl">Faturalar</span>
+      </button>
+      <button class="nav-btn" data-tab="other" onclick="switchTab('other')">
+        <span class="nav-ico">📦</span>
+        <span class="nav-lbl">Diğer</span>
+      </button>
+      <button class="nav-btn tab-red" data-tab="red" onclick="switchTab('red')">
+        <span class="nav-ico">🔴</span>
+        <span class="nav-lbl" id="navLabelRed">Abim</span>
+      </button>
+      <button class="nav-btn tab-blue" data-tab="blue" onclick="switchTab('blue')">
+        <span class="nav-ico">🔵</span>
+        <span class="nav-lbl" id="navLabelBlue">Babam</span>
+      </button>
+    </nav>
+
+    <!-- Alt Tam Beyaz Şerit -->
+    <div class="ad-spacer"></div>
+  </div>
 
   <!-- Veri Yedekleme & Sıfırlama Modalı -->
   <div class="modal-backdrop" id="dataModal">
@@ -1358,7 +1474,7 @@
         Verileriniz telefonunuzda ve bağlı Google hesabınızın Drive uygulama alanında otomatik saklanır.
       </p>
       <div style="display:flex; flex-direction:column; gap:10px;">
-        <button class="btn" style="background:#0284c7;" onclick="connectGoogleDrive()">☁️ Google Hesabını Bağla / Giriş Yap</button>
+        <button class="btn" style="background:#0284c7;" onclick="downloadOrInstallApp()">📲 Uygulamayı İndir (.html)</button>
         <button class="btn" onclick="syncDriveNow(true)">⬆️ Şimdi Google Drive'a Kaydet</button>
         <button class="btn btn-secondary" onclick="pullFromGoogleDrive(true)">⬇️ Google Drive'dan Şimdi Yükle</button>
         <button class="btn btn-secondary" onclick="exportBackup()">📥 Yedeği Dosya Olarak İndir (.json)</button>
@@ -1366,6 +1482,7 @@
           📤 Yedekten Geri Yükle
           <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
         </label>
+        <button class="btn btn-secondary" onclick="lockAppSession()">🔒 Oturumu Kilitle</button>
         <button class="btn btn-danger" onclick="resetAllData()">🗑️ Tüm Verileri Temizle (Sıfırdan Başla)</button>
       </div>
     </div>
@@ -1374,7 +1491,8 @@
   <script>
     const STORAGE_KEY = 'cebim_app_2027_v3';
     const GOOGLE_CLIENT_ID = '895415405955-949c0fshuc2g3jktknj9kq723btk31j2.apps.googleusercontent.com';
-    const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.appdata';
+    const ALLOWED_EMAIL = ''; // Kendi Gmail adresinizi buraya yazın, örn: 'ornek@gmail.com'
+    const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/userinfo.email';
     const DRIVE_FILE_NAME = 'cebim_yedek_2027.json';
 
     const MONTHS_TR = [
@@ -1395,6 +1513,28 @@
     let googleUserEmail = '';
     let tokenClient = null;
     let driveSyncTimer = null;
+    let deferredInstallPrompt = null;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    function downloadOrInstallApp() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt = null;
+      }
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Cebim_2027.html';
+      a.click();
+      URL.revokeObjectURL(url);
+      alert('Cebim_2027.html telefonunuza indirildi! İndirilenler klasöründen açabilir veya tarayıcı menüsünden "Ana ekrana ekle" diyebilirsiniz.');
+    }
 
     let state = {
       "customTabNames": {
@@ -1748,17 +1888,48 @@
       ]
     };
 
+    function showAuthError(msg) {
+      const box = document.getElementById('authErrorBox');
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.add('show');
+    }
+
+    function hideAuthError() {
+      const box = document.getElementById('authErrorBox');
+      if (!box) return;
+      box.textContent = '';
+      box.classList.remove('show');
+    }
+
+    function setUnlocked(unlocked) {
+      const gate = document.getElementById('authGate');
+      const shell = document.getElementById('appShell');
+      if (unlocked) {
+        gate.style.display = 'none';
+        shell.classList.add('unlocked');
+        renderAll();
+      } else {
+        shell.classList.remove('unlocked');
+        gate.style.display = 'flex';
+      }
+    }
+
+    function lockAppSession() {
+      googleAccessToken = null;
+      googleUserEmail = '';
+      closeDataModal();
+      setUnlocked(false);
+    }
+
     function setCloudStatus(msg) {
       const el = document.getElementById('cloudStatusText');
       if (el) el.textContent = msg;
     }
 
     function updateGoogleUi() {
-      const btn = document.getElementById('googleConnectBtn');
       const sub = document.getElementById('googleAccountSub');
       if (googleAccessToken) {
-        btn.classList.add('connected');
-        btn.textContent = '☁️ Bağlı';
         if (googleUserEmail) {
           sub.textContent = googleUserEmail;
           setCloudStatus(`☁️ ${googleUserEmail} bağlı (Otomatik Drive kaydı aktif)`);
@@ -1766,16 +1937,14 @@
           setCloudStatus('☁️ Google Drive bağlı (Otomatik kayıt aktif)');
         }
       } else {
-        btn.classList.remove('connected');
-        btn.textContent = '☁️ Google';
         sub.textContent = 'Aile Muhasebesi (2027)';
-        setCloudStatus('☁️ Yerel mod aktif (Google bağlı değil)');
+        setCloudStatus('☁️ Oturum kapalı');
       }
     }
 
     function initGoogleClient(interactive = false) {
       if (!window.google || !google.accounts || !google.accounts.oauth2) {
-        if (interactive) alert('Google giriş servisi henüz yüklenmedi, lütfen birkaç saniye sonra tekrar deneyin.');
+        if (interactive) showAuthError('Google giriş servisi henüz yüklenmedi, lütfen birkaç saniye sonra tekrar deneyin.');
         return;
       }
       if (!tokenClient) {
@@ -1786,8 +1955,20 @@
             if (tokenResponse && tokenResponse.access_token) {
               googleAccessToken = tokenResponse.access_token;
               await fetchGoogleUserProfile();
+
+              if (ALLOWED_EMAIL && googleUserEmail.toLowerCase() !== ALLOWED_EMAIL.trim().toLowerCase()) {
+                googleAccessToken = null;
+                setUnlocked(false);
+                showAuthError(`Bu hesap (${googleUserEmail || 'Bilinmeyen'}) yetkili değil. Sadece ${ALLOWED_EMAIL} ile giriş yapılabilir.`);
+                return;
+              }
+
+              hideAuthError();
+              setUnlocked(true);
               updateGoogleUi();
               await pullFromGoogleDrive(false);
+            } else if (interactive) {
+              showAuthError('Google girişi tamamlanamadı.');
             }
           }
         });
@@ -1799,9 +1980,10 @@
 
     function connectGoogleDrive() {
       if (window.location.protocol === 'file:') {
-        alert('Google girişi yerel dosya (file://) yerine GitHub Pages (https://...) üzerinden açıldığında çalışır.');
+        showAuthError('Google girişi yerel dosya (file://) yerine GitHub Pages (https://...) üzerinden açıldığında çalışır.');
         return;
       }
+      hideAuthError();
       initGoogleClient(true);
     }
 
@@ -2911,7 +3093,7 @@
     }
 
     loadState();
-    renderAll();
+    setUnlocked(false);
     updateGoogleUi();
   </script>
 </body>
