@@ -55,7 +55,7 @@
 
     .auth-box {
       width: 100%;
-      max-width: 400px;
+      max-width: 420px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 24px;
@@ -136,12 +136,17 @@
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
 
+    .header-inner {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
     .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 10px;
-      gap: 6px;
+      gap: 8px;
     }
 
     .brand {
@@ -510,6 +515,11 @@
       padding: 14px;
       cursor: pointer;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .stat-card:hover {
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07);
     }
 
     .stat-card:active {
@@ -845,9 +855,16 @@
 
     .daily-row {
       display: grid;
-      grid-template-columns: 32px 1fr 105px 32px;
+      grid-template-columns: 36px 1fr 115px 34px;
       gap: 6px;
       align-items: center;
+    }
+
+    .daily-row.first-entry-row {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 12px;
+      padding: 5px 6px;
     }
 
     .row-num {
@@ -862,7 +879,7 @@
       font-size: 13px;
     }
 
-    /* Alt Navigasyon Menüsü */
+    /* Navigasyon Menüsü (Mobil: Alt, Masaüstü: Üst) */
     nav.bottom-nav {
       position: fixed;
       left: 0;
@@ -881,7 +898,7 @@
       gap: 2px;
     }
 
-    /* Alt Tam Beyaz Şerit */
+    /* Alt Tam Beyaz Şerit (Mobil) */
     .ad-spacer {
       position: fixed;
       left: 0;
@@ -908,6 +925,7 @@
       border-radius: 10px;
       padding: 4px 1px;
       min-width: 0;
+      transition: all 0.14s ease;
     }
 
     .nav-btn .nav-ico {
@@ -952,6 +970,197 @@
       color: #ffffff;
       background: #2563eb;
       border-color: #2563eb;
+    }
+
+    /* MASAÜSTÜ / PC GÖRÜNÜMÜ (768px ve üzeri) */
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 36px;
+        font-size: 15px;
+      }
+
+      .ad-spacer {
+        display: none;
+      }
+
+      .auth-box {
+        max-width: 460px;
+        padding: 32px 28px;
+      }
+
+      header {
+        padding: 14px 24px 16px;
+      }
+
+      .header-inner {
+        max-width: 1120px;
+      }
+
+      .brand-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 22px;
+      }
+
+      .brand-title h1 {
+        font-size: 22px;
+      }
+
+      .brand-title span {
+        font-size: 12px;
+      }
+
+      .btn-data, .btn-ai-toggle {
+        padding: 10px 14px;
+        font-size: 13px;
+        border-radius: 12px;
+      }
+
+      .cloud-bar {
+        padding: 9px 14px;
+        font-size: 12px;
+      }
+
+      .cloud-timestamps {
+        font-size: 11px;
+      }
+
+      .month-selector {
+        padding: 8px 14px;
+        margin-bottom: 12px;
+      }
+
+      .month-btn {
+        width: 42px;
+        height: 42px;
+        font-size: 21px;
+      }
+
+      .month-display .month-name {
+        font-size: 20px;
+      }
+
+      /* Menüyü Üste Taşı */
+      nav.bottom-nav {
+        position: static;
+        height: auto;
+        border-top: none;
+        border-bottom: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 6px;
+        gap: 8px;
+        box-shadow: none;
+        background: var(--bg);
+      }
+
+      .nav-btn {
+        flex-direction: row;
+        gap: 7px;
+        padding: 11px 14px;
+        border-radius: 10px;
+        min-height: 44px;
+      }
+
+      .nav-btn .nav-ico {
+        font-size: 17px;
+      }
+
+      .nav-btn .nav-lbl {
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .container {
+        max-width: 1120px;
+        padding: 24px;
+      }
+
+      .hero-card {
+        padding: 26px 28px;
+        border-radius: 24px;
+      }
+
+      .hero-amount {
+        font-size: 44px;
+      }
+
+      .summary-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      .stat-card {
+        padding: 18px;
+        border-radius: 20px;
+      }
+
+      .stat-header {
+        font-size: 14px;
+      }
+
+      .stat-value {
+        font-size: 23px;
+      }
+
+      .card {
+        padding: 22px;
+        border-radius: 20px;
+      }
+
+      .card-title {
+        font-size: 17px;
+      }
+
+      .btn {
+        padding: 13px 18px;
+        font-size: 14px;
+        border-radius: 12px;
+      }
+
+      .btn-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 15px;
+      }
+
+      .daily-rows {
+        max-height: 520px;
+      }
+
+      .daily-row {
+        grid-template-columns: 44px 1fr 160px 40px;
+        gap: 10px;
+      }
+
+      /* Sekme İçeriklerini Masaüstünde Düzenli Yayma */
+      #page-home.active {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        align-items: start;
+      }
+
+      #page-home.active .ai-card,
+      #page-home.active .hero-card,
+      #page-home.active .summary-grid {
+        grid-column: 1 / -1;
+      }
+
+      #page-income.active,
+      #page-bills.active,
+      #page-other.active,
+      #page-red.active,
+      #page-blue.active {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        align-items: start;
+      }
+
+      #page-red.active .hero-card,
+      #page-blue.active .hero-card {
+        grid-column: 1 / -1;
+      }
     }
 
     /* Modal */
@@ -1013,45 +1222,78 @@
   <!-- UYGULAMA EKRANI -->
   <div class="app-shell" id="appShell">
     <header>
-      <div class="top-bar">
-        <div class="brand">
-          <div class="brand-icon">₺</div>
-          <div class="brand-title">
-            <h1>Cebim</h1>
-            <span id="googleAccountSub">Aile Muhasebesi (2027)</span>
+      <div class="header-inner">
+        <div class="top-bar">
+          <div class="brand">
+            <div class="brand-icon">₺</div>
+            <div class="brand-title">
+              <h1>Cebim</h1>
+              <span id="googleAccountSub">Aile Muhasebesi (2027)</span>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button class="btn-ai-toggle" onclick="toggleAiBox()">
+              <span class="ai-spark-badge">✦</span>
+              <span>AI</span>
+            </button>
+            <button class="btn-data" onclick="openDataModal()">⚙️ Yedek</button>
           </div>
         </div>
-        <div class="header-actions">
-          <button class="btn-ai-toggle" onclick="toggleAiBox()">
-            <span class="ai-spark-badge">✦</span>
-            <span>AI</span>
+
+        <div class="cloud-bar">
+          <div class="cloud-meta">
+            <span id="cloudStatusText">☁️ Yerel veriler hazır</span>
+            <span class="cloud-timestamps" id="syncTimestampsText">Son Kayıt: — • Son Yedek: —</span>
+          </div>
+          <button type="button" onclick="syncDriveNow(true)" style="background:none;border:none;color:var(--primary);font-weight:800;font-size:11px;cursor:pointer;flex-shrink:0;">Şimdi Eşitle</button>
+        </div>
+
+        <div class="month-selector">
+          <button class="month-btn" onclick="changeMonth(-1)">‹</button>
+          <div class="month-display">
+            <div class="month-name" id="headerMonthTitle">OCAK 2027</div>
+            <div class="month-sub" id="headerMonthSub">15 Ocak Maaş Dönemi</div>
+          </div>
+          <button class="month-btn" onclick="changeMonth(1)">›</button>
+        </div>
+
+        <!-- Navigasyon Menüsü (Mobil: Alt, Masaüstü: Üst) -->
+        <nav class="bottom-nav" id="mainNav">
+          <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
+            <span class="nav-ico">🏠</span>
+            <span class="nav-lbl">Özet</span>
           </button>
-          <button class="btn-data" onclick="openDataModal()">⚙️ Yedek</button>
-        </div>
-      </div>
-
-      <div class="cloud-bar">
-        <div class="cloud-meta">
-          <span id="cloudStatusText">☁️ Yerel veriler hazır</span>
-          <span class="cloud-timestamps" id="syncTimestampsText">Son Kayıt: — • Son Yedek: —</span>
-        </div>
-        <button type="button" onclick="syncDriveNow(true)" style="background:none;border:none;color:var(--primary);font-weight:800;font-size:11px;cursor:pointer;flex-shrink:0;">Şimdi Eşitle</button>
-      </div>
-
-      <div class="month-selector">
-        <button class="month-btn" onclick="changeMonth(-1)">‹</button>
-        <div class="month-display">
-          <div class="month-name" id="headerMonthTitle">OCAK 2027</div>
-          <div class="month-sub" id="headerMonthSub">15 Ocak Maaş Dönemi</div>
-        </div>
-        <button class="month-btn" onclick="changeMonth(1)">›</button>
+          <button class="nav-btn" data-tab="card" onclick="switchTab('card')">
+            <span class="nav-ico">💳</span>
+            <span class="nav-lbl">K. Kartı</span>
+          </button>
+          <button class="nav-btn" data-tab="income" onclick="switchTab('income')">
+            <span class="nav-ico">💰</span>
+            <span class="nav-lbl">Gelirler</span>
+          </button>
+          <button class="nav-btn" data-tab="bills" onclick="switchTab('bills')">
+            <span class="nav-ico">🧾</span>
+            <span class="nav-lbl">Faturalar</span>
+          </button>
+          <button class="nav-btn" data-tab="other" onclick="switchTab('other')">
+            <span class="nav-ico">📦</span>
+            <span class="nav-lbl">Diğer</span>
+          </button>
+          <button class="nav-btn tab-red" data-tab="red" onclick="switchTab('red')">
+            <span class="nav-ico">🔴</span>
+            <span class="nav-lbl" id="navLabelRed">Abim</span>
+          </button>
+          <button class="nav-btn tab-blue" data-tab="blue" onclick="switchTab('blue')">
+            <span class="nav-ico">🔵</span>
+            <span class="nav-lbl" id="navLabelBlue">Babam</span>
+          </button>
+        </nav>
       </div>
     </header>
 
     <main class="container">
       <!-- 1. ÖZET EKRANI -->
       <section id="page-home" class="page active">
-        <!-- Yapay Zeka Metin Dağıtıcı (Başlangıçta Kapalı Gelir) -->
         <div class="ai-card" id="aiCard">
           <div class="ai-header">
             <span class="ai-title">
@@ -1158,8 +1400,19 @@
         </div>
       </section>
 
-      <!-- 2. KREDİ KARTI EKRANI -->
+      <!-- 2. KREDİ KARTI EKRANI (Harcamalar Üstte, Taksit Bilgileri Altta) -->
       <section id="page-card" class="page">
+        <div class="card">
+          <div class="card-title">
+            <span>🛒 Günlük Kart Harcamaları (50 Satır)</span>
+            <span class="text-amber" id="ccDailyTotal">0,00 ₺</span>
+          </div>
+          <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+            1. satıra harcama girip onayladığınızda (Enter veya alandan çıkınca) kayıt 2. satıra taşınır ve 1. satır boş kalır.
+          </p>
+          <div class="daily-rows" id="ccDailyRows"></div>
+        </div>
+
         <div class="card">
           <div class="card-title">
             <span>➕ Yeni Kredi Kartı Taksiti Ekle</span>
@@ -1189,17 +1442,6 @@
             <span class="text-amber" id="ccInstTotal">0,00 ₺</span>
           </div>
           <div class="item-list" id="ccInstallmentList"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">
-            <span>🛒 Günlük Kart Harcamaları (50 Satır)</span>
-            <span class="text-amber" id="ccDailyTotal">0,00 ₺</span>
-          </div>
-          <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
-            Satırlara yazdığınız harcamalar anında kaydedilir ve toplama eklenir.
-          </p>
-          <div class="daily-rows" id="ccDailyRows"></div>
         </div>
       </section>
 
@@ -1422,38 +1664,6 @@
       </section>
     </main>
 
-    <!-- Alt Navigasyon Menüsü -->
-    <nav class="bottom-nav">
-      <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
-        <span class="nav-ico">🏠</span>
-        <span class="nav-lbl">Özet</span>
-      </button>
-      <button class="nav-btn" data-tab="card" onclick="switchTab('card')">
-        <span class="nav-ico">💳</span>
-        <span class="nav-lbl">K. Kartı</span>
-      </button>
-      <button class="nav-btn" data-tab="income" onclick="switchTab('income')">
-        <span class="nav-ico">💰</span>
-        <span class="nav-lbl">Gelirler</span>
-      </button>
-      <button class="nav-btn" data-tab="bills" onclick="switchTab('bills')">
-        <span class="nav-ico">🧾</span>
-        <span class="nav-lbl">Faturalar</span>
-      </button>
-      <button class="nav-btn" data-tab="other" onclick="switchTab('other')">
-        <span class="nav-ico">📦</span>
-        <span class="nav-lbl">Diğer</span>
-      </button>
-      <button class="nav-btn tab-red" data-tab="red" onclick="switchTab('red')">
-        <span class="nav-ico">🔴</span>
-        <span class="nav-lbl" id="navLabelRed">Abim</span>
-      </button>
-      <button class="nav-btn tab-blue" data-tab="blue" onclick="switchTab('blue')">
-        <span class="nav-ico">🔵</span>
-        <span class="nav-lbl" id="navLabelBlue">Babam</span>
-      </button>
-    </nav>
-
     <!-- Alt Tam Beyaz Şerit -->
     <div class="ad-spacer"></div>
   </div>
@@ -1540,10 +1750,17 @@
       deferredInstallPrompt = e;
     });
 
+    function flushDriveSilently() {
+      if (hasUnsavedDriveChanges && googleAccessToken) {
+        syncDriveNow(false);
+      }
+    }
+
     window.addEventListener('beforeunload', (e) => {
       if (hasUnsavedDriveChanges) {
         if (googleAccessToken) {
-          syncDriveNow(false);
+          flushDriveSilently();
+          return;
         }
         e.preventDefault();
         e.returnValue = 'Google Drive kaydı yapılmadı. Kaydetmek istiyor musunuz?';
@@ -1551,9 +1768,11 @@
       }
     });
 
+    window.addEventListener('pagehide', flushDriveSilently);
+
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'hidden' && hasUnsavedDriveChanges && googleAccessToken) {
-        syncDriveNow(false);
+      if (document.visibilityState === 'hidden') {
+        flushDriveSilently();
       }
     });
 
@@ -2062,14 +2281,15 @@
 
     async function lockAppSession() {
       if (hasUnsavedDriveChanges) {
-        const wantSave = confirm('Değişikliklerden sonra Google Drive kaydı yapılmadı. Çıkmadan önce Google Drive\'a kaydetmek istiyor musunuz?');
-        if (wantSave) {
-          if (!googleAccessToken) {
+        if (googleAccessToken) {
+          await syncDriveNow(false);
+        } else {
+          const wantSave = confirm('Değişikliklerden sonra Google Drive kaydı yapılmadı. Çıkmadan önce Google Drive\'a kaydetmek istiyor musunuz?');
+          if (wantSave) {
             alert('Google Drive\'a kaydetmek için önce Google ile oturum açın.');
             connectGoogleDrive();
             return;
           }
-          await syncDriveNow(true);
         }
       }
       hasUnsavedDriveChanges = false;
@@ -2132,6 +2352,9 @@
               hideAuthError();
               updateGoogleUi();
               setUnlocked(true);
+              if (hasUnsavedDriveChanges) {
+                syncDriveNow(false);
+              }
             } else if (interactive) {
               showAuthError('Google girişi tamamlanamadı.');
             }
@@ -2815,6 +3038,46 @@
       updateTotalsOnly();
     }
 
+    // 1. satıra harcama girildiğinde onu 2. satıra atıp diğerlerini alta kaydırır; 1. satırı boş bırakır.
+    function commitFirstRowToSecond() {
+      const rows = ensureDailyRows();
+      const first = rows[0];
+      if (!first) return;
+      const descVal = String(first.desc || '').trim();
+      const amtNum = parseFloat(first.amount);
+      if (isNaN(amtNum) || amtNum <= 0) return;
+
+      const newEntry = {
+        desc: descVal || 'Kart Harcaması',
+        amount: amtNum
+      };
+
+      // Mevcut 1..48 satırları 2..49 konumlarına kaydır
+      for (let i = rows.length - 1; i >= 2; i--) {
+        rows[i] = { ...rows[i - 1] };
+      }
+      rows[1] = newEntry;
+      rows[0] = { desc: '', amount: '' };
+
+      saveState();
+      renderAll();
+
+      // Yeni giriş sonrası odağı tekrar boş 1. satırın açıklamasına ver
+      requestAnimationFrame(() => {
+        const firstDescInput = document.getElementById('dailyDescInput_0');
+        if (firstDescInput) firstDescInput.focus();
+      });
+    }
+
+    function handleDailyInputKeydown(event, index) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        if (index === 0) {
+          commitFirstRowToSecond();
+        }
+      }
+    }
+
     function clearDailyRow(index) {
       const rows = ensureDailyRows();
       rows[index] = { desc: '', amount: '' };
@@ -3097,6 +3360,29 @@
         }).join('');
       }
 
+      const rows = ensureDailyRows();
+      const dailyContainer = document.getElementById('ccDailyRows');
+      dailyContainer.innerHTML = rows.map((r, idx) => {
+        const isFirst = idx === 0;
+        const onAmountChangeAttr = isFirst
+          ? `oninput="updateDailyRow(${idx}, 'amount', this.value)" onchange="commitFirstRowToSecond()"`
+          : `oninput="updateDailyRow(${idx}, 'amount', this.value)"`;
+        const onDescChangeAttr = isFirst
+          ? `oninput="updateDailyRow(${idx}, 'desc', this.value)" onchange="if(parseFloat(rows[0].amount)>0) commitFirstRowToSecond()"`
+          : `oninput="updateDailyRow(${idx}, 'desc', this.value)"`;
+
+        return `
+          <div class="daily-row ${isFirst ? 'first-entry-row' : ''}">
+            <div class="row-num">${isFirst ? 'Yeni' : idx + '.'}</div>
+            <input type="text" id="dailyDescInput_${idx}" placeholder="${isFirst ? 'Yeni harcama açıklaması...' : 'Harcama açıklaması...'}"
+                   value="${escapeHtml(r.desc)}" ${onDescChangeAttr} onkeydown="handleDailyInputKeydown(event, ${idx})" />
+            <input type="number" id="dailyAmountInput_${idx}" placeholder="0 ₺" step="0.01"
+                   value="${r.amount}" ${onAmountChangeAttr} onkeydown="handleDailyInputKeydown(event, ${idx})" />
+            <button class="btn-icon del" onclick="clearDailyRow(${idx})" title="Satırı Temizle">✕</button>
+          </div>
+        `;
+      }).join('');
+
       const ccInstEl = document.getElementById('ccInstallmentList');
       const activeInst = getActiveCardInstallments();
       if (activeInst.length === 0) {
@@ -3118,19 +3404,6 @@
           </div>
         `).join('');
       }
-
-      const rows = ensureDailyRows();
-      const dailyContainer = document.getElementById('ccDailyRows');
-      dailyContainer.innerHTML = rows.map((r, idx) => `
-        <div class="daily-row">
-          <div class="row-num">${idx + 1}.</div>
-          <input type="text" placeholder="Harcama açıklaması..." value="${escapeHtml(r.desc)}"
-                 oninput="updateDailyRow(${idx}, 'desc', this.value)" />
-          <input type="number" placeholder="0 ₺" step="0.01" value="${r.amount}"
-                 oninput="updateDailyRow(${idx}, 'amount', this.value)" />
-          <button class="btn-icon del" onclick="clearDailyRow(${idx})" title="Satırı Temizle">✕</button>
-        </div>
-      `).join('');
 
       const incEl = document.getElementById('incomeList');
       const activeIncomes = getActiveIncomes();
