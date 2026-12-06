@@ -126,6 +126,66 @@
       opacity: 0.92;
     }
 
+    @keyframes newBackupBlinkLight {
+      0%, 100% {
+        background: #d1fae5;
+        border-color: #10b981;
+        color: #065f46;
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45);
+      }
+      50% {
+        background: #6ee7b7;
+        border-color: #059669;
+        color: #064e3b;
+        box-shadow: 0 0 14px 3px rgba(16, 185, 129, 0.42);
+      }
+    }
+
+    @keyframes newBackupBlinkDark {
+      0%, 100% {
+        background: rgba(16, 185, 129, 0.22);
+        border-color: #10b981;
+        color: #a7f3d0;
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
+      }
+      50% {
+        background: rgba(5, 150, 105, 0.52);
+        border-color: #34d399;
+        color: #ffffff;
+        box-shadow: 0 0 16px 3px rgba(52, 211, 153, 0.45);
+      }
+    }
+
+    .new-drive-backup-bar {
+      display: none;
+      width: 100%;
+      border: 1.5px solid #10b981;
+      border-radius: 10px;
+      padding: 8px 11px;
+      margin-bottom: 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.14s ease;
+    }
+
+    .new-drive-backup-bar.visible {
+      display: block;
+    }
+
+    body:not([data-mode="dark"]) .new-drive-backup-bar.visible {
+      animation: newBackupBlinkLight 1.05s infinite ease-in-out;
+    }
+
+    body[data-mode="dark"] .new-drive-backup-bar.visible {
+      animation: newBackupBlinkDark 1.05s infinite ease-in-out;
+    }
+
+    .new-drive-backup-bar:active {
+      transform: scale(0.98);
+    }
+
     .auth-gate {
       min-height: 100vh;
       display: flex;
@@ -377,7 +437,7 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 7px 10px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -1480,6 +1540,10 @@
           <button type="button" id="syncNowBtn" onclick="syncDriveNow(true)" style="background:none;border:none;color:var(--primary);font-weight:800;font-size:11px;cursor:pointer;flex-shrink:0;">Şimdi Eşitle</button>
         </div>
 
+        <button type="button" class="new-drive-backup-bar" id="newDriveBackupBar" onclick="applyLatestDriveBackupFromBar()">
+          <span id="newDriveBackupText">🟢 Drive'da yeni yedek var — Son sürümü yüklemek için tıkla</span>
+        </button>
+
         <div class="month-selector">
           <button type="button" class="month-btn" onclick="changeMonth(-1)">‹</button>
           <div class="month-display">
@@ -2310,8 +2374,11 @@
     let deferredInstallPrompt = null;
     let hasUnsavedDriveChanges = false;
     let syncFailedState = false;
+    let hasNewerDriveBackup = false;
+    let latestRemoteBackupStamp = '';
     let isInitialLoad = true;
     let autoSaveTimer = null;
+    let drivePollTimer = null;
 
     let state = {
       colorMode: 'auto',
@@ -2330,6 +2397,28 @@
     };
 
     const systemDarkMedia = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+
+    function updateNewDriveBackupBar() {
+      const bar = document.getElementById('newDriveBackupBar');
+      const txt = document.getElementById('newDriveBackupText');
+      if (!bar || !txt) return;
+
+      if (hasNewerDriveBackup && googleAccessToken) {
+        const stampText = latestRemoteBackupStamp ? ` (${formatDateTimeTr(latestRemoteBackupStamp)})` : '';
+        txt.textContent = `🟢 Drive'da yeni yedek var${stampText} — Son sürümü yüklemek için tıkla`;
+        bar.classList.add('visible');
+      } else {
+        bar.classList.remove('visible');
+      }
+    }
+
+    async function applyLatestDriveBackupFromBar() {
+      if (!googleAccessToken) {
+        connectGoogleDrive();
+        return;
+      }
+      await pullFromGoogleDrive(true);
+    }
 
     function resolveEffectiveDarkMode() {
       const mode = (state && state.colorMode) || 'auto';
@@ -2436,6 +2525,8 @@
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'hidden') {
         flushDriveSilently();
+      } else if (document.visibilityState === 'visible' && googleAccessToken) {
+        checkForNewerDriveBackup();
       }
     });
 
@@ -2531,6 +2622,8 @@
         }
       }
       hasUnsavedDriveChanges = false;
+      hasNewerDriveBackup = false;
+      updateNewDriveBackupBar();
       googleAccessToken = null;
       localStorage.removeItem(DAILY_AUTH_KEY);
       closeDataModal();
@@ -2575,6 +2668,16 @@
         setCloudStatus('Yerel veriler hazır', false, false);
       }
       updateTimestampsUi();
+      updateNewDriveBackupBar();
+    }
+
+    function startDrivePolling() {
+      if (drivePollTimer) clearInterval(drivePollTimer);
+      drivePollTimer = setInterval(() => {
+        if (googleAccessToken && document.visibilityState === 'visible') {
+          checkForNewerDriveBackup();
+        }
+      }, 25000);
     }
 
     function initGoogleClient(interactive = false) {
@@ -2608,6 +2711,8 @@
               syncFailedState = false;
               updateGoogleUi();
               setUnlocked(true);
+              startDrivePolling();
+              await checkForNewerDriveBackup();
               if (hasUnsavedDriveChanges) syncDriveNow(false);
             } else if (interactive) {
               showAuthError('Google girişi tamamlanamadı.');
@@ -2655,6 +2760,31 @@
       return (data.files && data.files.length > 0) ? data.files[0] : null;
     }
 
+    async function checkForNewerDriveBackup() {
+      if (!googleAccessToken || hasUnsavedDriveChanges) return;
+      try {
+        const file = await findDriveBackupFile();
+        if (!file || !file.modifiedTime) {
+          hasNewerDriveBackup = false;
+          updateNewDriveBackupBar();
+          return;
+        }
+        const remoteMs = new Date(file.modifiedTime).getTime();
+        const localBackupMs = state.lastDriveBackupAt ? new Date(state.lastDriveBackupAt).getTime() : 0;
+
+        if (!isNaN(remoteMs) && remoteMs > localBackupMs + 2000) {
+          hasNewerDriveBackup = true;
+          latestRemoteBackupStamp = file.modifiedTime;
+        } else {
+          hasNewerDriveBackup = false;
+          latestRemoteBackupStamp = '';
+        }
+        updateNewDriveBackupBar();
+      } catch (e) {
+        console.error('Drive yeni yedek kontrolü başarısız:', e);
+      }
+    }
+
     async function pullFromGoogleDrive(showAlert = false) {
       if (!googleAccessToken) {
         setCloudStatus('Yedekleme / indirme yapılamadı — Google oturumu kapalı', true, false);
@@ -2665,6 +2795,8 @@
         setCloudStatus('Google Drive verileri kontrol ediliyor...', false, false);
         const file = await findDriveBackupFile();
         if (!file) {
+          hasNewerDriveBackup = false;
+          updateNewDriveBackupBar();
           setCloudStatus(`${DISPLAY_OWNER_NAME} bağlı — ilk yedek oluşturuluyor...`, false, false);
           await syncDriveNow(false);
           return;
@@ -2685,10 +2817,12 @@
           applyColorMode();
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           hasUnsavedDriveChanges = false;
+          hasNewerDriveBackup = false;
+          latestRemoteBackupStamp = '';
           syncFailedState = false;
           renderAll();
           updateGoogleUi();
-          if (showAlert) alert('Google Drive yedeğiniz başarıyla yüklendi!');
+          if (showAlert) alert('Google Drive\'daki son sürüm bu ekrana yüklendi!');
         }
       } catch (err) {
         console.error(err);
@@ -2748,6 +2882,8 @@
         }
 
         hasUnsavedDriveChanges = false;
+        hasNewerDriveBackup = false;
+        latestRemoteBackupStamp = '';
         syncFailedState = false;
         updateGoogleUi();
         setCloudStatus('Drive\'a kaydedildi', false, false);
@@ -3505,6 +3641,7 @@
       updateTabLabels();
       updateTotalsOnly();
       updateTimestampsUi();
+      updateNewDriveBackupBar();
       applyColorMode();
 
       const accInput = document.getElementById('accountBalanceInput');
