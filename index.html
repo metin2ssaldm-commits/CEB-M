@@ -1489,12 +1489,30 @@
     let googleAccessToken = null;
     let googleUserEmail = '';
     let tokenClient = null;
-    let driveSyncTimer = null;
     let deferredInstallPrompt = null;
+    let hasUnsavedDriveChanges = false;
+    let isInitialLoad = true;
 
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
+    });
+
+    window.addEventListener('beforeunload', (e) => {
+      if (hasUnsavedDriveChanges) {
+        if (googleAccessToken) {
+          syncDriveNow(false);
+        }
+        e.preventDefault();
+        e.returnValue = 'Google Drive kaydı yapılmadı. Kaydetmek istiyor musunuz?';
+        return e.returnValue;
+      }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden' && hasUnsavedDriveChanges && googleAccessToken) {
+        syncDriveNow(false);
+      }
     });
 
     function downloadApkPackage() {
@@ -1998,7 +2016,19 @@
       }
     }
 
-    function lockAppSession() {
+    async function lockAppSession() {
+      if (hasUnsavedDriveChanges) {
+        const wantSave = confirm('Değişikliklerden sonra Google Drive kaydı yapılmadı. Çıkmadan önce Google Drive\'a kaydetmek istiyor musunuz?');
+        if (wantSave) {
+          if (!googleAccessToken) {
+            alert('Google Drive\'a kaydetmek için önce Google ile oturum açın.');
+            connectGoogleDrive();
+            return;
+          }
+          await syncDriveNow(true);
+        }
+      }
+      hasUnsavedDriveChanges = false;
       googleAccessToken = null;
       localStorage.removeItem(DAILY_AUTH_KEY);
       closeDataModal();
@@ -2015,10 +2045,10 @@
       const activeEmail = googleUserEmail || ALLOWED_EMAIL || 'Aile Muhasebesi (2027)';
       if (googleAccessToken) {
         sub.textContent = activeEmail;
-        setCloudStatus(`☁️ ${activeEmail} bağlı`);
+        setCloudStatus(hasUnsavedDriveChanges ? `☁️ ${activeEmail} (Kaydedilmemiş değişiklik var)` : `☁️ ${activeEmail} bağlı`);
       } else if (isAuthorizedToday()) {
         sub.textContent = activeEmail;
-        setCloudStatus(`✅ Bugün onaylandı (${activeEmail})`);
+        setCloudStatus(hasUnsavedDriveChanges ? `⚠️ Drive kaydı bekleniyor` : `✅ Bugün onaylandı (${activeEmail})`);
       } else {
         sub.textContent = 'Aile Muhasebesi (2027)';
         setCloudStatus('☁️ Yerel veriler hazır');
@@ -2034,9 +2064,9 @@
         tokenClient = google.accounts.oauth2.initTokenClient({
           client_id: GOOGLE_CLIENT_ID,
           scope: DRIVE_SCOPE,
-          error_callback: (err) => {
+          error_callback: () => {
             if (interactive) {
-              showAuthError('Google giriş penceresi açılamadı veya kapatıldı. Google Cloud Console > Audience > Test users kısmında <strong>metin2ssaldm@gmail.com</strong> eklendiğinden emin olun.');
+              showAuthError('Google giriş penceresi açılamadı veya kapatıldı.');
             }
           },
           callback: async (tokenResponse) => {
@@ -2058,7 +2088,7 @@
               updateGoogleUi();
               setUnlocked(true);
             } else if (interactive) {
-              showAuthError('Google girişi tamamlanamadı. Google Cloud Console > Audience > Test users bölümünde <strong>metin2ssaldm@gmail.com</strong> ekli olmalıdır.');
+              showAuthError('Google girişi tamamlanamadı.');
             }
           }
         });
@@ -2070,7 +2100,7 @@
 
     function connectGoogleDrive() {
       if (window.location.protocol === 'file:') {
-        showAuthError('Google girişi GitHub Pages (https://...) üzerinden açıldığında çalışır.');
+        showAuthError('Google girişi HTTPS / uygulama ortamı üzerinden açıldığında çalışır.');
         return;
       }
       hideAuthError();
@@ -2126,6 +2156,7 @@
           state = { ...state, ...cloudState };
           normalizeState();
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          hasUnsavedDriveChanges = false;
           renderAll();
           setCloudStatus(`☁️ ${googleUserEmail || 'Google'} senkronize (${new Date().toLocaleTimeString('tr-TR')})`);
           if (showAlert) alert('Google Drive yedeğiniz başarıyla yüklendi!');
@@ -2140,7 +2171,7 @@
     async function syncDriveNow(showAlert = false) {
       if (!googleAccessToken) {
         if (showAlert) connectGoogleDrive();
-        return;
+        return false;
       }
       try {
         setCloudStatus('☁️ Google Drive\'a kaydediliyor...');
@@ -2189,21 +2220,16 @@
           if (!res.ok) throw new Error('Drive kayıt hatası');
         }
 
+        hasUnsavedDriveChanges = false;
         setCloudStatus(`☁️ Drive'a kaydedildi (${new Date().toLocaleTimeString('tr-TR')})`);
         if (showAlert) alert('Veriler Google Drive\'a kaydedildi!');
+        return true;
       } catch (err) {
         console.error(err);
         setCloudStatus('⚠️ Drive kayıt hatası');
         if (showAlert) alert('Drive kayıt hatası: ' + err.message);
+        return false;
       }
-    }
-
-    function scheduleDriveSync() {
-      if (!googleAccessToken) return;
-      clearTimeout(driveSyncTimer);
-      driveSyncTimer = setTimeout(() => {
-        syncDriveNow(false);
-      }, 1500);
     }
 
     function normalizeState() {
@@ -2226,13 +2252,18 @@
       } catch (e) {
         console.error('Veri okuma hatası:', e);
         normalizeState();
+      } finally {
+        isInitialLoad = false;
       }
     }
 
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        scheduleDriveSync();
+        if (!isInitialLoad) {
+          hasUnsavedDriveChanges = true;
+          updateGoogleUi();
+        }
       } catch (e) {
         console.error('Veri kaydetme hatası:', e);
       }
