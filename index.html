@@ -1,0 +1,2918 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Cebim - Aile Muhasebesi</title>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --surface-2: #eef2f7;
+      --border: #dfe6ef;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #059669;
+      --primary-dark: #047857;
+      --primary-soft: #d1fae5;
+      --danger: #e11d48;
+      --danger-soft: #ffe4e6;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --info: #0284c7;
+      --info-soft: #e0f2fe;
+      --nav-height: 70px;
+      --ad-safe-area: 26px;
+      --ad-bar-color: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding-bottom: calc(var(--nav-height) + var(--ad-safe-area) + 18px);
+      min-height: 100vh;
+    }
+
+    /* Üst Başlık & Ay Seçici */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 6px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 19px;
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    .brand-title span {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-data {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-google {
+      background: #e0f2fe;
+      border: 1px solid #bae6fd;
+      color: #0369a1;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-google.connected {
+      background: #d1fae5;
+      border-color: #a7f3d0;
+      color: #047857;
+    }
+
+    .btn-ai-toggle {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      border: 1px solid #334155;
+      color: #ffffff;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ai-spark-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #6366f1 0%, #06b6d4 100%);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(99, 102, 241, 0.35);
+      flex-shrink: 0;
+    }
+
+    .cloud-bar {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .month-selector {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px 8px;
+    }
+
+    .month-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      font-size: 19px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    .month-btn:active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .month-display {
+      text-align: center;
+    }
+
+    .month-display .month-name {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: var(--text);
+    }
+
+    .month-display .month-sub {
+      font-size: 11px;
+      color: var(--primary);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    /* Konteyner & Sayfalar */
+    .container {
+      padding: 16px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Yapay Zeka Asistan Kartı */
+    .ai-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+
+    .ai-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .ai-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .ai-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .ai-textarea {
+      width: 100%;
+      min-height: 62px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text);
+      resize: vertical;
+      outline: none;
+      margin-bottom: 8px;
+    }
+
+    .ai-textarea:focus {
+      border-color: #0f172a;
+    }
+
+    .ai-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ai-actions .btn {
+      flex: 1;
+      min-width: 120px;
+    }
+
+    .ai-status {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 6px;
+      min-height: 15px;
+      line-height: 1.4;
+    }
+
+    .ai-preview {
+      margin-top: 8px;
+      background: #eef2f7;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      display: none;
+    }
+
+    .ai-preview.show {
+      display: block;
+    }
+
+    .ai-preview-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    /* Ana Ekran & Sekme Üstü Yeşil Kart */
+    .hero-card {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.25);
+      color: #ffffff;
+    }
+
+    .hero-card.negative {
+      background: linear-gradient(135deg, #f43f5e 0%, #be123c 100%);
+      box-shadow: 0 10px 24px rgba(244, 63, 94, 0.25);
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .hero-label {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .hero-badge {
+      background: rgba(255, 255, 255, 0.22);
+      padding: 4px 11px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .hero-amount {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin: 6px 0 14px;
+      color: #ffffff;
+    }
+
+    .hero-footer {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .hero-account-row {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.22);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.92);
+      font-weight: 600;
+    }
+
+    /* Özet Izgara */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .stat-card:active {
+      transform: scale(0.98);
+    }
+
+    .stat-card.stat-red {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+    }
+
+    .stat-card.stat-blue {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid #2563eb;
+    }
+
+    .stat-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .stat-card.stat-red .stat-header {
+      color: #b91c1c;
+    }
+
+    .stat-card.stat-blue .stat-header {
+      color: #1d4ed8;
+    }
+
+    .stat-value {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .stat-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .stat-account-line {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .text-green { color: var(--primary); }
+    .text-red { color: var(--danger); }
+    .text-amber { color: var(--warning); }
+    .text-blue { color: var(--info); }
+
+    /* Kartlar ve Formlar */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    .card.account-card {
+      border-left: 4px solid var(--primary);
+      background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
+    }
+
+    .card.red-accent {
+      border-top: 4px solid #ef4444;
+    }
+
+    .card.blue-accent {
+      border-top: 4px solid #2563eb;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text);
+    }
+
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .form-group {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    input, select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 12px;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 500;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .btn {
+      width: 100%;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 11px 14px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.2);
+    }
+
+    .btn:active {
+      background: var(--primary-dark);
+    }
+
+    .btn-red {
+      background: #dc2626;
+      box-shadow: 0 3px 10px rgba(220, 38, 38, 0.22);
+    }
+
+    .btn-red:active {
+      background: #b91c1c;
+    }
+
+    .btn-blue {
+      background: #2563eb;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.22);
+    }
+
+    .btn-blue:active {
+      background: #1d4ed8;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      box-shadow: none;
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      border: 1px solid #fecdd3;
+      color: var(--danger);
+      box-shadow: none;
+    }
+
+    /* Liste Öğeleri */
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .list-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .list-item.installment-highlight {
+      border-left: 4px solid var(--warning);
+      background: #fffbeb;
+    }
+
+    .list-item.red-item {
+      border-left: 4px solid #ef4444;
+      background: #fef2f2;
+    }
+
+    .list-item.blue-item {
+      border-left: 4px solid #2563eb;
+      background: #eff6ff;
+    }
+
+    .list-item.paid {
+      opacity: 0.68;
+      border-left: 4px solid var(--primary);
+      background: #f0fdf4;
+    }
+
+    .item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .item-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .badge-inst {
+      display: inline-block;
+      background: var(--warning-soft);
+      color: var(--warning);
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      margin-right: 5px;
+    }
+
+    .badge-std {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      margin-right: 5px;
+    }
+
+    .badge-red {
+      display: inline-block;
+      background: #fee2e2;
+      color: #dc2626;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      margin-right: 5px;
+    }
+
+    .badge-blue {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      margin-right: 5px;
+    }
+
+    .item-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .item-amount {
+      font-size: 15px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .btn-icon {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .btn-icon.del:active {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-icon.check.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Günlük 50 Satır Hızlı Giriş Tablosu */
+    .daily-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 440px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .daily-row {
+      display: grid;
+      grid-template-columns: 32px 1fr 105px 32px;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .row-num {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .daily-row input {
+      padding: 9px 10px;
+      font-size: 13px;
+    }
+
+    /* Alt Navigasyon Menüsü */
+    nav.bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: var(--ad-safe-area);
+      height: var(--nav-height);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: none;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 100;
+      padding: 3px 3px;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+      gap: 2px;
+    }
+
+    /* Alt Tam Beyaz Şerit */
+    .ad-spacer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: var(--ad-safe-area);
+      background: var(--ad-bar-color);
+      z-index: 90;
+      pointer-events: none;
+    }
+
+    .nav-btn {
+      flex: 1;
+      height: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      border-radius: 10px;
+      padding: 4px 1px;
+      min-width: 0;
+    }
+
+    .nav-btn .nav-ico {
+      font-size: 19px;
+      line-height: 1;
+    }
+
+    .nav-btn .nav-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .nav-btn.tab-red {
+      color: #dc2626;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+    }
+
+    .nav-btn.tab-red.active {
+      color: #ffffff;
+      background: #dc2626;
+      border-color: #dc2626;
+    }
+
+    .nav-btn.tab-blue {
+      color: #2563eb;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+    }
+
+    .nav-btn.tab-blue.active {
+      color: #ffffff;
+      background: #2563eb;
+      border-color: #2563eb;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 20px 35px rgba(15, 23, 42, 0.18);
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      padding: 16px 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">₺</div>
+        <div class="brand-title">
+          <h1>Cebim</h1>
+          <span id="googleAccountSub">Aile Muhasebesi (2027)</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-google" id="googleConnectBtn" onclick="connectGoogleDrive()">☁️ Google</button>
+        <button class="btn-ai-toggle" onclick="toggleAiBox()">
+          <span class="ai-spark-badge">✦</span>
+          <span>AI</span>
+        </button>
+        <button class="btn-data" onclick="openDataModal()">⚙️ Yedek</button>
+      </div>
+    </div>
+
+    <div class="cloud-bar">
+      <span id="cloudStatusText">☁️ Yerel mod aktif (Google bağlı değil)</span>
+      <button type="button" onclick="syncDriveNow(true)" style="background:none;border:none;color:var(--primary);font-weight:800;font-size:11px;cursor:pointer;">Şimdi Eşitle</button>
+    </div>
+
+    <div class="month-selector">
+      <button class="month-btn" onclick="changeMonth(-1)">‹</button>
+      <div class="month-display">
+        <div class="month-name" id="headerMonthTitle">OCAK 2027</div>
+        <div class="month-sub" id="headerMonthSub">15 Ocak Maaş Dönemi</div>
+      </div>
+      <button class="month-btn" onclick="changeMonth(1)">›</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. ÖZET EKRANI -->
+    <section id="page-home" class="page active">
+      <!-- Yapay Zeka Metin Dağıtıcı (Özet Ekranında En Üstte) -->
+      <div class="ai-card" id="aiCard">
+        <div class="ai-header">
+          <span class="ai-title">
+            <span class="ai-spark-badge">✦</span>
+            <span>Akıllı Taksit ve Sekme Dağıtıcı</span>
+          </span>
+          <span style="font-size:11px; color:var(--primary); font-weight:700;">Ekle + Güncelle</span>
+        </div>
+        <div class="ai-hint">
+          Ekleme: <em>"Abim 4 taksit 1500 tl klima"</em> / <em>"Babam kredi 6 ay 3200 tl araç"</em><br/>
+          Güncelleme: <em>"Güncelle abim klima 1800 tl"</em> / <em>"Değiştir doğalgaz 4500 tl"</em>
+        </div>
+        <textarea class="ai-textarea" id="aiInput" placeholder="Komutu buraya yazın..."></textarea>
+        <div class="ai-actions">
+          <button class="btn btn-secondary" onclick="parseAiCommand()">🔍 Çözümle</button>
+          <button class="btn" id="aiApplyBtn" onclick="applyAiParsed()" style="display:none;">✅ Uygula</button>
+        </div>
+        <div class="ai-status" id="aiStatus"></div>
+        <div class="ai-preview" id="aiPreview"></div>
+      </div>
+
+      <div class="hero-card" id="heroCard">
+        <div class="hero-top">
+          <span class="hero-label" id="heroMonthLabel">OCAK KALAN PARA</span>
+          <span class="hero-badge" id="heroStatusBadge">Bütçe Artıda</span>
+        </div>
+        <div class="hero-amount" id="heroRemaining">0,00 ₺</div>
+        <div class="hero-footer">
+          <span>Gelir: <strong id="heroIncome">0,00 ₺</strong></span>
+          <span>Gider: <strong id="heroExpense">0,00 ₺</strong></span>
+        </div>
+        <div class="hero-account-row">
+          <span>🏦 Hesabımdaki Para</span>
+          <strong id="heroAccountMoney">0,00 ₺</strong>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="stat-card" onclick="switchTab('income')">
+          <div class="stat-header">
+            <span>Aylık Gelirler</span>
+            <span>💰</span>
+          </div>
+          <div class="stat-value text-green" id="sumIncome">0,00 ₺</div>
+          <div class="stat-sub" id="sumIncomeCount">0 gelir kalemi</div>
+          <div class="stat-account-line">
+            <span>Hesabımdaki:</span>
+            <span id="sumAccountMoney">0,00 ₺</span>
+          </div>
+        </div>
+
+        <div class="stat-card" onclick="switchTab('card')">
+          <div class="stat-header">
+            <span>Kredi Kartı</span>
+            <span>💳</span>
+          </div>
+          <div class="stat-value text-amber" id="sumCard">0,00 ₺</div>
+          <div class="stat-sub" id="sumCardCount">0 taksit + 0 harcama</div>
+        </div>
+
+        <div class="stat-card" onclick="switchTab('bills')">
+          <div class="stat-header">
+            <span>Faturalar</span>
+            <span>🧾</span>
+          </div>
+          <div class="stat-value text-blue" id="sumBills">0,00 ₺</div>
+          <div class="stat-sub" id="sumBillsCount">0 fatura</div>
+        </div>
+
+        <div class="stat-card" onclick="switchTab('other')">
+          <div class="stat-header">
+            <span>Diğer Ödemeler</span>
+            <span>📦</span>
+          </div>
+          <div class="stat-value text-red" id="sumOther">0,00 ₺</div>
+          <div class="stat-sub" id="sumOtherCount">0 ödeme kalemi</div>
+        </div>
+
+        <div class="stat-card stat-red" onclick="switchTab('red')">
+          <div class="stat-header">
+            <span id="homeRedTitle">Abim Taksit</span>
+            <span>🔴</span>
+          </div>
+          <div class="stat-value" style="color:#dc2626;" id="sumRed">0,00 ₺</div>
+          <div class="stat-sub" id="sumRedCount">Bu ay 0 taksit</div>
+        </div>
+
+        <div class="stat-card stat-blue" onclick="switchTab('blue')">
+          <div class="stat-header">
+            <span id="homeBlueTitle">Babam Taksit</span>
+            <span>🔵</span>
+          </div>
+          <div class="stat-value" style="color:#2563eb;" id="sumBlue">0,00 ₺</div>
+          <div class="stat-sub" id="sumBlueCount">Bu ay 0 taksit</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>🔔 Bekleyen Faturalar</span>
+          <span style="font-size:12px; color:var(--primary); cursor:pointer;" onclick="switchTab('bills')">Tümünü Gör</span>
+        </div>
+        <div class="item-list" id="homePendingBills"></div>
+      </div>
+    </section>
+
+    <!-- 2. KREDİ KARTI EKRANI -->
+    <section id="page-card" class="page">
+      <div class="card">
+        <div class="card-title">
+          <span>➕ Yeni Kredi Kartı Taksiti Ekle</span>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Açıklama (Örn: Elbise)</label>
+            <input type="text" id="ccInstTitle" placeholder="Elbise, Market, Beyaz Eşya..." />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Aylık Taksit Tutarı (₺)</label>
+            <input type="number" id="ccInstAmount" placeholder="1250" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label>Taksit Sayısı (Ay)</label>
+            <input type="number" id="ccInstMonths" placeholder="3" min="1" max="36" />
+          </div>
+        </div>
+        <button class="btn" onclick="addCardInstallment()">Taksiti Ekle (Bu Aydan Başlar)</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>📌 Aktif Kart Taksitleri</span>
+          <span class="text-amber" id="ccInstTotal">0,00 ₺</span>
+        </div>
+        <div class="item-list" id="ccInstallmentList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>🛒 Günlük Kart Harcamaları (50 Satır)</span>
+          <span class="text-amber" id="ccDailyTotal">0,00 ₺</span>
+        </div>
+        <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+          Satırlara yazdığınız harcamalar anında kaydedilir ve toplama eklenir.
+        </p>
+        <div class="daily-rows" id="ccDailyRows"></div>
+      </div>
+    </section>
+
+    <!-- 3. GELİRLER EKRANI -->
+    <section id="page-income" class="page">
+      <div class="card account-card">
+        <div class="card-title">
+          <span>🏦 Hesabımdaki Para</span>
+          <span class="text-green" id="accSectionTotal">0,00 ₺</span>
+        </div>
+        <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+          Seçili ay için hesabınızda bulunan parayı girin; özet ekranında toplam gelire eklensin ve altında ayrıca görünsün.
+        </p>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Hesaptaki Tutar (₺)</label>
+            <input type="number" id="accountBalanceInput" placeholder="0.00" step="0.01" oninput="updateAccountBalance(this.value)" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>➕ Gelir Ekle</span></div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Gelir Adı</label>
+            <input type="text" id="incTitle" placeholder="Maaş, Ek Ders, Kira Geliri..." />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tutar (₺)</label>
+            <input type="number" id="incAmount" placeholder="45000" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label>Gelir Tipi</label>
+            <select id="incType">
+              <option value="standard">Her Ay Standart (Otomatik)</option>
+              <option value="once">Sadece Seçili Ay (Tek Sefer)</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn" onclick="addIncome()">Geliri Kaydet</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>💵 Bu Ayki Gelir Listesi (Hesap Dahil)</span>
+          <span class="text-green" id="incListTotal">0,00 ₺</span>
+        </div>
+        <div class="item-list" id="incomeList"></div>
+      </div>
+    </section>
+
+    <!-- 4. FATURALAR EKRANI -->
+    <section id="page-bills" class="page">
+      <div class="card">
+        <div class="card-title"><span>➕ Sabit / Aylık Fatura Ekle</span></div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Fatura Adı</label>
+            <input type="text" id="billTitle" placeholder="Elektrik, Doğalgaz, Su, İnternet..." />
+          </div>
+          <div class="form-group" style="max-width:130px;">
+            <label>Tutar (₺)</label>
+            <input type="number" id="billAmount" placeholder="850" step="0.01" />
+          </div>
+        </div>
+        <button class="btn" onclick="addBill()">Faturayı Ekle (Her Ay Tekrarlar)</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>🧾 Aylık Faturalar (Ödeme Takibi)</span>
+          <span class="text-blue" id="billListTotal">0,00 ₺</span>
+        </div>
+        <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+          Tutara dokunarak o aya özel fatura tutarını güncelleyebilir, onay kutusuyla ödendi işaretleyebilirsiniz.
+        </p>
+        <div class="item-list" id="billList"></div>
+      </div>
+    </section>
+
+    <!-- 5. DİĞER ÖDEMELER -->
+    <section id="page-other" class="page">
+      <div class="card">
+        <div class="card-title"><span>➕ Kart Dışı Ödeme / Taksit Ekle</span></div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Ödeme Açıklaması</label>
+            <input type="text" id="othTitle" placeholder="Kira, Elden Taksit, Kreş, Aidat..." />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Aylık Tutar (₺)</label>
+            <input type="number" id="othAmount" placeholder="5000" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label>Kaç Ay Sürecek? (0 = Sürekli)</label>
+            <input type="number" id="othMonths" placeholder="1" min="0" max="60" value="1" />
+          </div>
+        </div>
+        <button class="btn" onclick="addOtherPayment()">Ödemeyi Ekle</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>📦 Bu Ayki Diğer Ödemeler</span>
+          <span class="text-red" id="othListTotal">0,00 ₺</span>
+        </div>
+        <div class="item-list" id="otherList"></div>
+      </div>
+    </section>
+
+    <!-- 6. KIRMIZI SEKME (ABİM) -->
+    <section id="page-red" class="page">
+      <div class="hero-card">
+        <div class="hero-top">
+          <span class="hero-label" id="redHeroLabel">OCAK ABİM TAKSİT TOPLAMI</span>
+          <span class="hero-badge">🔴 Abim</span>
+        </div>
+        <div class="hero-amount" id="redHeroAmount">0,00 ₺</div>
+        <div class="hero-footer">
+          <span>Bu Ayki Taksit: <strong id="redHeroCount">0 adet</strong></span>
+          <span>Özete Etkisiz</span>
+        </div>
+      </div>
+
+      <div class="card red-accent">
+        <div class="card-title">
+          <span style="color:#dc2626;">🔴 Yeni Taksit Girişi</span>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Açıklama</label>
+            <input type="text" id="redInstTitle" placeholder="Kredi / Kart taksit açıklaması..." />
+          </div>
+          <div class="form-group" style="max-width:140px;">
+            <label>Taksit Türü</label>
+            <select id="redInstType">
+              <option value="Kredi Kartı Taksiti">Kredi Kartı Taksiti</option>
+              <option value="Kredi Taksiti">Kredi Taksiti</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Aylık Taksit Tutarı (₺)</label>
+            <input type="number" id="redInstAmount" placeholder="2500" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label>Taksit Sayısı (Ay)</label>
+            <input type="number" id="redInstMonths" placeholder="6" min="1" max="60" />
+          </div>
+        </div>
+        <button class="btn btn-red" onclick="addPersonInstallment('red')">Taksiti Ekle (Seçili Aydan Başlar)</button>
+      </div>
+
+      <div class="card red-accent">
+        <div class="card-title">
+          <span id="redListHeaderTitle">📌 Abim — Aktif Taksitler</span>
+          <span style="color:#dc2626; font-weight:800;" id="redInstTotal">0,00 ₺</span>
+        </div>
+        <div class="item-list" id="redInstallmentList"></div>
+      </div>
+    </section>
+
+    <!-- 7. MAVİ SEKME (BABAM) -->
+    <section id="page-blue" class="page">
+      <div class="hero-card">
+        <div class="hero-top">
+          <span class="hero-label" id="blueHeroLabel">OCAK BABAM TAKSİT TOPLAMI</span>
+          <span class="hero-badge">🔵 Babam</span>
+        </div>
+        <div class="hero-amount" id="blueHeroAmount">0,00 ₺</div>
+        <div class="hero-footer">
+          <span>Bu Ayki Taksit: <strong id="blueHeroCount">0 adet</strong></span>
+          <span>Özete Etkisiz</span>
+        </div>
+      </div>
+
+      <div class="card blue-accent">
+        <div class="card-title">
+          <span style="color:#2563eb;">🔵 Yeni Taksit Girişi</span>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Açıklama</label>
+            <input type="text" id="blueInstTitle" placeholder="Kredi / Kart taksit açıklaması..." />
+          </div>
+          <div class="form-group" style="max-width:140px;">
+            <label>Taksit Türü</label>
+            <select id="blueInstType">
+              <option value="Kredi Kartı Taksiti">Kredi Kartı Taksiti</option>
+              <option value="Kredi Taksiti">Kredi Taksiti</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Aylık Taksit Tutarı (₺)</label>
+            <input type="number" id="blueInstAmount" placeholder="2500" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label>Taksit Sayısı (Ay)</label>
+            <input type="number" id="blueInstMonths" placeholder="6" min="1" max="60" />
+          </div>
+        </div>
+        <button class="btn btn-blue" onclick="addPersonInstallment('blue')">Taksiti Ekle (Seçili Aydan Başlar)</button>
+      </div>
+
+      <div class="card blue-accent">
+        <div class="card-title">
+          <span id="blueListHeaderTitle">📌 Babam — Aktif Taksitler</span>
+          <span style="color:#2563eb; font-weight:800;" id="blueInstTotal">0,00 ₺</span>
+        </div>
+        <div class="item-list" id="blueInstallmentList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Alt Navigasyon Menüsü -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
+      <span class="nav-ico">🏠</span>
+      <span class="nav-lbl">Özet</span>
+    </button>
+    <button class="nav-btn" data-tab="card" onclick="switchTab('card')">
+      <span class="nav-ico">💳</span>
+      <span class="nav-lbl">K. Kartı</span>
+    </button>
+    <button class="nav-btn" data-tab="income" onclick="switchTab('income')">
+      <span class="nav-ico">💰</span>
+      <span class="nav-lbl">Gelirler</span>
+    </button>
+    <button class="nav-btn" data-tab="bills" onclick="switchTab('bills')">
+      <span class="nav-ico">🧾</span>
+      <span class="nav-lbl">Faturalar</span>
+    </button>
+    <button class="nav-btn" data-tab="other" onclick="switchTab('other')">
+      <span class="nav-ico">📦</span>
+      <span class="nav-lbl">Diğer</span>
+    </button>
+    <button class="nav-btn tab-red" data-tab="red" onclick="switchTab('red')">
+      <span class="nav-ico">🔴</span>
+      <span class="nav-lbl" id="navLabelRed">Abim</span>
+    </button>
+    <button class="nav-btn tab-blue" data-tab="blue" onclick="switchTab('blue')">
+      <span class="nav-ico">🔵</span>
+      <span class="nav-lbl" id="navLabelBlue">Babam</span>
+    </button>
+  </nav>
+
+  <!-- Alt Tam Beyaz Şerit -->
+  <div class="ad-spacer"></div>
+
+  <!-- Veri Yedekleme & Sıfırlama Modalı -->
+  <div class="modal-backdrop" id="dataModal">
+    <div class="modal-box">
+      <div class="card-title">
+        <span>⚙️ Veri Yönetimi ve Yedekleme</span>
+        <button class="btn-icon" onclick="closeDataModal()">✕</button>
+      </div>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px; line-height:1.4;">
+        Verileriniz telefonunuzda ve bağlı Google hesabınızın Drive uygulama alanında otomatik saklanır.
+      </p>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button class="btn" style="background:#0284c7;" onclick="connectGoogleDrive()">☁️ Google Hesabını Bağla / Giriş Yap</button>
+        <button class="btn" onclick="syncDriveNow(true)">⬆️ Şimdi Google Drive'a Kaydet</button>
+        <button class="btn btn-secondary" onclick="pullFromGoogleDrive(true)">⬇️ Google Drive'dan Şimdi Yükle</button>
+        <button class="btn btn-secondary" onclick="exportBackup()">📥 Yedeği Dosya Olarak İndir (.json)</button>
+        <label class="btn btn-secondary" style="text-align:center; cursor:pointer;">
+          📤 Yedekten Geri Yükle
+          <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
+        </label>
+        <button class="btn btn-danger" onclick="resetAllData()">🗑️ Tüm Verileri Temizle (Sıfırdan Başla)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cebim_app_2027_v3';
+    const GOOGLE_CLIENT_ID = '895415405955-949c0fshuc2g3jktknj9kq723btk31j2.apps.googleusercontent.com';
+    const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.appdata';
+    const DRIVE_FILE_NAME = 'cebim_yedek_2027.json';
+
+    const MONTHS_TR = [
+      'OCAK', 'ŞUBAT', 'MART', 'NİSAN', 'MAYIS', 'HAZİRAN',
+      'TEMMUZ', 'AĞUSTOS', 'EYLÜL', 'EKİM', 'KASIM', 'ARALIK'
+    ];
+
+    const MONTHS_TITLE_CASE = [
+      'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
+      'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'
+    ];
+
+    let currentYear = 2027;
+    let currentMonthIdx = 0;
+    let pendingAiAction = null;
+
+    let googleAccessToken = null;
+    let googleUserEmail = '';
+    let tokenClient = null;
+    let driveSyncTimer = null;
+
+    let state = {
+      "customTabNames": {
+        "red": "Abim",
+        "blue": "Babam"
+      },
+      "redInstallments": [],
+      "blueInstallments": [],
+      "accountBalance": {},
+      "incomes": [
+        {
+          "id": 1796271560970,
+          "title": "MAAŞ",
+          "amount": 112500,
+          "type": "standard",
+          "year": 2027,
+          "month": 0
+        }
+      ],
+      "cardInstallments": [
+        {
+          "id": 1796271609451,
+          "title": "Doğum",
+          "amount": 2954.55,
+          "totalMonths": 2,
+          "startYear": 2027,
+          "startMonth": 0
+        },
+        {
+          "id": 1796271697105,
+          "title": "Bisiklet",
+          "amount": 5222.22,
+          "totalMonths": 3,
+          "startYear": 2027,
+          "startMonth": 0
+        },
+        {
+          "id": 1796271751277,
+          "title": "Bisiklet Parça",
+          "amount": 1019.9,
+          "totalMonths": 1,
+          "startYear": 2027,
+          "startMonth": 0
+        },
+        {
+          "id": 1796271784246,
+          "title": "Kasko",
+          "amount": 1635.95,
+          "totalMonths": 5,
+          "startYear": 2027,
+          "startMonth": 0
+        },
+        {
+          "id": 1796271873314,
+          "title": "Çorap",
+          "amount": 783.31,
+          "totalMonths": 1,
+          "startYear": 2027,
+          "startMonth": 0
+        },
+        {
+          "id": 1796271919904,
+          "title": "Ebebek1",
+          "amount": 1012.71,
+          "totalMonths": 3,
+          "startYear": 2027,
+          "startMonth": 0
+        },
+        {
+          "id": 1796271972462,
+          "title": "Bilezik",
+          "amount": 7333.33,
+          "totalMonths": 2,
+          "startYear": 2027,
+          "startMonth": 0
+        },
+        {
+          "id": 1796272016023,
+          "title": "Ebebek2",
+          "amount": 1265.3,
+          "totalMonths": 3,
+          "startYear": 2027,
+          "startMonth": 0
+        },
+        {
+          "id": 1796272082689,
+          "title": "Silecek",
+          "amount": 400,
+          "totalMonths": 2,
+          "startYear": 2027,
+          "startMonth": 0
+        },
+        {
+          "id": 1796272443076,
+          "title": "Diş",
+          "amount": 3500,
+          "totalMonths": 1,
+          "startYear": 2027,
+          "startMonth": 0
+        },
+        {
+          "id": 1796272608969,
+          "title": "Kurutma Parça",
+          "amount": 478.7,
+          "totalMonths": 1,
+          "startYear": 2027,
+          "startMonth": 0
+        },
+        {
+          "id": 1796272665220,
+          "title": "Kamera Araç",
+          "amount": 2200,
+          "totalMonths": 3,
+          "startYear": 2027,
+          "startMonth": 0
+        }
+      ],
+      "cardDaily": {
+        "2027-0": Array.from({ length: 50 }, () => ({ desc: "", amount: "" })),
+        "2027-1": Array.from({ length: 50 }, () => ({ desc: "", amount: "" })),
+        "2027-2": Array.from({ length: 50 }, () => ({ desc: "", amount: "" })),
+        "2027-3": Array.from({ length: 50 }, () => ({ desc: "", amount: "" })),
+        "2027-4": Array.from({ length: 50 }, () => ({ desc: "", amount: "" })),
+        "2027-5": Array.from({ length: 50 }, () => ({ desc: "", amount: "" })),
+        "2027-6": Array.from({ length: 50 }, () => ({ desc: "", amount: "" })),
+        "2027-7": Array.from({ length: 50 }, () => ({ desc: "", amount: "" })),
+        "2027-8": Array.from({ length: 50 }, () => ({ desc: "", amount: "" })),
+        "2027-9": Array.from({ length: 50 }, () => ({ desc: "", amount: "" })),
+        "2027-10": Array.from({ length: 50 }, () => ({ desc: "", amount: "" })),
+        "2027-11": Array.from({ length: 50 }, () => ({ desc: "", amount: "" })),
+        "2026-11": Array.from({ length: 50 }, () => ({ desc: "", amount: "" })),
+        "2026-10": Array.from({ length: 50 }, () => ({ desc: "", amount: "" }))
+      },
+      "bills": [
+        {
+          "id": 1796272161102,
+          "title": "Doğalgaz",
+          "defaultAmount": 4000
+        },
+        {
+          "id": 1796272182392,
+          "title": "Elektrik",
+          "defaultAmount": 1500
+        },
+        {
+          "id": 1796272204926,
+          "title": "İnternet",
+          "defaultAmount": 1000
+        },
+        {
+          "id": 1796272225812,
+          "title": "Sevgi Telefon",
+          "defaultAmount": 550
+        },
+        {
+          "id": 1796272235625,
+          "title": "Metin Telefon",
+          "defaultAmount": 550
+        },
+        {
+          "id": 1796272258958,
+          "title": "Su Faturası",
+          "defaultAmount": 1000
+        },
+        {
+          "id": 1796272291428,
+          "title": "Benzin",
+          "defaultAmount": 6000
+        },
+        {
+          "id": 1796272302214,
+          "title": "Pazar",
+          "defaultAmount": 6000
+        }
+      ],
+      "billMonthlyStatus": {
+        "2027-0": {
+          "1796272161102": { "paid": false, "amount": 4000 },
+          "1796272182392": { "paid": false, "amount": 1500 },
+          "1796272204926": { "paid": false, "amount": 1000 },
+          "1796272225812": { "paid": false, "amount": 550 },
+          "1796272235625": { "paid": false, "amount": 550 },
+          "1796272258958": { "paid": false, "amount": 1000 },
+          "1796272291428": { "paid": false, "amount": 6000 },
+          "1796272302214": { "paid": false, "amount": 6000 }
+        },
+        "2027-1": {
+          "1796272161102": { "paid": false, "amount": 4000 },
+          "1796272182392": { "paid": false, "amount": 1500 },
+          "1796272204926": { "paid": false, "amount": 1000 },
+          "1796272225812": { "paid": false, "amount": 550 },
+          "1796272235625": { "paid": false, "amount": 550 },
+          "1796272258958": { "paid": false, "amount": 1000 },
+          "1796272291428": { "paid": false, "amount": 6000 },
+          "1796272302214": { "paid": false, "amount": 6000 }
+        },
+        "2027-2": {
+          "1796272161102": { "paid": false, "amount": 4000 },
+          "1796272182392": { "paid": false, "amount": 1500 },
+          "1796272204926": { "paid": false, "amount": 1000 },
+          "1796272225812": { "paid": false, "amount": 550 },
+          "1796272235625": { "paid": false, "amount": 550 },
+          "1796272258958": { "paid": false, "amount": 1000 },
+          "1796272291428": { "paid": false, "amount": 6000 },
+          "1796272302214": { "paid": false, "amount": 6000 }
+        },
+        "2027-3": {
+          "1796272161102": { "paid": false, "amount": 3000 },
+          "1796272182392": { "paid": false, "amount": 1500 },
+          "1796272204926": { "paid": false, "amount": 1000 },
+          "1796272225812": { "paid": false, "amount": 550 },
+          "1796272235625": { "paid": false, "amount": 550 },
+          "1796272258958": { "paid": false, "amount": 1000 },
+          "1796272291428": { "paid": false, "amount": 6000 },
+          "1796272302214": { "paid": false, "amount": 6000 }
+        },
+        "2027-4": {
+          "1796272161102": { "paid": false, "amount": 2000 },
+          "1796272182392": { "paid": false, "amount": 1500 },
+          "1796272204926": { "paid": false, "amount": 1000 },
+          "1796272225812": { "paid": false, "amount": 550 },
+          "1796272235625": { "paid": false, "amount": 550 },
+          "1796272258958": { "paid": false, "amount": 1000 },
+          "1796272291428": { "paid": false, "amount": 6000 },
+          "1796272302214": { "paid": false, "amount": 6000 }
+        },
+        "2027-5": {
+          "1796272161102": { "paid": false, "amount": 1000 },
+          "1796272182392": { "paid": false, "amount": 1500 },
+          "1796272204926": { "paid": false, "amount": 1000 },
+          "1796272225812": { "paid": false, "amount": 550 },
+          "1796272235625": { "paid": false, "amount": 550 },
+          "1796272258958": { "paid": false, "amount": 1000 },
+          "1796272291428": { "paid": false, "amount": 6000 },
+          "1796272302214": { "paid": false, "amount": 6000 }
+        },
+        "2027-6": {
+          "1796272161102": { "paid": false, "amount": 500 },
+          "1796272182392": { "paid": false, "amount": 1500 },
+          "1796272204926": { "paid": false, "amount": 1000 },
+          "1796272225812": { "paid": false, "amount": 550 },
+          "1796272235625": { "paid": false, "amount": 550 },
+          "1796272258958": { "paid": false, "amount": 1000 },
+          "1796272291428": { "paid": false, "amount": 6000 },
+          "1796272302214": { "paid": false, "amount": 6000 }
+        },
+        "2027-7": {
+          "1796272161102": { "paid": false, "amount": 500 },
+          "1796272182392": { "paid": false, "amount": 1500 },
+          "1796272204926": { "paid": false, "amount": 1000 },
+          "1796272225812": { "paid": false, "amount": 550 },
+          "1796272235625": { "paid": false, "amount": 550 },
+          "1796272258958": { "paid": false, "amount": 1000 },
+          "1796272291428": { "paid": false, "amount": 6000 },
+          "1796272302214": { "paid": false, "amount": 6000 }
+        },
+        "2027-8": {
+          "1796272161102": { "paid": false, "amount": 500 },
+          "1796272182392": { "paid": false, "amount": 1500 },
+          "1796272204926": { "paid": false, "amount": 1000 },
+          "1796272225812": { "paid": false, "amount": 550 },
+          "1796272235625": { "paid": false, "amount": 550 },
+          "1796272258958": { "paid": false, "amount": 1000 },
+          "1796272291428": { "paid": false, "amount": 6000 },
+          "1796272302214": { "paid": false, "amount": 6000 }
+        },
+        "2027-9": {
+          "1796272161102": { "paid": false, "amount": 1500 },
+          "1796272182392": { "paid": false, "amount": 1500 },
+          "1796272204926": { "paid": false, "amount": 1000 },
+          "1796272225812": { "paid": false, "amount": 550 },
+          "1796272235625": { "paid": false, "amount": 550 },
+          "1796272258958": { "paid": false, "amount": 1000 },
+          "1796272291428": { "paid": false, "amount": 6000 },
+          "1796272302214": { "paid": false, "amount": 6000 }
+        },
+        "2027-10": {
+          "1796272161102": { "paid": false, "amount": 2500 },
+          "1796272182392": { "paid": false, "amount": 1500 },
+          "1796272204926": { "paid": false, "amount": 1000 },
+          "1796272225812": { "paid": false, "amount": 550 },
+          "1796272235625": { "paid": false, "amount": 550 },
+          "1796272258958": { "paid": false, "amount": 1000 },
+          "1796272291428": { "paid": false, "amount": 6000 },
+          "1796272302214": { "paid": false, "amount": 6000 }
+        },
+        "2027-11": {
+          "1796272161102": { "paid": false, "amount": 4000 },
+          "1796272182392": { "paid": false, "amount": 1500 },
+          "1796272204926": { "paid": false, "amount": 1000 },
+          "1796272225812": { "paid": false, "amount": 550 },
+          "1796272235625": { "paid": false, "amount": 550 },
+          "1796272258958": { "paid": false, "amount": 1000 },
+          "1796272291428": { "paid": false, "amount": 6000 },
+          "1796272302214": { "paid": false, "amount": 6000 }
+        },
+        "2026-11": {
+          "1796272161102": { "paid": false, "amount": 4000 },
+          "1796272182392": { "paid": false, "amount": 1500 },
+          "1796272204926": { "paid": false, "amount": 1000 },
+          "1796272225812": { "paid": false, "amount": 550 },
+          "1796272235625": { "paid": false, "amount": 550 },
+          "1796272258958": { "paid": false, "amount": 1000 },
+          "1796272291428": { "paid": false, "amount": 6000 },
+          "1796272302214": { "paid": false, "amount": 6000 }
+        },
+        "2026-10": {
+          "1796272161102": { "paid": false, "amount": 4000 },
+          "1796272182392": { "paid": false, "amount": 1500 },
+          "1796272204926": { "paid": false, "amount": 1000 },
+          "1796272225812": { "paid": false, "amount": 550 },
+          "1796272235625": { "paid": false, "amount": 550 },
+          "1796272258958": { "paid": false, "amount": 1000 },
+          "1796272291428": { "paid": false, "amount": 6000 },
+          "1796272302214": { "paid": false, "amount": 6000 }
+        }
+      },
+      "otherPayments": [
+        {
+          "id": 1796272395333,
+          "title": "Ahmet Kredi",
+          "amount": 3750,
+          "totalMonths": 2,
+          "startYear": 2027,
+          "startMonth": 0
+        },
+        {
+          "id": 1796272529109,
+          "title": "Televizyon Hadi",
+          "amount": 2566.58,
+          "totalMonths": 10,
+          "startYear": 2027,
+          "startMonth": 0
+        },
+        {
+          "id": 1796272552933,
+          "title": "Kurutma Hadi",
+          "amount": 1771.66,
+          "totalMonths": 12,
+          "startYear": 2027,
+          "startMonth": 0
+        },
+        {
+          "id": 1796273236398,
+          "title": "Ayak Albaraka",
+          "amount": 7000,
+          "totalMonths": 5,
+          "startYear": 2027,
+          "startMonth": 0
+        }
+      ]
+    };
+
+    function setCloudStatus(msg) {
+      const el = document.getElementById('cloudStatusText');
+      if (el) el.textContent = msg;
+    }
+
+    function updateGoogleUi() {
+      const btn = document.getElementById('googleConnectBtn');
+      const sub = document.getElementById('googleAccountSub');
+      if (googleAccessToken) {
+        btn.classList.add('connected');
+        btn.textContent = '☁️ Bağlı';
+        if (googleUserEmail) {
+          sub.textContent = googleUserEmail;
+          setCloudStatus(`☁️ ${googleUserEmail} bağlı (Otomatik Drive kaydı aktif)`);
+        } else {
+          setCloudStatus('☁️ Google Drive bağlı (Otomatik kayıt aktif)');
+        }
+      } else {
+        btn.classList.remove('connected');
+        btn.textContent = '☁️ Google';
+        sub.textContent = 'Aile Muhasebesi (2027)';
+        setCloudStatus('☁️ Yerel mod aktif (Google bağlı değil)');
+      }
+    }
+
+    function initGoogleClient(interactive = false) {
+      if (!window.google || !google.accounts || !google.accounts.oauth2) {
+        if (interactive) alert('Google giriş servisi henüz yüklenmedi, lütfen birkaç saniye sonra tekrar deneyin.');
+        return;
+      }
+      if (!tokenClient) {
+        tokenClient = google.accounts.oauth2.initTokenClient({
+          client_id: GOOGLE_CLIENT_ID,
+          scope: DRIVE_SCOPE,
+          callback: async (tokenResponse) => {
+            if (tokenResponse && tokenResponse.access_token) {
+              googleAccessToken = tokenResponse.access_token;
+              await fetchGoogleUserProfile();
+              updateGoogleUi();
+              await pullFromGoogleDrive(false);
+            }
+          }
+        });
+      }
+      if (interactive) {
+        tokenClient.requestAccessToken({ prompt: 'consent' });
+      }
+    }
+
+    function connectGoogleDrive() {
+      if (window.location.protocol === 'file:') {
+        alert('Google girişi yerel dosya (file://) yerine GitHub Pages (https://...) üzerinden açıldığında çalışır.');
+        return;
+      }
+      initGoogleClient(true);
+    }
+
+    async function fetchGoogleUserProfile() {
+      if (!googleAccessToken) return;
+      try {
+        const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+          headers: { Authorization: `Bearer ${googleAccessToken}` }
+        });
+        if (res.ok) {
+          const info = await res.json();
+          googleUserEmail = info.email || '';
+        }
+      } catch (e) {
+        console.error('Profil bilgisi alınamadı:', e);
+      }
+    }
+
+    async function findDriveBackupFile() {
+      const q = encodeURIComponent(`name='${DRIVE_FILE_NAME}' and trashed=false`);
+      const res = await fetch(
+        `https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${q}&fields=files(id,name,modifiedTime)`,
+        { headers: { Authorization: `Bearer ${googleAccessToken}` } }
+      );
+      if (!res.ok) throw new Error('Drive dosya araması başarısız');
+      const data = await res.json();
+      return (data.files && data.files.length > 0) ? data.files[0] : null;
+    }
+
+    async function pullFromGoogleDrive(showAlert = false) {
+      if (!googleAccessToken) {
+        if (showAlert) connectGoogleDrive();
+        return;
+      }
+      try {
+        setCloudStatus('☁️ Google Drive verileri kontrol ediliyor...');
+        const file = await findDriveBackupFile();
+        if (!file) {
+          setCloudStatus(`☁️ ${googleUserEmail || 'Google'} bağlı — ilk yedek oluşturuluyor...`);
+          await syncDriveNow(false);
+          return;
+        }
+        const dl = await fetch(
+          `https://www.googleapis.com/drive/v3/files/${file.id}?alt=media`,
+          { headers: { Authorization: `Bearer ${googleAccessToken}` } }
+        );
+        if (!dl.ok) throw new Error('Drive verisi indirilemedi');
+        const cloudState = await dl.json();
+        if (cloudState && typeof cloudState === 'object') {
+          state = { ...state, ...cloudState };
+          normalizeState();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          renderAll();
+          setCloudStatus(`☁️ ${googleUserEmail || 'Google'} senkronize (${new Date().toLocaleTimeString('tr-TR')})`);
+          if (showAlert) alert('Google Drive yedeğiniz başarıyla yüklendi!');
+        }
+      } catch (err) {
+        console.error(err);
+        setCloudStatus('⚠️ Drive yükleme hatası oluştu');
+        if (showAlert) alert('Drive yükleme hatası: ' + err.message);
+      }
+    }
+
+    async function syncDriveNow(showAlert = false) {
+      if (!googleAccessToken) {
+        if (showAlert) connectGoogleDrive();
+        return;
+      }
+      try {
+        setCloudStatus('☁️ Google Drive\'a kaydediliyor...');
+        const existing = await findDriveBackupFile();
+        const jsonPayload = JSON.stringify(state, null, 2);
+
+        if (existing) {
+          const res = await fetch(
+            `https://www.googleapis.com/upload/drive/v3/files/${existing.id}?uploadType=media`,
+            {
+              method: 'PATCH',
+              headers: {
+                Authorization: `Bearer ${googleAccessToken}`,
+                'Content-Type': 'application/json'
+              },
+              body: jsonPayload
+            }
+          );
+          if (!res.ok) throw new Error('Drive güncelleme hatası');
+        } else {
+          const metadata = {
+            name: DRIVE_FILE_NAME,
+            parents: ['appDataFolder']
+          };
+          const boundary = '-------cebim_boundary_' + Date.now();
+          const multipartBody =
+            `--${boundary}\r\n` +
+            `Content-Type: application/json; charset=UTF-8\r\n\r\n` +
+            `${JSON.stringify(metadata)}\r\n` +
+            `--${boundary}\r\n` +
+            `Content-Type: application/json\r\n\r\n` +
+            `${jsonPayload}\r\n` +
+            `--${boundary}--`;
+
+          const res = await fetch(
+            'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart',
+            {
+              method: 'POST',
+              headers: {
+                Authorization: `Bearer ${googleAccessToken}`,
+                'Content-Type': `multipart/related; boundary=${boundary}`
+              },
+              body: multipartBody
+            }
+          );
+          if (!res.ok) throw new Error('Drive kayıt hatası');
+        }
+
+        setCloudStatus(`☁️ Drive'a kaydedildi (${new Date().toLocaleTimeString('tr-TR')})`);
+        if (showAlert) alert('Veriler Google Drive\'a kaydedildi!');
+      } catch (err) {
+        console.error(err);
+        setCloudStatus('⚠️ Drive kayıt hatası');
+        if (showAlert) alert('Drive kayıt hatası: ' + err.message);
+      }
+    }
+
+    function scheduleDriveSync() {
+      if (!googleAccessToken) return;
+      clearTimeout(driveSyncTimer);
+      driveSyncTimer = setTimeout(() => {
+        syncDriveNow(false);
+      }, 1500);
+    }
+
+    function normalizeState() {
+      if (!state.accountBalance) state.accountBalance = {};
+      if (!state.customTabNames) state.customTabNames = { red: 'Abim', blue: 'Babam' };
+      if (!state.customTabNames.red) state.customTabNames.red = 'Abim';
+      if (!state.customTabNames.blue) state.customTabNames.blue = 'Babam';
+      if (!Array.isArray(state.redInstallments)) state.redInstallments = [];
+      if (!Array.isArray(state.blueInstallments)) state.blueInstallments = [];
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+        }
+        normalizeState();
+      } catch (e) {
+        console.error('Veri okuma hatası:', e);
+        normalizeState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        scheduleDriveSync();
+      } catch (e) {
+        console.error('Veri kaydetme hatası:', e);
+      }
+    }
+
+    function toggleAiBox() {
+      switchTab('home');
+      const card = document.getElementById('aiCard');
+      card.style.display = (card.style.display === 'none') ? 'block' : 'none';
+    }
+
+    function parseTurkishNumber(rawStr) {
+      if (!rawStr) return NaN;
+      let cleaned = String(rawStr).replace(/\s+/g, '');
+      if (cleaned.includes(',') && cleaned.includes('.')) {
+        cleaned = cleaned.replace(/\./g, '').replace(',', '.');
+      } else if (cleaned.includes(',')) {
+        cleaned = cleaned.replace(',', '.');
+      } else if (/^\d{1,3}(\.\d{3})+$/.test(cleaned)) {
+        cleaned = cleaned.replace(/\./g, '');
+      }
+      return parseFloat(cleaned);
+    }
+
+    function parseAiCommand() {
+      const text = document.getElementById('aiInput').value.trim();
+      const previewEl = document.getElementById('aiPreview');
+      const applyBtn = document.getElementById('aiApplyBtn');
+      const statusEl = document.getElementById('aiStatus');
+
+      if (!text) {
+        statusEl.textContent = 'Lütfen önce bir ifade yazın.';
+        return;
+      }
+
+      const lower = text.toLocaleLowerCase('tr');
+      const isUpdate = /\b(güncelle|güncelleştir|değiştir|düzelt)\b/.test(lower);
+
+      let months = 1;
+      const instMatch = lower.match(/(\d+)\s*(taksit|taksitli|ay|aylık)/);
+      if (instMatch) {
+        months = Math.max(1, parseInt(instMatch[1], 10));
+      }
+
+      let amount = NaN;
+      const allNumbers = text.match(/\d+(?:[.,]\d+)?/g) || [];
+      for (const numToken of allNumbers) {
+        const val = parseTurkishNumber(numToken);
+        if (!isNaN(val) && val > 0) {
+          const idx = lower.indexOf(numToken.toLowerCase());
+          const after = lower.slice(idx + numToken.length, idx + numToken.length + 12);
+          if (/^\s*(taksit|taksitli|ay)\b/.test(after) && allNumbers.length > 1) {
+            continue;
+          }
+          amount = val;
+          break;
+        }
+      }
+
+      if (isNaN(amount) || amount <= 0) {
+        statusEl.textContent = 'Tutar bulunamadı. Örnek: "Abim 3 taksit 1500 tl klima"';
+        return;
+      }
+
+      let target = 'other';
+      let targetLabel = 'Diğer Ödemeler';
+      let debtType = 'Kredi Kartı Taksiti';
+
+      const redName = (state.customTabNames.red || 'Abim').toLocaleLowerCase('tr');
+      const blueName = (state.customTabNames.blue || 'Babam').toLocaleLowerCase('tr');
+
+      if (lower.includes('abim') || lower.includes('kırmızı') || lower.includes(redName)) {
+        target = 'red';
+        targetLabel = `🔴 ${state.customTabNames.red || 'Abim'}`;
+        debtType = lower.includes('kredi kart') || lower.includes('kart') ? 'Kredi Kartı Taksiti' : 'Kredi Taksiti';
+      } else if (lower.includes('babam') || lower.includes('mavi') || lower.includes(blueName)) {
+        target = 'blue';
+        targetLabel = `🔵 ${state.customTabNames.blue || 'Babam'}`;
+        debtType = lower.includes('kredi kart') || lower.includes('kart') ? 'Kredi Kartı Taksiti' : 'Kredi Taksiti';
+      } else if (lower.includes('maaş') || lower.includes('gelir') || lower.includes('ek ders') || lower.includes('kira gelir')) {
+        target = 'income';
+        targetLabel = '💰 Gelirler';
+      } else if (lower.includes('fatura') || lower.includes('doğalgaz') || lower.includes('elektrik') || lower.includes('su') || lower.includes('internet')) {
+        target = 'bills';
+        targetLabel = '🧾 Faturalar';
+      } else if (lower.includes('kredi kart') || lower.includes('kart') || instMatch) {
+        target = 'card';
+        targetLabel = '💳 Kredi Kartı';
+      }
+
+      let title = text
+        .replace(/\b(güncelle|güncelleştir|değiştir|düzelt|abim|babam|kırmızı|mavi|için|kredi|kartı|kart|taksit|taksitli|aylık|ay|tl|₺|lira|ekle|yaz|gir)\b/gi, ' ')
+        .replace(/\d+(?:[.,]\d+)?/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      if (!title) {
+        title = targetLabel.replace(/^[^\s]+\s/, '');
+      }
+      title = title.charAt(0).toLocaleUpperCase('tr') + title.slice(1);
+
+      pendingAiAction = {
+        mode: isUpdate ? 'update' : 'add',
+        target,
+        targetLabel,
+        debtType,
+        title,
+        amount,
+        months,
+        hasExplicitMonths: Boolean(instMatch)
+      };
+
+      statusEl.textContent = isUpdate ? 'Güncelleme komutu hazırlandı.' : 'Ekleme komutu hazırlandı.';
+      previewEl.innerHTML = `
+        <div class="ai-preview-row"><strong>İşlem:</strong><span>${isUpdate ? '🔄 Güncelle' : '➕ Yeni Ekle'}</span></div>
+        <div class="ai-preview-row"><strong>Hedef Sekme:</strong><span>${escapeHtml(targetLabel)}</span></div>
+        <div class="ai-preview-row"><strong>Açıklama:</strong><span>${escapeHtml(title)}</span></div>
+        <div class="ai-preview-row"><strong>Tutar:</strong><span>${formatMoney(amount)}</span></div>
+        <div class="ai-preview-row"><strong>Taksit / Süre:</strong><span>${months} Ay</span></div>
+      `;
+      previewEl.classList.add('show');
+      applyBtn.style.display = 'block';
+    }
+
+    function matchTitle(a, b) {
+      const x = String(a || '').toLocaleLowerCase('tr').trim();
+      const y = String(b || '').toLocaleLowerCase('tr').trim();
+      if (!x || !y) return false;
+      return x === y || x.includes(y) || y.includes(x);
+    }
+
+    function applyAiParsed() {
+      if (!pendingAiAction) return;
+      const { mode, target, debtType, title, amount, months, hasExplicitMonths } = pendingAiAction;
+      const statusEl = document.getElementById('aiStatus');
+
+      if (mode === 'update') {
+        let updated = false;
+
+        if (target === 'red') {
+          const item = state.redInstallments.find(i => matchTitle(i.title, title));
+          if (item) {
+            item.amount = amount;
+            if (hasExplicitMonths) item.totalMonths = months;
+            updated = true;
+          }
+        } else if (target === 'blue') {
+          const item = state.blueInstallments.find(i => matchTitle(i.title, title));
+          if (item) {
+            item.amount = amount;
+            if (hasExplicitMonths) item.totalMonths = months;
+            updated = true;
+          }
+        } else if (target === 'card') {
+          const item = state.cardInstallments.find(i => matchTitle(i.title, title));
+          if (item) {
+            item.amount = amount;
+            if (hasExplicitMonths) item.totalMonths = months;
+            updated = true;
+          }
+        } else if (target === 'bills') {
+          const bill = state.bills.find(b => matchTitle(b.title, title));
+          if (bill) {
+            bill.defaultAmount = amount;
+            const d = getBillMonthData(bill);
+            d.amount = amount;
+            updated = true;
+          }
+        } else if (target === 'income') {
+          const inc = state.incomes.find(i => matchTitle(i.title, title));
+          if (inc) {
+            inc.amount = amount;
+            updated = true;
+          }
+        } else {
+          const oth = state.otherPayments.find(o => matchTitle(o.title, title));
+          if (oth) {
+            oth.amount = amount;
+            if (hasExplicitMonths) oth.totalMonths = months;
+            updated = true;
+          }
+        }
+
+        if (!updated) {
+          statusEl.textContent = `"${title}" kaydı bulunamadı; yeni kayıt olarak eklendi.`;
+          applyAiParsedAsNew(target, debtType, title, amount, months);
+        } else {
+          statusEl.textContent = `"${title}" güncellendi.`;
+        }
+      } else {
+        applyAiParsedAsNew(target, debtType, title, amount, months);
+        statusEl.textContent = `"${title}" eklendi.`;
+      }
+
+      saveState();
+      renderAll();
+      document.getElementById('aiInput').value = '';
+      document.getElementById('aiPreview').classList.remove('show');
+      document.getElementById('aiApplyBtn').style.display = 'none';
+      pendingAiAction = null;
+      switchTab(target);
+    }
+
+    function applyAiParsedAsNew(target, debtType, title, amount, months) {
+      if (target === 'red') {
+        state.redInstallments.push({
+          id: Date.now(),
+          title,
+          debtType,
+          amount,
+          totalMonths: months,
+          startYear: currentYear,
+          startMonth: currentMonthIdx
+        });
+      } else if (target === 'blue') {
+        state.blueInstallments.push({
+          id: Date.now(),
+          title,
+          debtType,
+          amount,
+          totalMonths: months,
+          startYear: currentYear,
+          startMonth: currentMonthIdx
+        });
+      } else if (target === 'card') {
+        state.cardInstallments.push({
+          id: Date.now(),
+          title,
+          amount,
+          totalMonths: months,
+          startYear: currentYear,
+          startMonth: currentMonthIdx
+        });
+      } else if (target === 'bills') {
+        state.bills.push({
+          id: Date.now(),
+          title,
+          defaultAmount: amount
+        });
+      } else if (target === 'income') {
+        state.incomes.push({
+          id: Date.now(),
+          title,
+          amount,
+          type: months > 1 ? 'standard' : 'once',
+          year: currentYear,
+          month: currentMonthIdx
+        });
+      } else {
+        state.otherPayments.push({
+          id: Date.now(),
+          title,
+          amount,
+          totalMonths: months,
+          startYear: currentYear,
+          startMonth: currentMonthIdx
+        });
+      }
+    }
+
+    function getMonthKey(y = currentYear, m = currentMonthIdx) {
+      return `${y}-${m}`;
+    }
+
+    function getMonthDiff(startY, startM, targetY, targetM) {
+      return (targetY - startY) * 12 + (targetM - startM);
+    }
+
+    function formatMoney(num) {
+      const val = Number(num) || 0;
+      return val.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₺';
+    }
+
+    function getAccountBalance() {
+      const val = parseFloat(state.accountBalance[getMonthKey()]);
+      return isNaN(val) ? 0 : val;
+    }
+
+    function updateAccountBalance(value) {
+      const parsed = parseFloat(value);
+      state.accountBalance[getMonthKey()] = (!isNaN(parsed) && parsed >= 0) ? parsed : 0;
+      saveState();
+      updateTotalsOnly();
+    }
+
+    function updateTabLabels() {
+      const redName = state.customTabNames.red || 'Abim';
+      const blueName = state.customTabNames.blue || 'Babam';
+
+      document.getElementById('navLabelRed').textContent = redName;
+      document.getElementById('navLabelBlue').textContent = blueName;
+
+      document.getElementById('homeRedTitle').textContent = `${redName} Taksit`;
+      document.getElementById('homeBlueTitle').textContent = `${blueName} Taksit`;
+
+      document.getElementById('redListHeaderTitle').textContent = `📌 ${redName} — Aktif Taksitler`;
+      document.getElementById('blueListHeaderTitle').textContent = `📌 ${blueName} — Aktif Taksitler`;
+    }
+
+    function addPersonInstallment(colorKey) {
+      const titleEl = document.getElementById(colorKey + 'InstTitle');
+      const typeEl = document.getElementById(colorKey + 'InstType');
+      const amountEl = document.getElementById(colorKey + 'InstAmount');
+      const monthsEl = document.getElementById(colorKey + 'InstMonths');
+
+      const title = titleEl.value.trim();
+      const debtType = typeEl.value;
+      const amount = parseFloat(amountEl.value);
+      const totalMonths = parseInt(monthsEl.value, 10);
+
+      if (!title || isNaN(amount) || amount <= 0 || isNaN(totalMonths) || totalMonths < 1) {
+        alert('Lütfen açıklama, aylık tutar ve taksit ay sayısını doğru girin.');
+        return;
+      }
+
+      const listKey = colorKey === 'red' ? 'redInstallments' : 'blueInstallments';
+      state[listKey].push({
+        id: Date.now(),
+        title,
+        debtType,
+        amount,
+        totalMonths,
+        startYear: currentYear,
+        startMonth: currentMonthIdx
+      });
+
+      titleEl.value = '';
+      amountEl.value = '';
+      monthsEl.value = '';
+      saveState();
+      renderAll();
+    }
+
+    function deletePersonInstallment(colorKey, id) {
+      const listKey = colorKey === 'red' ? 'redInstallments' : 'blueInstallments';
+      state[listKey] = state[listKey].filter(x => x.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    function getActivePersonInstallments(colorKey) {
+      const listKey = colorKey === 'red' ? 'redInstallments' : 'blueInstallments';
+      const list = [];
+      (state[listKey] || []).forEach(inst => {
+        const diff = getMonthDiff(inst.startYear, inst.startMonth, currentYear, currentMonthIdx);
+        if (diff >= 0 && diff < inst.totalMonths) {
+          list.push({
+            ...inst,
+            currentStep: diff + 1
+          });
+        }
+      });
+      return list;
+    }
+
+    function changeMonth(delta) {
+      currentMonthIdx += delta;
+      if (currentMonthIdx > 11) {
+        currentMonthIdx = 0;
+        currentYear += 1;
+      } else if (currentMonthIdx < 0) {
+        currentMonthIdx = 11;
+        currentYear -= 1;
+      }
+      renderAll();
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + tabId).classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function addIncome() {
+      const title = document.getElementById('incTitle').value.trim();
+      const amount = parseFloat(document.getElementById('incAmount').value);
+      const type = document.getElementById('incType').value;
+
+      if (!title || isNaN(amount) || amount <= 0) {
+        alert('Lütfen geçerli bir gelir adı ve tutar girin.');
+        return;
+      }
+
+      state.incomes.push({
+        id: Date.now(),
+        title,
+        amount,
+        type,
+        year: currentYear,
+        month: currentMonthIdx
+      });
+
+      document.getElementById('incTitle').value = '';
+      document.getElementById('incAmount').value = '';
+      saveState();
+      renderAll();
+    }
+
+    function deleteIncome(id) {
+      state.incomes = state.incomes.filter(i => i.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    function getActiveIncomes() {
+      return state.incomes.filter(inc => {
+        if (inc.type === 'standard') {
+          return getMonthDiff(inc.year, inc.month, currentYear, currentMonthIdx) >= 0;
+        }
+        return inc.year === currentYear && inc.month === currentMonthIdx;
+      });
+    }
+
+    function addCardInstallment() {
+      const title = document.getElementById('ccInstTitle').value.trim();
+      const amount = parseFloat(document.getElementById('ccInstAmount').value);
+      const totalMonths = parseInt(document.getElementById('ccInstMonths').value, 10);
+
+      if (!title || isNaN(amount) || amount <= 0 || isNaN(totalMonths) || totalMonths < 1) {
+        alert('Lütfen açıklama, aylık tutar ve taksit ay sayısını doğru girin.');
+        return;
+      }
+
+      state.cardInstallments.push({
+        id: Date.now(),
+        title,
+        amount,
+        totalMonths,
+        startYear: currentYear,
+        startMonth: currentMonthIdx
+      });
+
+      document.getElementById('ccInstTitle').value = '';
+      document.getElementById('ccInstAmount').value = '';
+      document.getElementById('ccInstMonths').value = '';
+      saveState();
+      renderAll();
+    }
+
+    function deleteCardInstallment(id) {
+      state.cardInstallments = state.cardInstallments.filter(x => x.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    function getActiveCardInstallments() {
+      const list = [];
+      state.cardInstallments.forEach(inst => {
+        const diff = getMonthDiff(inst.startYear, inst.startMonth, currentYear, currentMonthIdx);
+        if (diff >= 0 && diff < inst.totalMonths) {
+          list.push({
+            ...inst,
+            currentStep: diff + 1
+          });
+        }
+      });
+      return list;
+    }
+
+    function ensureDailyRows() {
+      const key = getMonthKey();
+      if (!state.cardDaily[key]) {
+        state.cardDaily[key] = Array.from({ length: 50 }, () => ({ desc: '', amount: '' }));
+      }
+      return state.cardDaily[key];
+    }
+
+    function updateDailyRow(index, field, value) {
+      const rows = ensureDailyRows();
+      rows[index][field] = value;
+      saveState();
+      updateTotalsOnly();
+    }
+
+    function clearDailyRow(index) {
+      const rows = ensureDailyRows();
+      rows[index] = { desc: '', amount: '' };
+      saveState();
+      renderAll();
+    }
+
+    function getDailyCardExpenses() {
+      const rows = ensureDailyRows();
+      let total = 0;
+      let count = 0;
+      rows.forEach(r => {
+        const val = parseFloat(r.amount);
+        if (!isNaN(val) && val > 0) {
+          total += val;
+          count++;
+        }
+      });
+      return { total, count };
+    }
+
+    function addBill() {
+      const title = document.getElementById('billTitle').value.trim();
+      const amount = parseFloat(document.getElementById('billAmount').value);
+
+      if (!title || isNaN(amount) || amount < 0) {
+        alert('Lütfen fatura adı ve tutarını girin.');
+        return;
+      }
+
+      state.bills.push({
+        id: Date.now(),
+        title,
+        defaultAmount: amount
+      });
+
+      document.getElementById('billTitle').value = '';
+      document.getElementById('billAmount').value = '';
+      saveState();
+      renderAll();
+    }
+
+    function deleteBill(id) {
+      if (!confirm('Bu faturayı tüm aylardan silmek istiyor musunuz?')) return;
+      state.bills = state.bills.filter(b => b.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    function getBillMonthData(bill) {
+      const key = getMonthKey();
+      if (!state.billMonthlyStatus[key]) state.billMonthlyStatus[key] = {};
+      if (!state.billMonthlyStatus[key][bill.id]) {
+        state.billMonthlyStatus[key][bill.id] = {
+          paid: false,
+          amount: bill.defaultAmount
+        };
+      }
+      return state.billMonthlyStatus[key][bill.id];
+    }
+
+    function toggleBillPaid(billId) {
+      const bill = state.bills.find(b => b.id === billId);
+      if (!bill) return;
+      const data = getBillMonthData(bill);
+      data.paid = !data.paid;
+      saveState();
+      renderAll();
+    }
+
+    function editBillAmount(billId) {
+      const bill = state.bills.find(b => b.id === billId);
+      if (!bill) return;
+      const data = getBillMonthData(bill);
+      const next = prompt(`${bill.title} (${MONTHS_TR[currentMonthIdx]}) tutarı (₺):`, data.amount);
+      if (next !== null) {
+        const parsed = parseFloat(next);
+        if (!isNaN(parsed) && parsed >= 0) {
+          data.amount = parsed;
+          saveState();
+          renderAll();
+        }
+      }
+    }
+
+    function addOtherPayment() {
+      const title = document.getElementById('othTitle').value.trim();
+      const amount = parseFloat(document.getElementById('othAmount').value);
+      const totalMonths = parseInt(document.getElementById('othMonths').value, 10);
+
+      if (!title || isNaN(amount) || amount <= 0 || isNaN(totalMonths) || totalMonths < 0) {
+        alert('Lütfen geçerli bir açıklama, tutar ve ay sayısı girin.');
+        return;
+      }
+
+      state.otherPayments.push({
+        id: Date.now(),
+        title,
+        amount,
+        totalMonths,
+        startYear: currentYear,
+        startMonth: currentMonthIdx
+      });
+
+      document.getElementById('othTitle').value = '';
+      document.getElementById('othAmount').value = '';
+      document.getElementById('othMonths').value = '1';
+      saveState();
+      renderAll();
+    }
+
+    function deleteOtherPayment(id) {
+      state.otherPayments = state.otherPayments.filter(o => o.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    function getActiveOtherPayments() {
+      const list = [];
+      state.otherPayments.forEach(item => {
+        const diff = getMonthDiff(item.startYear, item.startMonth, currentYear, currentMonthIdx);
+        if (item.totalMonths === 0) {
+          if (diff >= 0) list.push({ ...item, currentStep: null });
+        } else if (diff >= 0 && diff < item.totalMonths) {
+          list.push({ ...item, currentStep: diff + 1 });
+        }
+      });
+      return list;
+    }
+
+    function updateTotalsOnly() {
+      const accountMoney = getAccountBalance();
+      const activeIncomes = getActiveIncomes();
+      const listIncome = activeIncomes.reduce((s, x) => s + x.amount, 0);
+      const totalIncome = listIncome + accountMoney;
+
+      const activeInst = getActiveCardInstallments();
+      const instTotal = activeInst.reduce((s, x) => s + x.amount, 0);
+
+      const daily = getDailyCardExpenses();
+      const totalCard = instTotal + daily.total;
+
+      let totalBills = 0;
+      let unpaidBillsCount = 0;
+      state.bills.forEach(b => {
+        const d = getBillMonthData(b);
+        totalBills += Number(d.amount) || 0;
+        if (!d.paid) unpaidBillsCount++;
+      });
+
+      const activeOther = getActiveOtherPayments();
+      const totalOther = activeOther.reduce((s, x) => s + x.amount, 0);
+
+      const totalExpense = totalCard + totalBills + totalOther;
+      const remaining = totalIncome - totalExpense;
+
+      const activeRed = getActivePersonInstallments('red');
+      const redTotal = activeRed.reduce((s, x) => s + x.amount, 0);
+
+      const activeBlue = getActivePersonInstallments('blue');
+      const blueTotal = activeBlue.reduce((s, x) => s + x.amount, 0);
+
+      const redName = state.customTabNames.red || 'Abim';
+      const blueName = state.customTabNames.blue || 'Babam';
+
+      document.getElementById('headerMonthTitle').textContent = `${MONTHS_TR[currentMonthIdx]} ${currentYear}`;
+      document.getElementById('headerMonthSub').textContent = `15 ${MONTHS_TITLE_CASE[currentMonthIdx]} Maaş Dönemi`;
+
+      document.getElementById('heroMonthLabel').textContent = `${MONTHS_TR[currentMonthIdx]} KALAN PARA`;
+      document.getElementById('heroRemaining').textContent = formatMoney(remaining);
+      document.getElementById('heroIncome').textContent = formatMoney(totalIncome);
+      document.getElementById('heroExpense').textContent = formatMoney(totalExpense);
+      document.getElementById('heroAccountMoney').textContent = formatMoney(accountMoney);
+
+      const heroCard = document.getElementById('heroCard');
+      const heroBadge = document.getElementById('heroStatusBadge');
+      if (remaining < 0) {
+        heroCard.classList.add('negative');
+        heroBadge.textContent = 'Bütçe Ekside';
+      } else {
+        heroCard.classList.remove('negative');
+        heroBadge.textContent = 'Bütçe Artıda';
+      }
+
+      document.getElementById('sumIncome').textContent = formatMoney(totalIncome);
+      document.getElementById('sumIncomeCount').textContent = `${activeIncomes.length} gelir kalemi`;
+      document.getElementById('sumAccountMoney').textContent = formatMoney(accountMoney);
+
+      document.getElementById('sumCard').textContent = formatMoney(totalCard);
+      document.getElementById('sumCardCount').textContent = `${activeInst.length} taksit + ${daily.count} harcama`;
+
+      document.getElementById('sumBills').textContent = formatMoney(totalBills);
+      document.getElementById('sumBillsCount').textContent = unpaidBillsCount > 0 ? `${unpaidBillsCount} fatura bekliyor` : 'Tüm faturalar ödendi';
+
+      document.getElementById('sumOther').textContent = formatMoney(totalOther);
+      document.getElementById('sumOtherCount').textContent = `${activeOther.length} ödeme kalemi`;
+
+      document.getElementById('sumRed').textContent = formatMoney(redTotal);
+      document.getElementById('sumRedCount').textContent = `Bu ay ${activeRed.length} taksit`;
+
+      document.getElementById('sumBlue').textContent = formatMoney(blueTotal);
+      document.getElementById('sumBlueCount').textContent = `Bu ay ${activeBlue.length} taksit`;
+
+      document.getElementById('redHeroLabel').textContent = `${MONTHS_TR[currentMonthIdx]} ${redName.toUpperCase()} TAKSİT TOPLAMI`;
+      document.getElementById('redHeroAmount').textContent = formatMoney(redTotal);
+      document.getElementById('redHeroCount').textContent = `${activeRed.length} adet`;
+
+      document.getElementById('blueHeroLabel').textContent = `${MONTHS_TR[currentMonthIdx]} ${blueName.toUpperCase()} TAKSİT TOPLAMI`;
+      document.getElementById('blueHeroAmount').textContent = formatMoney(blueTotal);
+      document.getElementById('blueHeroCount').textContent = `${activeBlue.length} adet`;
+
+      document.getElementById('accSectionTotal').textContent = formatMoney(accountMoney);
+      document.getElementById('ccInstTotal').textContent = formatMoney(instTotal);
+      document.getElementById('ccDailyTotal').textContent = formatMoney(daily.total);
+      document.getElementById('incListTotal').textContent = formatMoney(totalIncome);
+      document.getElementById('billListTotal').textContent = formatMoney(totalBills);
+      document.getElementById('othListTotal').textContent = formatMoney(totalOther);
+      document.getElementById('redInstTotal').textContent = formatMoney(redTotal);
+      document.getElementById('blueInstTotal').textContent = formatMoney(blueTotal);
+    }
+
+    function renderPersonInstallments(colorKey, containerId, emptyText) {
+      const el = document.getElementById(containerId);
+      const list = getActivePersonInstallments(colorKey);
+      if (list.length === 0) {
+        el.innerHTML = `<div class="empty-msg">${emptyText}</div>`;
+        return;
+      }
+      const itemClass = colorKey === 'red' ? 'red-item' : 'blue-item';
+      const badgeClass = colorKey === 'red' ? 'badge-red' : 'badge-blue';
+      const amountColor = colorKey === 'red' ? '#dc2626' : '#2563eb';
+
+      el.innerHTML = list.map(inst => `
+        <div class="list-item ${itemClass}">
+          <div class="item-info">
+            <div class="item-title">
+              <span class="${badgeClass}">${inst.currentStep}/${inst.totalMonths} Taksit</span>
+              ${escapeHtml(inst.title)}
+            </div>
+            <div class="item-meta">${escapeHtml(inst.debtType || 'Taksit')} • Toplam: ${formatMoney(inst.amount * inst.totalMonths)}</div>
+          </div>
+          <div class="item-right">
+            <span class="item-amount" style="color:${amountColor};">${formatMoney(inst.amount)}</span>
+            <button class="btn-icon del" onclick="deletePersonInstallment('${colorKey}', ${inst.id})">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAll() {
+      updateTabLabels();
+      updateTotalsOnly();
+
+      const accInput = document.getElementById('accountBalanceInput');
+      if (accInput && document.activeElement !== accInput) {
+        const currentAcc = getAccountBalance();
+        accInput.value = currentAcc > 0 ? currentAcc : '';
+      }
+
+      const homeBillsEl = document.getElementById('homePendingBills');
+      const pendingBills = state.bills.filter(b => !getBillMonthData(b).paid);
+      if (pendingBills.length === 0) {
+        homeBillsEl.innerHTML = `<div class="empty-msg">Bu ay bekleyen faturanız bulunmuyor. 🎉</div>`;
+      } else {
+        homeBillsEl.innerHTML = pendingBills.map(b => {
+          const d = getBillMonthData(b);
+          return `
+            <div class="list-item">
+              <div class="item-info">
+                <div class="item-title">${b.title}</div>
+                <div class="item-meta">Ödeme bekliyor</div>
+              </div>
+              <div class="item-right">
+                <span class="item-amount text-blue">${formatMoney(d.amount)}</span>
+                <button class="btn-icon check" onclick="toggleBillPaid(${b.id})" title="Ödendi İşaretle">✓</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const ccInstEl = document.getElementById('ccInstallmentList');
+      const activeInst = getActiveCardInstallments();
+      if (activeInst.length === 0) {
+        ccInstEl.innerHTML = `<div class="empty-msg">Bu ay aktif kredi kartı taksiti yok.</div>`;
+      } else {
+        ccInstEl.innerHTML = activeInst.map(inst => `
+          <div class="list-item installment-highlight">
+            <div class="item-info">
+              <div class="item-title">
+                <span class="badge-inst">${inst.currentStep}/${inst.totalMonths} Taksit</span>
+                ${inst.title}
+              </div>
+              <div class="item-meta">Toplam: ${formatMoney(inst.amount * inst.totalMonths)}</div>
+            </div>
+            <div class="item-right">
+              <span class="item-amount text-amber">${formatMoney(inst.amount)}</span>
+              <button class="btn-icon del" onclick="deleteCardInstallment(${inst.id})">✕</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const rows = ensureDailyRows();
+      const dailyContainer = document.getElementById('ccDailyRows');
+      dailyContainer.innerHTML = rows.map((r, idx) => `
+        <div class="daily-row">
+          <div class="row-num">${idx + 1}.</div>
+          <input type="text" placeholder="Harcama açıklaması..." value="${escapeHtml(r.desc)}"
+                 oninput="updateDailyRow(${idx}, 'desc', this.value)" />
+          <input type="number" placeholder="0 ₺" step="0.01" value="${r.amount}"
+                 oninput="updateDailyRow(${idx}, 'amount', this.value)" />
+          <button class="btn-icon del" onclick="clearDailyRow(${idx})" title="Satırı Temizle">✕</button>
+        </div>
+      `).join('');
+
+      const incEl = document.getElementById('incomeList');
+      const activeIncomes = getActiveIncomes();
+      const accountMoney = getAccountBalance();
+      const accountItemHtml = accountMoney > 0 ? `
+        <div class="list-item" style="border-left: 4px solid var(--primary); background: #f0fdf4;">
+          <div class="item-info">
+            <div class="item-title">
+              <span class="badge-std">Hesapta</span>
+              Hesabımdaki Para
+            </div>
+            <div class="item-meta">${MONTHS_TR[currentMonthIdx]} ayı toplam gelirine dahil</div>
+          </div>
+          <div class="item-right">
+            <span class="item-amount text-green">${formatMoney(accountMoney)}</span>
+          </div>
+        </div>
+      ` : '';
+
+      if (activeIncomes.length === 0 && accountMoney <= 0) {
+        incEl.innerHTML = `<div class="empty-msg">Bu ay için kayıtlı gelir bulunmuyor.</div>`;
+      } else {
+        incEl.innerHTML = accountItemHtml + activeIncomes.map(inc => `
+          <div class="list-item">
+            <div class="item-info">
+              <div class="item-title">
+                <span class="badge-std">${inc.type === 'standard' ? 'Standart' : 'Tek Sefer'}</span>
+                ${inc.title}
+              </div>
+              <div class="item-meta">${inc.type === 'standard' ? 'Her ay otomatik eklenir' : 'Sadece bu aya özel'}</div>
+            </div>
+            <div class="item-right">
+              <span class="item-amount text-green">${formatMoney(inc.amount)}</span>
+              <button class="btn-icon del" onclick="deleteIncome(${inc.id})">✕</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const billEl = document.getElementById('billList');
+      if (state.bills.length === 0) {
+        billEl.innerHTML = `<div class="empty-msg">Henüz fatura eklemediniz.</div>`;
+      } else {
+        billEl.innerHTML = state.bills.map(b => {
+          const d = getBillMonthData(b);
+          return `
+            <div class="list-item ${d.paid ? 'paid' : ''}">
+              <div class="item-info">
+                <div class="item-title">${b.title}</div>
+                <div class="item-meta">${d.paid ? '✅ Ödendi' : '⏳ Ödeme bekliyor'}</div>
+              </div>
+              <div class="item-right">
+                <span class="item-amount text-blue" style="cursor:pointer; text-decoration:underline;"
+                      onclick="editBillAmount(${b.id})" title="Tutarı Düzenle">${formatMoney(d.amount)}</span>
+                <button class="btn-icon check ${d.paid ? 'active' : ''}" onclick="toggleBillPaid(${b.id})">✓</button>
+                <button class="btn-icon del" onclick="deleteBill(${b.id})">✕</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const othEl = document.getElementById('otherList');
+      const activeOther = getActiveOtherPayments();
+      if (activeOther.length === 0) {
+        othEl.innerHTML = `<div class="empty-msg">Bu ay için kart dışı ödeme yok.</div>`;
+      } else {
+        othEl.innerHTML = activeOther.map(o => `
+          <div class="list-item">
+            <div class="item-info">
+              <div class="item-title">
+                ${o.totalMonths > 0
+                  ? `<span class="badge-inst">${o.currentStep}/${o.totalMonths} Ay</span>`
+                  : `<span class="badge-std">Her Ay</span>`}
+                ${o.title}
+              </div>
+              <div class="item-meta">${o.totalMonths > 0 ? 'Taksitli / Süreli ödeme' : 'Düzenli aylık ödeme'}</div>
+            </div>
+            <div class="item-right">
+              <span class="item-amount text-red">${formatMoney(o.amount)}</span>
+              <button class="btn-icon del" onclick="deleteOtherPayment(${o.id})">✕</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      renderPersonInstallments('red', 'redInstallmentList', 'Bu ay için kayıtlı kredi veya kart taksiti bulunmuyor.');
+      renderPersonInstallments('blue', 'blueInstallmentList', 'Bu ay için kayıtlı kredi veya kart taksiti bulunmuyor.');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function openDataModal() {
+      document.getElementById('dataModal').classList.add('open');
+    }
+
+    function closeDataModal() {
+      document.getElementById('dataModal').classList.remove('open');
+    }
+
+    function exportBackup() {
+      const dataStr = JSON.stringify(state, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `cebim_yedek_2027.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          state = { ...state, ...imported };
+          normalizeState();
+          saveState();
+          renderAll();
+          closeDataModal();
+          alert('Yedek başarıyla yüklendi!');
+        } catch (err) {
+          alert('Geçersiz yedek dosyası.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetAllData() {
+      if (!confirm('Tüm kayıtlı veriler silinip sıfırdan tertemiz bir sayfa açılacak. Emin misiniz?')) return;
+      state = {
+        customTabNames: { red: 'Abim', blue: 'Babam' },
+        redInstallments: [],
+        blueInstallments: [],
+        accountBalance: {},
+        incomes: [],
+        cardInstallments: [],
+        cardDaily: {},
+        bills: [],
+        billMonthlyStatus: {},
+        otherPayments: []
+      };
+      saveState();
+      renderAll();
+      closeDataModal();
+    }
+
+    loadState();
+    renderAll();
+    updateGoogleUi();
+  </script>
+</body>
+</html>
