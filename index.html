@@ -236,12 +236,28 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 6px 10px;
+      padding: 7px 10px;
       margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+    }
+
+    .cloud-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .cloud-timestamps {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .month-selector {
@@ -1015,8 +1031,11 @@
       </div>
 
       <div class="cloud-bar">
-        <span id="cloudStatusText">☁️ Yerel veriler hazır</span>
-        <button type="button" onclick="syncDriveNow(true)" style="background:none;border:none;color:var(--primary);font-weight:800;font-size:11px;cursor:pointer;">Şimdi Eşitle</button>
+        <div class="cloud-meta">
+          <span id="cloudStatusText">☁️ Yerel veriler hazır</span>
+          <span class="cloud-timestamps" id="syncTimestampsText">Son Kayıt: — • Son Yedek: —</span>
+        </div>
+        <button type="button" onclick="syncDriveNow(true)" style="background:none;border:none;color:var(--primary);font-weight:800;font-size:11px;cursor:pointer;flex-shrink:0;">Şimdi Eşitle</button>
       </div>
 
       <div class="month-selector">
@@ -1492,6 +1511,29 @@
     let deferredInstallPrompt = null;
     let hasUnsavedDriveChanges = false;
     let isInitialLoad = true;
+    let autoSaveTimer = null;
+
+    function formatDateTimeTr(isoOrDate) {
+      if (!isoOrDate) return '—';
+      const d = isoOrDate instanceof Date ? isoOrDate : new Date(isoOrDate);
+      if (isNaN(d.getTime())) return '—';
+      return d.toLocaleString('tr-TR', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+    }
+
+    function updateTimestampsUi() {
+      const el = document.getElementById('syncTimestampsText');
+      if (!el) return;
+      const localText = formatDateTimeTr(state.lastLocalSaveAt);
+      const driveText = formatDateTimeTr(state.lastDriveBackupAt);
+      el.textContent = `Son Kayıt: ${localText} • Son Yedek: ${driveText}`;
+    }
 
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
@@ -1567,6 +1609,8 @@
     }
 
     let state = {
+      "lastLocalSaveAt": "",
+      "lastDriveBackupAt": "",
       "customTabNames": {
         "red": "Abim",
         "blue": "Babam"
@@ -2045,14 +2089,15 @@
       const activeEmail = googleUserEmail || ALLOWED_EMAIL || 'Aile Muhasebesi (2027)';
       if (googleAccessToken) {
         sub.textContent = activeEmail;
-        setCloudStatus(hasUnsavedDriveChanges ? `☁️ ${activeEmail} (Kaydedilmemiş değişiklik var)` : `☁️ ${activeEmail} bağlı`);
+        setCloudStatus(hasUnsavedDriveChanges ? `☁️ ${activeEmail} (Otomatik yedekleniyor...)` : `☁️ ${activeEmail} bağlı`);
       } else if (isAuthorizedToday()) {
         sub.textContent = activeEmail;
-        setCloudStatus(hasUnsavedDriveChanges ? `⚠️ Drive kaydı bekleniyor` : `✅ Bugün onaylandı (${activeEmail})`);
+        setCloudStatus(hasUnsavedDriveChanges ? `⚠️ Yerel kaydedildi (Drive oturumu kapalı)` : `✅ Bugün onaylandı (${activeEmail})`);
       } else {
         sub.textContent = 'Aile Muhasebesi (2027)';
         setCloudStatus('☁️ Yerel veriler hazır');
       }
+      updateTimestampsUi();
     }
 
     function initGoogleClient(interactive = false) {
@@ -2154,11 +2199,15 @@
         const cloudState = await dl.json();
         if (cloudState && typeof cloudState === 'object') {
           state = { ...state, ...cloudState };
+          if (!state.lastDriveBackupAt && file.modifiedTime) {
+            state.lastDriveBackupAt = file.modifiedTime;
+          }
           normalizeState();
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           hasUnsavedDriveChanges = false;
           renderAll();
-          setCloudStatus(`☁️ ${googleUserEmail || 'Google'} senkronize (${new Date().toLocaleTimeString('tr-TR')})`);
+          updateGoogleUi();
+          setCloudStatus(`☁️ ${googleUserEmail || 'Google'} senkronize`);
           if (showAlert) alert('Google Drive yedeğiniz başarıyla yüklendi!');
         }
       } catch (err) {
@@ -2175,6 +2224,13 @@
       }
       try {
         setCloudStatus('☁️ Google Drive\'a kaydediliyor...');
+        const nowIso = new Date().toISOString();
+        state.lastDriveBackupAt = nowIso;
+        if (!state.lastLocalSaveAt) {
+          state.lastLocalSaveAt = nowIso;
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+
         const existing = await findDriveBackupFile();
         const jsonPayload = JSON.stringify(state, null, 2);
 
@@ -2221,7 +2277,8 @@
         }
 
         hasUnsavedDriveChanges = false;
-        setCloudStatus(`☁️ Drive'a kaydedildi (${new Date().toLocaleTimeString('tr-TR')})`);
+        updateGoogleUi();
+        setCloudStatus(`☁️ Drive'a kaydedildi`);
         if (showAlert) alert('Veriler Google Drive\'a kaydedildi!');
         return true;
       } catch (err) {
@@ -2239,6 +2296,8 @@
       if (!state.customTabNames.blue) state.customTabNames.blue = 'Babam';
       if (!Array.isArray(state.redInstallments)) state.redInstallments = [];
       if (!Array.isArray(state.blueInstallments)) state.blueInstallments = [];
+      if (typeof state.lastLocalSaveAt !== 'string') state.lastLocalSaveAt = '';
+      if (typeof state.lastDriveBackupAt !== 'string') state.lastDriveBackupAt = '';
     }
 
     function loadState() {
@@ -2257,12 +2316,26 @@
       }
     }
 
+    function scheduleAutoDriveSync() {
+      if (!googleAccessToken) return;
+      if (autoSaveTimer) clearTimeout(autoSaveTimer);
+      autoSaveTimer = setTimeout(() => {
+        if (hasUnsavedDriveChanges && googleAccessToken) {
+          syncDriveNow(false);
+        }
+      }, 1500);
+    }
+
     function saveState() {
       try {
+        if (!isInitialLoad) {
+          state.lastLocalSaveAt = new Date().toISOString();
+          hasUnsavedDriveChanges = true;
+        }
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         if (!isInitialLoad) {
-          hasUnsavedDriveChanges = true;
           updateGoogleUi();
+          scheduleAutoDriveSync();
         }
       } catch (e) {
         console.error('Veri kaydetme hatası:', e);
@@ -2994,6 +3067,7 @@
     function renderAll() {
       updateTabLabels();
       updateTotalsOnly();
+      updateTimestampsUi();
 
       const accInput = document.getElementById('accountBalanceInput');
       if (accInput && document.activeElement !== accInput) {
@@ -3197,6 +3271,8 @@
     function resetAllData() {
       if (!confirm('Tüm kayıtlı veriler silinip sıfırdan tertemiz bir sayfa açılacak. Emin misiniz?')) return;
       state = {
+        lastLocalSaveAt: new Date().toISOString(),
+        lastDriveBackupAt: state.lastDriveBackupAt || '',
         customTabNames: { red: 'Abim', blue: 'Babam' },
         redInstallments: [],
         blueInstallments: [],
