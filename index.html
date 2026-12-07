@@ -1,14 +1,531 @@
 <!DOCTYPE html>
-<html lang="tr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#059669" />
+<html lang="tr"><head>
+<script>
+(function() {
+    if (window.__htmlToApkCleartextHooked) return;
+    window.__htmlToApkCleartextHooked = true;
+
+    var PROXY_PREFIX = 'https://appassets.androidplatform.net/__cleartext_proxy__/?url=';
+
+    function toProxyUrl(url) {
+        if (!url) return url;
+        if (typeof url === 'string') {
+            if (url.startsWith('http://')) {
+                return PROXY_PREFIX + encodeURIComponent(url);
+            }
+            return url;
+        }
+        try {
+            var str = url.toString();
+            if (str.startsWith('http://')) {
+                return PROXY_PREFIX + encodeURIComponent(str);
+            }
+        } catch (_) {}
+        return url;
+    }
+
+    function fromProxyUrl(url) {
+        if (!url || typeof url !== 'string') return url;
+        if (url.startsWith(PROXY_PREFIX)) {
+            try {
+                return decodeURIComponent(url.substring(PROXY_PREFIX.length));
+            } catch (_) {}
+        }
+        return url;
+    }
+
+    if (typeof window.fetch === 'function') {
+        var origFetch = window.fetch;
+        window.fetch = function(input, init) {
+            try {
+                if (typeof input === 'string') {
+                    input = toProxyUrl(input);
+                } else if (typeof URL !== 'undefined' && input instanceof URL) {
+                    input = toProxyUrl(input.toString());
+                } else if (input && typeof input.url === 'string' && input.url.startsWith('http://')) {
+                    var newUrl = toProxyUrl(input.url);
+                    input = new Request(newUrl, input);
+                }
+            } catch (_) {}
+            return origFetch.call(this, input, init);
+        };
+    }
+
+    if (typeof window.XMLHttpRequest === 'function') {
+        var origOpen = XMLHttpRequest.prototype.open;
+        XMLHttpRequest.prototype.open = function(method, url, async, user, password) {
+            this.__originalUrl = url;
+            var proxied = toProxyUrl(typeof url === 'string' ? url : (url ? url.toString() : url));
+            return origOpen.call(this, method, proxied, async !== false, user, password);
+        };
+    }
+
+    try {
+        var mediaProto = window.HTMLMediaElement && window.HTMLMediaElement.prototype;
+        if (mediaProto) {
+            var mediaSrcDesc = Object.getOwnPropertyDescriptor(mediaProto, 'src');
+            if (mediaSrcDesc && mediaSrcDesc.set) {
+                var origMediaSet = mediaSrcDesc.set;
+                var origMediaGet = mediaSrcDesc.get;
+                Object.defineProperty(mediaProto, 'src', {
+                    get: function() {
+                        return fromProxyUrl(origMediaGet.call(this));
+                    },
+                    set: function(val) {
+                        return origMediaSet.call(this, toProxyUrl(val));
+                    },
+                    configurable: true,
+                    enumerable: true
+                });
+            }
+            var currentSrcDesc = Object.getOwnPropertyDescriptor(mediaProto, 'currentSrc');
+            if (currentSrcDesc && currentSrcDesc.get) {
+                var origCurrentSrcGet = currentSrcDesc.get;
+                Object.defineProperty(mediaProto, 'currentSrc', {
+                    get: function() {
+                        return fromProxyUrl(origCurrentSrcGet.call(this));
+                    },
+                    configurable: true,
+                    enumerable: true
+                });
+            }
+        }
+    } catch (_) {}
+
+    try {
+        var sourceProto = window.HTMLSourceElement && window.HTMLSourceElement.prototype;
+        if (sourceProto) {
+            var sourceSrcDesc = Object.getOwnPropertyDescriptor(sourceProto, 'src');
+            if (sourceSrcDesc && sourceSrcDesc.set) {
+                var origSourceSet = sourceSrcDesc.set;
+                var origSourceGet = sourceSrcDesc.get;
+                Object.defineProperty(sourceProto, 'src', {
+                    get: function() {
+                        return fromProxyUrl(origSourceGet.call(this));
+                    },
+                    set: function(val) {
+                        return origSourceSet.call(this, toProxyUrl(val));
+                    },
+                    configurable: true,
+                    enumerable: true
+                });
+            }
+        }
+    } catch (_) {}
+
+    try {
+        var origSetAttr = Element.prototype.setAttribute;
+        var origGetAttr = Element.prototype.getAttribute;
+        Element.prototype.setAttribute = function(name, val) {
+            if (typeof name === 'string' && name.toLowerCase() === 'src') {
+                var tag = this.tagName ? this.tagName.toLowerCase() : '';
+                if (tag === 'video' || tag === 'audio' || tag === 'source' || tag === 'img' || tag === 'iframe') {
+                    val = toProxyUrl(val);
+                }
+            }
+            return origSetAttr.call(this, name, val);
+        };
+        Element.prototype.getAttribute = function(name) {
+            var val = origGetAttr.call(this, name);
+            if (typeof name === 'string' && name.toLowerCase() === 'src' && val) {
+                return fromProxyUrl(val);
+            }
+            return val;
+        };
+    } catch (_) {}
+
+    function rewriteMediaElement(el) {
+        try {
+            if (!el || !el.getAttribute) return;
+            var rawSrc = el.getAttribute('src');
+            if (rawSrc && rawSrc.startsWith('http://')) {
+                el.src = toProxyUrl(rawSrc);
+            }
+        } catch (_) {}
+    }
+
+    function rewriteExistingTags() {
+        try {
+            var mediaEls = document.querySelectorAll('video, audio, source, img, iframe');
+            for (var i = 0; i < mediaEls.length; i++) {
+                rewriteMediaElement(mediaEls[i]);
+            }
+        } catch (_) {}
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', rewriteExistingTags);
+    } else {
+        rewriteExistingTags();
+    }
+
+    try {
+        if (typeof MutationObserver !== 'undefined') {
+            var observer = new MutationObserver(function(mutations) {
+                for (var m = 0; m < mutations.length; m++) {
+                    var mutation = mutations[m];
+                    if (mutation.type === 'childList') {
+                        for (var a = 0; a < mutation.addedNodes.length; a++) {
+                            var node = mutation.addedNodes[a];
+                            if (node.nodeType === 1) {
+                                var tag = node.tagName ? node.tagName.toLowerCase() : '';
+                                if (tag === 'video' || tag === 'audio' || tag === 'source' || tag === 'img' || tag === 'iframe') {
+                                    rewriteMediaElement(node);
+                                }
+                                if (node.querySelectorAll) {
+                                    var children = node.querySelectorAll('video, audio, source, img, iframe');
+                                    for (var c = 0; c < children.length; c++) {
+                                        rewriteMediaElement(children[c]);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            observer.observe(document.documentElement || document, { childList: true, subtree: true });
+        }
+    } catch (_) {}
+})();
+(function() {
+    if (window.__htmlToApkDownloadInterceptor) return;
+    window.__htmlToApkDownloadInterceptor = true;
+
+    function dlBridge() {
+        if (typeof AndroidAPI !== 'undefined') return AndroidAPI;
+        if (typeof HtmlToApkDownloads !== 'undefined') return HtmlToApkDownloads;
+        return null;
+    }
+
+    var blobCache = (typeof Map !== 'undefined') ? new Map() : null;
+
+    if (typeof URL !== 'undefined' && URL.createObjectURL) {
+        var origCreate = URL.createObjectURL;
+        URL.createObjectURL = function(blob) {
+            var url = origCreate.call(URL, blob);
+            if (blobCache && blob instanceof Blob) {
+                try {
+                    blobCache.set(url, blob);
+                    setTimeout(function() {
+                        try { blobCache.delete(url); } catch (_) {}
+                    }, 60000);
+                } catch (_) {}
+            }
+            return url;
+        };
+
+        if (URL.revokeObjectURL) {
+            var origRevoke = URL.revokeObjectURL;
+            URL.revokeObjectURL = function(url) {
+                setTimeout(function() {
+                    try {
+                        origRevoke.call(URL, url);
+                    } catch (_) {}
+                }, 30000);
+            };
+        }
+    }
+
+    function guessFileName(href, name, mimeType) {
+        if (name && typeof name === 'string' && name.trim() && name.trim() !== 'download') {
+            var cleanName = name.trim();
+            if (cleanName.indexOf('.') !== -1) return cleanName;
+            var extFromName = (mimeType && mimeType.indexOf('json') !== -1) ? 'json' : 'bin';
+            return cleanName + '.' + extFromName;
+        }
+        var ext = 'json';
+        if (mimeType) {
+            if (mimeType.indexOf('json') !== -1) ext = 'json';
+            else if (mimeType.indexOf('csv') !== -1) ext = 'csv';
+            else if (mimeType.indexOf('text') !== -1) ext = 'txt';
+            else if (mimeType.indexOf('pdf') !== -1) ext = 'pdf';
+            else if (mimeType.indexOf('zip') !== -1) ext = 'zip';
+            else if (mimeType.indexOf('png') !== -1) ext = 'png';
+            else if (mimeType.indexOf('jpeg') !== -1 || mimeType.indexOf('jpg') !== -1) ext = 'jpg';
+        }
+        return 'export_' + Date.now() + '.' + ext;
+    }
+
+    function handleDownload(href, filename, mimeType) {
+        if (!href || typeof href !== 'string') return;
+        var isBlob = href.startsWith('blob:');
+        var isData = href.startsWith('data:');
+        if (!isBlob && !isData) return;
+
+        var safeName = guessFileName(href, filename, mimeType);
+
+        if (isBlob && blobCache && blobCache.has(href)) {
+            try {
+                var cachedBlob = blobCache.get(href);
+                var actualMime = (cachedBlob && cachedBlob.type) ? cachedBlob.type : (mimeType || 'application/json');
+                var reader = new FileReader();
+                reader.onloadend = function() {
+                    if (reader.result && dlBridge() && dlBridge().onBlobDownloaded) {
+                        dlBridge().onBlobDownloaded(reader.result, safeName, actualMime);
+                    }
+                };
+                reader.onerror = function() {
+                    if (dlBridge() && dlBridge().downloadBlobUrl) {
+                        dlBridge().downloadBlobUrl(href, safeName, actualMime);
+                    }
+                };
+                reader.readAsDataURL(cachedBlob);
+                return;
+            } catch (_) {}
+        }
+
+        var bridge = dlBridge();
+        if (bridge) {
+            if (isData && bridge.downloadDataUri) {
+                bridge.downloadDataUri(href, safeName, mimeType || 'application/json');
+            } else if (bridge.downloadBlobUrl) {
+                bridge.downloadBlobUrl(href, safeName, mimeType || 'application/json');
+            }
+        }
+    }
+
+    document.addEventListener('click', function(e) {
+        var a = e.target && e.target.closest ? e.target.closest('a') : null;
+        if (!a || typeof a.href !== 'string') return;
+        if (a.href.startsWith('blob:') || a.href.startsWith('data:')) {
+            e.preventDefault();
+            e.stopPropagation();
+            var dl = a.getAttribute('download') || a.download || '';
+            handleDownload(a.href, dl, a.type || '');
+        }
+    }, true);
+
+    try {
+        var origClick = HTMLAnchorElement.prototype.click;
+        HTMLAnchorElement.prototype.click = function() {
+            var href = this.href;
+            if (typeof href === 'string' && (href.startsWith('blob:') || href.startsWith('data:'))) {
+                var dl = this.getAttribute('download') || this.download || '';
+                handleDownload(href, dl, this.type || '');
+                return;
+            }
+            return origClick.apply(this, arguments);
+        };
+    } catch (_) {}
+
+    try {
+        var origDispatch = HTMLAnchorElement.prototype.dispatchEvent;
+        HTMLAnchorElement.prototype.dispatchEvent = function(event) {
+            if (event && (event.type === 'click' || event === 'click')) {
+                var href = this.href;
+                if (typeof href === 'string' && (href.startsWith('blob:') || href.startsWith('data:'))) {
+                    var dl = this.getAttribute('download') || this.download || '';
+                    handleDownload(href, dl, this.type || '');
+                    return false;
+                }
+            }
+            return origDispatch.apply(this, arguments);
+        };
+    } catch (_) {}
+
+    try {
+        var origOpen = window.open;
+        window.open = function(url) {
+            if (typeof url === 'string' && (url.startsWith('blob:') || url.startsWith('data:'))) {
+                handleDownload(url, 'download', '');
+                return null;
+            }
+            return origOpen.apply(this, arguments);
+        };
+    } catch (_) {}
+
+    if (!window.showSaveFilePicker) {
+        window.showSaveFilePicker = async function(options) {
+            var suggestedName = (options && options.suggestedName) ? options.suggestedName : 'export.json';
+            var mime = 'application/json';
+            if (options && options.types && options.types[0] && options.types[0].accept) {
+                var keys = Object.keys(options.types[0].accept);
+                if (keys.length > 0) mime = keys[0];
+            }
+            return {
+                name: suggestedName,
+                createWritable: async function() {
+                    var chunks = [];
+                    return {
+                        write: async function(data) {
+                            if (data instanceof Blob) {
+                                chunks.push(data);
+                            } else if (typeof data === 'string') {
+                                chunks.push(new Blob([data], { type: mime }));
+                            } else if (data instanceof ArrayBuffer || ArrayBuffer.isView(data)) {
+                                chunks.push(new Blob([data], { type: mime }));
+                            }
+                        },
+                        close: async function() {
+                            var finalBlob = new Blob(chunks, { type: mime });
+                            var reader = new FileReader();
+                            reader.onloadend = function() {
+                                if (reader.result && dlBridge() && dlBridge().onBlobDownloaded) {
+                                    dlBridge().onBlobDownloaded(reader.result, suggestedName, mime);
+                                }
+                            };
+                            reader.readAsDataURL(finalBlob);
+                        },
+                        abort: async function() {
+                            chunks = [];
+                        }
+                    };
+                }
+            };
+        };
+    }
+})();
+window.print = function() { AndroidAPI.printPage(); };
+(function() {
+    if (window.__htmlToApkWebApiShim || typeof AndroidAPI === 'undefined') return;
+    window.__htmlToApkWebApiShim = true;
+    var seq = 0;
+    function nextId(prefix) { seq += 1; return prefix + '_' + Date.now() + '_' + seq; }
+    function once(eventName, match, timeoutMs) {
+        return new Promise(function(resolve, reject) {
+            var timer = null;
+            function handler(e) {
+                var d = e && e.detail;
+                if (match && !match(d)) return;
+                window.removeEventListener(eventName, handler);
+                if (timer) clearTimeout(timer);
+                resolve(d || {});
+            }
+            window.addEventListener(eventName, handler);
+            if (timeoutMs) {
+                timer = setTimeout(function() {
+                    window.removeEventListener(eventName, handler);
+                    reject(new DOMException('Timed out', 'AbortError'));
+                }, timeoutMs);
+            }
+        });
+    }
+
+    if (!navigator.share) {
+        var safeFileName = function(name) {
+            var n = String(name || 'file').replace(/[\\\\/:*?"<>|]/g, '_').replace(/\.\.+/g, '_');
+            return n || 'file';
+        };
+        var shareResult = function() {
+            return once('shareResult', null, 30000).then(function(d) {
+                if (!d.success) throw new DOMException(d.error || 'share_failed', 'AbortError');
+            });
+        };
+        navigator.canShare = function(data) {
+            if (!data) return false;
+            if (data.files && data.files.length) return data.files.length === 1;
+            return !!(data.title || data.text || data.url);
+        };
+        navigator.share = function(data) {
+            data = data || {};
+            if (!navigator.canShare(data)) {
+                return Promise.reject(new TypeError('navigator.share: nothing to share'));
+            }
+            if (data.files && data.files.length) {
+                var file = data.files[0];
+                return new Promise(function(resolve, reject) {
+                    var reader = new FileReader();
+                    reader.onload = function() {
+                        var pending = shareResult();
+                        AndroidAPI.shareFileFromBase64(safeFileName(file.name), String(reader.result),
+                            file.type || 'application/octet-stream');
+                        pending.then(resolve, reject);
+                    };
+                    reader.onerror = function() { reject(new DOMException('read_failed', 'DataError')); };
+                    reader.readAsDataURL(file);
+                });
+            }
+            var text = [data.title, data.text, data.url].filter(function(v) { return !!v; }).join('\n');
+            var pending = shareResult();
+            AndroidAPI.shareText(text);
+            return pending;
+        };
+    }
+
+    if (typeof window.Notification === 'undefined') {
+        var NOTIF_PERMISSION = 'android.permission.POST_NOTIFICATIONS';
+        var cachedPermission = null;
+        var currentPermission = function() {
+            if (cachedPermission) return cachedPermission;
+            try { return AndroidAPI.hasPermission(NOTIF_PERMISSION) ? 'granted' : 'default'; } catch (_) { return 'default'; }
+        };
+        var ShimNotification = function(title, options) {
+            if (!(this instanceof ShimNotification)) throw new TypeError("Failed to construct 'Notification'");
+            options = options || {};
+            this.title = String(title);
+            this.body = options.body ? String(options.body) : '';
+            this.tag = options.tag || '';
+            this.data = options.data;
+            this.onclick = null; this.onshow = null; this.onerror = null; this.onclose = null;
+            this._listeners = {};
+            this._id = null;
+            var self = this;
+            if (currentPermission() !== 'granted') {
+                setTimeout(function() { self._fire('error'); }, 0);
+                return;
+            }
+            once('notificationResult', function(d) { return d && d.action === 'post'; }, 10000).then(function(d) {
+                if (d.success) { self._id = d.notificationId; self._fire('show'); } else { self._fire('error'); }
+            }, function() { self._fire('error'); });
+            AndroidAPI.showNotification(this.title, this.body, '');
+        };
+        ShimNotification.prototype.addEventListener = function(type, fn) {
+            (this._listeners[type] = this._listeners[type] || []).push(fn);
+        };
+        ShimNotification.prototype.removeEventListener = function(type, fn) {
+            var list = this._listeners[type] || [];
+            var i = list.indexOf(fn);
+            if (i >= 0) list.splice(i, 1);
+        };
+        ShimNotification.prototype._fire = function(type) {
+            var ev = { type: type, target: this };
+            var handler = this['on' + type];
+            if (typeof handler === 'function') { try { handler.call(this, ev); } catch (_) {} }
+            (this._listeners[type] || []).slice().forEach(function(fn) { try { fn.call(this, ev); } catch (_) {} }, this);
+        };
+        ShimNotification.prototype.close = function() {
+            if (this._id !== null) { try { AndroidAPI.cancelNotification(this._id); } catch (_) {} }
+            this._fire('close');
+        };
+        Object.defineProperty(ShimNotification, 'permission', { get: currentPermission });
+        ShimNotification.maxActions = 0;
+        ShimNotification.requestPermission = function(callback) {
+            var id = nextId('webNotification');
+            var pending = once('permissionResult', function(d) { return d && d.callbackId === id; }, 120000)
+                .then(function(d) { cachedPermission = d.granted ? 'granted' : 'denied'; return cachedPermission; },
+                      function() { return currentPermission(); });
+            AndroidAPI.requestNotificationPermission(id);
+            if (typeof callback === 'function') pending.then(callback);
+            return pending;
+        };
+        window.Notification = ShimNotification;
+    }
+
+    if (typeof HtmlToApkWebCompat !== 'undefined' && window.screen && screen.orientation) {
+        try {
+            screen.orientation.lock = function(type) {
+                var error = HtmlToApkWebCompat.lockOrientation(String(type));
+                if (error) {
+                    return Promise.reject(error === 'invalid_orientation'
+                        ? new TypeError('Invalid orientation: ' + type)
+                        : new DOMException(error, 'NotSupportedError'));
+                }
+                return Promise.resolve();
+            };
+            screen.orientation.unlock = function() { HtmlToApkWebCompat.unlockOrientation(); };
+        } catch (_) {}
+    }
+})();
+</script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#059669">
   <title>CEBİM - Aile Muhasebesi</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://accounts.google.com/gsi/client" async="" defer=""></script>
   <style>
     :root {
       --bg: #f3f6fa;
@@ -83,103 +600,153 @@
       }
     }
 
-    @keyframes syncAlertBlink {
-      0%, 100% {
-        background: rgba(220, 38, 38, 0.2);
-        border-color: #ef4444;
-        color: #fecaca;
-        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55);
-      }
-      50% {
-        background: rgba(185, 28, 28, 0.46);
-        border-color: #f87171;
-        color: #ffffff;
-        box-shadow: 0 0 16px 3px rgba(239, 68, 68, 0.45);
-      }
+    /* EKRANI KAYDIRMAYAN ÜSTTEN İNEN BİLDİRİM ŞERİDİ */
+    .top-toast-banner {
+      position: fixed;
+      top: 10px;
+      left: 50%;
+      transform: translate(-50%, -160%);
+      opacity: 0;
+      visibility: hidden;
+      width: calc(100% - 24px);
+      max-width: 560px;
+      z-index: 160;
+      border-radius: 14px;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, visibility 0.22s ease;
     }
 
-    @keyframes syncAlertBlinkLight {
+    .top-toast-banner.visible {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .top-toast-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .top-toast-title {
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-toast-sub {
+      font-size: 10px;
+      font-weight: 600;
+      opacity: 0.85;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-toast-btn {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid currentColor;
+      color: inherit;
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    body[data-mode="dark"] .top-toast-btn {
+      background: rgba(15, 23, 42, 0.55);
+    }
+
+    @keyframes toastBlinkRedLight {
       0%, 100% {
         background: #fee2e2;
         border-color: #ef4444;
         color: #991b1b;
-        box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.42);
+        box-shadow: 0 10px 24px rgba(220, 38, 38, 0.28);
       }
       50% {
         background: #fca5a5;
         border-color: #dc2626;
         color: #7f1d1d;
-        box-shadow: 0 0 14px 3px rgba(220, 38, 38, 0.36);
+        box-shadow: 0 12px 28px rgba(220, 38, 38, 0.42);
       }
     }
 
-    body:not([data-mode="dark"]) .cloud-bar.sync-blink {
-      animation: syncAlertBlinkLight 1.05s infinite ease-in-out;
+    @keyframes toastBlinkRedDark {
+      0%, 100% {
+        background: #450a0a;
+        border-color: #ef4444;
+        color: #fecaca;
+        box-shadow: 0 10px 26px rgba(239, 68, 68, 0.35);
+      }
+      50% {
+        background: #7f1d1d;
+        border-color: #f87171;
+        color: #ffffff;
+        box-shadow: 0 14px 30px rgba(239, 68, 68, 0.5);
+      }
     }
 
-    body[data-mode="dark"] .cloud-bar.sync-blink {
-      animation: syncAlertBlink 1.05s infinite ease-in-out;
-    }
-
-    .cloud-bar.sync-blink .cloud-timestamps {
-      color: inherit;
-      opacity: 0.92;
-    }
-
-    @keyframes newBackupBlinkLight {
+    @keyframes toastBlinkGreenLight {
       0%, 100% {
         background: #d1fae5;
         border-color: #10b981;
         color: #065f46;
-        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45);
+        box-shadow: 0 10px 24px rgba(16, 185, 129, 0.26);
       }
       50% {
         background: #6ee7b7;
         border-color: #059669;
         color: #064e3b;
-        box-shadow: 0 0 14px 3px rgba(16, 185, 129, 0.42);
+        box-shadow: 0 12px 28px rgba(16, 185, 129, 0.42);
       }
     }
 
-    @keyframes newBackupBlinkDark {
+    @keyframes toastBlinkGreenDark {
       0%, 100% {
-        background: rgba(16, 185, 129, 0.22);
+        background: #064e3b;
         border-color: #10b981;
         color: #a7f3d0;
-        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
+        box-shadow: 0 10px 26px rgba(16, 185, 129, 0.35);
       }
       50% {
-        background: rgba(5, 150, 105, 0.52);
+        background: #047857;
         border-color: #34d399;
         color: #ffffff;
-        box-shadow: 0 0 16px 3px rgba(52, 211, 153, 0.45);
+        box-shadow: 0 14px 30px rgba(52, 211, 153, 0.5);
       }
     }
 
-    .new-drive-backup-bar {
-      display: none;
-      width: 100%;
-      border: 1.5px solid #10b981;
-      border-radius: 10px;
-      padding: 8px 11px;
-      margin-bottom: 10px;
-      font-size: 11.5px;
-      font-weight: 800;
-      text-align: center;
-      pointer-events: none;
-      transition: transform 0.14s ease;
+    body:not([data-mode="dark"]) .top-toast-banner.tone-red.visible {
+      animation: toastBlinkRedLight 1.05s infinite ease-in-out;
     }
 
-    .new-drive-backup-bar.visible {
-      display: block;
+    body[data-mode="dark"] .top-toast-banner.tone-red.visible {
+      animation: toastBlinkRedDark 1.05s infinite ease-in-out;
     }
 
-    body:not([data-mode="dark"]) .new-drive-backup-bar.visible {
-      animation: newBackupBlinkLight 1.05s infinite ease-in-out;
+    body:not([data-mode="dark"]) .top-toast-banner.tone-green.visible {
+      animation: toastBlinkGreenLight 1.05s infinite ease-in-out;
     }
 
-    body[data-mode="dark"] .new-drive-backup-bar.visible {
-      animation: newBackupBlinkDark 1.05s infinite ease-in-out;
+    body[data-mode="dark"] .top-toast-banner.tone-green.visible {
+      animation: toastBlinkGreenDark 1.05s infinite ease-in-out;
     }
 
     .auth-gate {
@@ -507,42 +1074,6 @@
       font-weight: 800;
       box-shadow: 0 2px 6px rgba(99, 102, 241, 0.35);
       flex-shrink: 0;
-    }
-
-    .cloud-bar {
-      display: none;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-muted);
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 10px;
-      margin-bottom: 8px;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .cloud-bar.visible {
-      display: flex;
-    }
-
-    .cloud-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
-
-    .cloud-timestamps {
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .month-selector {
@@ -1227,6 +1758,7 @@
       max-height: 440px;
       overflow-y: auto;
       padding-right: 2px;
+      position: relative;
     }
 
     .daily-row {
@@ -1237,10 +1769,20 @@
     }
 
     .daily-row.first-entry-row {
-      background: var(--primary-soft);
+      position: sticky;
+      top: 0;
+      z-index: 15;
+      background: #d1fae5;
       border: 1px solid var(--primary);
       border-radius: 12px;
-      padding: 5px 6px;
+      padding: 6px 6px;
+      box-shadow: 0 4px 10px rgba(5, 150, 105, 0.14);
+    }
+
+    body[data-mode="dark"] .daily-row.first-entry-row {
+      background: #10322b;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
     }
 
     .row-num {
@@ -1666,6 +2208,15 @@
 </head>
 <body>
 
+  <!-- ÜSTTEN İNEN BİLDİRİM ŞERİDİ (EKRANI KAYDIRMAZ) -->
+  <div class="top-toast-banner" id="topToastBanner" role="status" aria-live="polite">
+    <div class="top-toast-meta">
+      <span class="top-toast-title" id="topToastTitle"></span>
+      <span class="top-toast-sub" id="topToastSub"></span>
+    </div>
+    <button type="button" class="top-toast-btn" id="topToastActionBtn" style="display:none;" onclick="syncDriveNow(true)">Eşitle</button>
+  </div>
+
   <!-- AÇILIŞ / DRIVE YÖNLENDİRME EKRANI -->
   <div class="auth-gate" id="authGate">
     <div class="auth-top-spacer"></div>
@@ -1674,21 +2225,21 @@
         <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="CEBİM Logosu">
           <defs>
             <linearGradient id="cGradAuth" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#10b981"/>
-              <stop offset="55%" stop-color="#059669"/>
-              <stop offset="100%" stop-color="#047857"/>
+              <stop offset="0%" stop-color="#10b981"></stop>
+              <stop offset="55%" stop-color="#059669"></stop>
+              <stop offset="100%" stop-color="#047857"></stop>
             </linearGradient>
             <radialGradient id="starGlowAuth" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#ffffff"/>
-              <stop offset="40%" stop-color="#6ee7b7"/>
-              <stop offset="100%" stop-color="#059669"/>
+              <stop offset="0%" stop-color="#ffffff"></stop>
+              <stop offset="40%" stop-color="#6ee7b7"></stop>
+              <stop offset="100%" stop-color="#059669"></stop>
             </radialGradient>
           </defs>
-          <path d="M92 28 A42 42 0 1 0 92 92" fill="none" stroke="url(#cGradAuth)" stroke-width="18" stroke-linecap="round"/>
-          <path d="M78 18 A42 42 0 0 0 22 46" fill="none" stroke="#a7f3d0" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
-          <path d="M24 76 A42 42 0 0 0 76 102" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
-          <polygon points="60,34 66,51 84,48 71,60 84,72 66,69 60,86 54,69 36,72 49,60 36,48 54,51" fill="url(#starGlowAuth)"/>
-          <circle cx="60" cy="60" r="6" fill="#ffffff"/>
+          <path d="M92 28 A42 42 0 1 0 92 92" fill="none" stroke="url(#cGradAuth)" stroke-width="18" stroke-linecap="round"></path>
+          <path d="M78 18 A42 42 0 0 0 22 46" fill="none" stroke="#a7f3d0" stroke-width="2" stroke-linecap="round" opacity="0.7"></path>
+          <path d="M24 76 A42 42 0 0 0 76 102" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" opacity="0.65"></path>
+          <polygon points="60,34 66,51 84,48 71,60 84,72 66,69 60,86 54,69 36,72 49,60 36,48 54,51" fill="url(#starGlowAuth)"></polygon>
+          <circle cx="60" cy="60" r="6" fill="#ffffff"></circle>
         </svg>
       </div>
       <h1>CEBİM</h1>
@@ -1718,21 +2269,21 @@
             <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="CEBİM Logosu">
               <defs>
                 <linearGradient id="cGradHdr" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#10b981"/>
-                  <stop offset="55%" stop-color="#059669"/>
-                  <stop offset="100%" stop-color="#047857"/>
+                  <stop offset="0%" stop-color="#10b981"></stop>
+                  <stop offset="55%" stop-color="#059669"></stop>
+                  <stop offset="100%" stop-color="#047857"></stop>
                 </linearGradient>
                 <radialGradient id="starGlowHdr" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#ffffff"/>
-                  <stop offset="40%" stop-color="#6ee7b7"/>
-                  <stop offset="100%" stop-color="#059669"/>
+                  <stop offset="0%" stop-color="#ffffff"></stop>
+                  <stop offset="40%" stop-color="#6ee7b7"></stop>
+                  <stop offset="100%" stop-color="#059669"></stop>
                 </radialGradient>
               </defs>
-              <path d="M92 28 A42 42 0 1 0 92 92" fill="none" stroke="url(#cGradHdr)" stroke-width="18" stroke-linecap="round"/>
-              <path d="M78 18 A42 42 0 0 0 22 46" fill="none" stroke="#a7f3d0" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
-              <path d="M24 76 A42 42 0 0 0 76 102" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
-              <polygon points="60,34 66,51 84,48 71,60 84,72 66,69 60,86 54,69 36,72 49,60 36,48 54,51" fill="url(#starGlowHdr)"/>
-              <circle cx="60" cy="60" r="6" fill="#ffffff"/>
+              <path d="M92 28 A42 42 0 1 0 92 92" fill="none" stroke="url(#cGradHdr)" stroke-width="18" stroke-linecap="round"></path>
+              <path d="M78 18 A42 42 0 0 0 22 46" fill="none" stroke="#a7f3d0" stroke-width="2" stroke-linecap="round" opacity="0.7"></path>
+              <path d="M24 76 A42 42 0 0 0 76 102" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" opacity="0.65"></path>
+              <polygon points="60,34 66,51 84,48 71,60 84,72 66,69 60,86 54,69 36,72 49,60 36,48 54,51" fill="url(#starGlowHdr)"></polygon>
+              <circle cx="60" cy="60" r="6" fill="#ffffff"></circle>
             </svg>
           </div>
           <div class="brand-content">
@@ -1753,23 +2304,11 @@
                 <button type="button" class="btn-data" id="backupModalBtn" onclick="openDataModal()">⚙️ Yedek</button>
               </div>
               <div class="history-actions-row">
-                <button type="button" class="btn-history" id="undoBtn" onclick="undoLastAction()" disabled title="Son 1 saat içindeki işlemi geri al (En fazla 10 işlem)">↶ Geri</button>
-                <button type="button" class="btn-history" id="redoBtn" onclick="redoLastAction()" disabled title="Son 1 saat içindeki geri alınan işlemi ileri al (En fazla 10 işlem)">↷ İleri</button>
+                <button type="button" class="btn-history" id="undoBtn" onclick="undoLastAction()" disabled="" title="Son 1 saat içindeki paket işlemleri geri al (En fazla 10 işlem)">↶ Geri</button>
+                <button type="button" class="btn-history" id="redoBtn" onclick="redoLastAction()" disabled="" title="Son 1 saat içindeki geri alınan paket işlemleri ileri al (En fazla 10 işlem)">↷ İleri</button>
               </div>
             </div>
           </div>
-        </div>
-
-        <div class="cloud-bar" id="cloudBar">
-          <div class="cloud-meta">
-            <span id="cloudStatusText">☁️ Yedekleme yapılıyor...</span>
-            <span class="cloud-timestamps" id="syncTimestampsText">Son Kayıt: — • Son Yedek: —</span>
-          </div>
-          <button type="button" id="syncNowBtn" onclick="syncDriveNow(true)" style="background:none;border:none;color:var(--primary);font-weight:800;font-size:11px;cursor:pointer;flex-shrink:0;">Şimdi Eşitle</button>
-        </div>
-
-        <div class="new-drive-backup-bar" id="newDriveBackupBar" aria-live="polite">
-          <span id="newDriveBackupText">🟢 Drive'da yeni yedek algılandı — Son sürüm otomatik yükleniyor...</span>
         </div>
 
         <div class="month-selector">
@@ -1826,7 +2365,7 @@
             <span style="font-size:11px; color:var(--primary); font-weight:700;">Ekle + Güncelle</span>
           </div>
           <div class="ai-hint">
-            Ekleme: <em>"Abim 4 taksit 1500 tl klima"</em> / <em>"Babam kredi 6 ay 3200 tl araç"</em><br/>
+            Ekleme: <em>"Abim 4 taksit 1500 tl klima"</em> / <em>"Babam kredi 6 ay 3200 tl araç"</em><br>
             Güncelleme: <em>"Güncelle abim klima 1800 tl"</em> / <em>"Değiştir doğalgaz 4500 tl"</em>
           </div>
           <textarea class="ai-textarea" id="aiInput" placeholder="Komutu buraya yazın..."></textarea>
@@ -1933,11 +2472,11 @@
       <section id="page-card" class="page">
         <div class="card">
           <div class="card-title">
-            <span>🛒 Günlük Kart Harcamaları (50 Satır)</span>
+            <span>🛒 Günlük Kart Harcamaları</span>
             <span class="text-amber" id="ccDailyTotal">0,00 ₺</span>
           </div>
           <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
-            1. satıra harcama girip onayladığınızda (Enter veya alandan çıkınca) kayıt 2. satıra taşınır ve 1. satır boş kalır.
+            10 satırla başlar; açıklamada <strong>İleri</strong> ile tutara geçer, tutarda <strong>İleri</strong> veya sağdaki <strong>✓</strong> ile satırı aşağı aktarır.
           </p>
           <div class="daily-rows" id="ccDailyRows"></div>
         </div>
@@ -1949,17 +2488,17 @@
           <div class="form-row">
             <div class="form-group">
               <label>Açıklama (Örn: Elbise)</label>
-              <input type="text" id="ccInstTitle" placeholder="Elbise, Market, Beyaz Eşya..." />
+              <input type="text" id="ccInstTitle" placeholder="Elbise, Market, Beyaz Eşya...">
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
               <label>Aylık Taksit Tutarı (₺)</label>
-              <input type="number" id="ccInstAmount" placeholder="1250" step="0.01" />
+              <input type="number" id="ccInstAmount" placeholder="1250" step="0.01">
             </div>
             <div class="form-group">
               <label>Taksit Sayısı (Ay)</label>
-              <input type="number" id="ccInstMonths" placeholder="3" min="1" max="36" />
+              <input type="number" id="ccInstMonths" placeholder="3" min="1" max="36">
             </div>
           </div>
           <button type="button" class="btn" onclick="addCardInstallment()">Taksiti Ekle (Bu Aydan Başlar)</button>
@@ -1987,7 +2526,7 @@
           <div class="form-row">
             <div class="form-group">
               <label>Hesaptaki Tutar (₺)</label>
-              <input type="number" id="accountBalanceInput" placeholder="0.00" step="0.01" oninput="updateAccountBalance(this.value)" />
+              <input type="number" id="accountBalanceInput" placeholder="0.00" step="0.01" oninput="updateAccountBalanceDraft(this.value)" onchange="commitAccountBalanceInput()" onblur="commitAccountBalanceInput()" onkeydown="if(event.key==='Enter'){this.blur();}">
             </div>
           </div>
         </div>
@@ -1997,13 +2536,13 @@
           <div class="form-row">
             <div class="form-group">
               <label>Gelir Adı</label>
-              <input type="text" id="incTitle" placeholder="Maaş, Ek Ders, Kira Geliri..." />
+              <input type="text" id="incTitle" placeholder="Maaş, Ek Ders, Kira Geliri...">
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
               <label>Tutar (₺)</label>
-              <input type="number" id="incAmount" placeholder="112500" step="0.01" />
+              <input type="number" id="incAmount" placeholder="112500" step="0.01">
             </div>
             <div class="form-group">
               <label>Gelir Tipi</label>
@@ -2032,11 +2571,11 @@
           <div class="form-row">
             <div class="form-group">
               <label>Fatura Adı</label>
-              <input type="text" id="billTitle" placeholder="Elektrik, Doğalgaz, Su, İnternet..." />
+              <input type="text" id="billTitle" placeholder="Elektrik, Doğalgaz, Su, İnternet...">
             </div>
             <div class="form-group" style="max-width:130px;">
               <label>Tutar (₺)</label>
-              <input type="number" id="billAmount" placeholder="850" step="0.01" />
+              <input type="number" id="billAmount" placeholder="850" step="0.01">
             </div>
           </div>
           <button type="button" class="btn" onclick="addBill()">Faturayı Ekle (Her Ay Tekrarlar)</button>
@@ -2061,17 +2600,17 @@
           <div class="form-row">
             <div class="form-group">
               <label>Ödeme Açıklaması</label>
-              <input type="text" id="othTitle" placeholder="Kira, Elden Taksit, Kreş, Aidat..." />
+              <input type="text" id="othTitle" placeholder="Kira, Elden Taksit, Kreş, Aidat...">
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
               <label>Aylık Tutar (₺)</label>
-              <input type="number" id="othAmount" placeholder="5000" step="0.01" />
+              <input type="number" id="othAmount" placeholder="5000" step="0.01">
             </div>
             <div class="form-group">
               <label>Kaç Ay Sürecek? (0 = Sürekli)</label>
-              <input type="number" id="othMonths" placeholder="1" min="0" max="60" value="1" />
+              <input type="number" id="othMonths" placeholder="1" min="0" max="60" value="1">
             </div>
           </div>
           <button type="button" class="btn" onclick="addOtherPayment()">Ödemeyi Ekle</button>
@@ -2107,7 +2646,7 @@
           <div class="form-row">
             <div class="form-group">
               <label>Açıklama</label>
-              <input type="text" id="redInstTitle" placeholder="Kredi / Kart taksit açıklaması..." />
+              <input type="text" id="redInstTitle" placeholder="Kredi / Kart taksit açıklaması...">
             </div>
             <div class="form-group" style="max-width:140px;">
               <label>Taksit Türü</label>
@@ -2120,11 +2659,11 @@
           <div class="form-row">
             <div class="form-group">
               <label>Aylık Taksit Tutarı (₺)</label>
-              <input type="number" id="redInstAmount" placeholder="2500" step="0.01" />
+              <input type="number" id="redInstAmount" placeholder="2500" step="0.01">
             </div>
             <div class="form-group">
               <label>Taksit Sayısı (Ay)</label>
-              <input type="number" id="redInstMonths" placeholder="6" min="1" max="60" />
+              <input type="number" id="redInstMonths" placeholder="6" min="1" max="60">
             </div>
           </div>
           <button type="button" class="btn btn-red" onclick="addPersonInstallment('red')">Taksiti Ekle (Seçili Aydan Başlar)</button>
@@ -2160,7 +2699,7 @@
           <div class="form-row">
             <div class="form-group">
               <label>Açıklama</label>
-              <input type="text" id="blueInstTitle" placeholder="Kredi / Kart taksit açıklaması..." />
+              <input type="text" id="blueInstTitle" placeholder="Kredi / Kart taksit açıklaması...">
             </div>
             <div class="form-group" style="max-width:140px;">
               <label>Taksit Türü</label>
@@ -2173,11 +2712,11 @@
           <div class="form-row">
             <div class="form-group">
               <label>Aylık Taksit Tutarı (₺)</label>
-              <input type="number" id="blueInstAmount" placeholder="2500" step="0.01" />
+              <input type="number" id="blueInstAmount" placeholder="2500" step="0.01">
             </div>
             <div class="form-group">
               <label>Taksit Sayısı (Ay)</label>
-              <input type="number" id="blueInstMonths" placeholder="6" min="1" max="60" />
+              <input type="number" id="blueInstMonths" placeholder="6" min="1" max="60">
             </div>
           </div>
           <button type="button" class="btn btn-blue" onclick="addPersonInstallment('blue')">Taksiti Ekle (Seçili Aydan Başlar)</button>
@@ -2197,12 +2736,12 @@
     <div id="moneyStickmanStage" aria-hidden="true">
       <div id="stickmanRunner">
         <svg viewBox="0 0 80 96" width="68" height="84" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="40" cy="15" r="9.5" fill="none" stroke="#10b981" stroke-width="5.5" />
-          <line x1="40" y1="24.5" x2="40" y2="55" stroke="#10b981" stroke-width="6" stroke-linecap="round" />
-          <line x1="40" y1="33" x2="17" y2="22" stroke="#10b981" stroke-width="5.5" stroke-linecap="round" />
-          <line x1="40" y1="33" x2="63" y2="44" stroke="#10b981" stroke-width="5.5" stroke-linecap="round" />
-          <line x1="40" y1="55" x2="22" y2="85" stroke="#10b981" stroke-width="6" stroke-linecap="round" />
-          <line x1="40" y1="55" x2="58" y2="85" stroke="#10b981" stroke-width="6" stroke-linecap="round" />
+          <circle cx="40" cy="15" r="9.5" fill="none" stroke="#10b981" stroke-width="5.5"></circle>
+          <line x1="40" y1="24.5" x2="40" y2="55" stroke="#10b981" stroke-width="6" stroke-linecap="round"></line>
+          <line x1="40" y1="33" x2="17" y2="22" stroke="#10b981" stroke-width="5.5" stroke-linecap="round"></line>
+          <line x1="40" y1="33" x2="63" y2="44" stroke="#10b981" stroke-width="5.5" stroke-linecap="round"></line>
+          <line x1="40" y1="55" x2="22" y2="85" stroke="#10b981" stroke-width="6" stroke-linecap="round"></line>
+          <line x1="40" y1="55" x2="58" y2="85" stroke="#10b981" stroke-width="6" stroke-linecap="round"></line>
           <text x="4" y="18" fill="#059669" font-size="16" font-weight="900" font-family="Plus Jakarta Sans, sans-serif">₺</text>
         </svg>
       </div>
@@ -2227,7 +2766,7 @@
         <button type="button" class="btn btn-secondary" onclick="exportBackup()">📥 Yedeği Dosya Olarak İndir (.json)</button>
         <label class="btn btn-secondary" style="text-align:center; cursor:pointer;">
           📤 Yedekten Geri Yükle
-          <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
+          <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)">
         </label>
         <button type="button" class="btn btn-secondary" onclick="lockAppSession()">🔒 Oturumu Kilitle (Bugünkü Onayı Sıfırla)</button>
         <button type="button" class="btn btn-danger" onclick="resetAllData()">🗑️ Tüm Verileri Temizle (Sıfırdan Başla)</button>
@@ -2244,12 +2783,11 @@
     const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/userinfo.email';
     const DRIVE_FILE_NAME = 'cebim_yedek_2027.json';
 
+    const INITIAL_DAILY_ROW_COUNT = 10;
     const MAX_HISTORY_STEPS = 10;
     const ONE_HOUR_MS = 60 * 60 * 1000;
+    const TOAST_DELAY_MS = 3000;
 
-    // Gönderilen görsellere göre uyarlanmış minik avatar SVG'leri:
-    // brother = 1. görsel (koyu gür saç, sakal-bıyık, kot ceket ve çizgili gömlek)
-    // father  = 2. görsel (kırçıllı gri-koyu saç, kırçıllı bıyık-sakal, bej gömlek)
     const MINI_FACE_SVG = {
       brother: `
         <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="Abim Avatarı">
@@ -2275,7 +2813,7 @@
           <circle cx="26.1" cy="29.9" r="0.7" fill="#ffffff"/>
           <circle cx="39.1" cy="29.9" r="0.7" fill="#ffffff"/>
           <path d="M32 30.5 L30.8 35 L33.2 35.4" fill="none" stroke="#b45309" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M18.2 30.5 C17.8 41.5, 23.5 46.2, 32 46.2 C40.5 46.2, 46.2 41.5, 45.8 30.5 C44.2 35.5, 41.5 37, 38.5 37.5 C36 36.2, 34 36.2, 32 37 C30 36.2, 28 36.2, 25.5 37.5 C22.5 37, 19.8 35.5, 18.2 30.5 Z" fill="#1e293b"/>
+          <path d="M18.2 30.5 C17.8 41.5, 23.5 46.2, 32 46.2 C40.5 46.2, 46.2 41.5, 45.8 30.5 C44.2 35.5, 41.5 37, 38.5 37.5 C36 36.2, 34 36.2, 32 37 C30 36.2, 28.2 36.2, 25.5 37.5 C22.5 37, 19.8 35.5, 18.2 30.5 Z" fill="#1e293b"/>
           <path d="M27.5 39.2 Q32 41.5 36.5 39.2" fill="none" stroke="#fca5a5" stroke-width="1.6" stroke-linecap="round"/>
         </svg>
       `,
@@ -2321,7 +2859,7 @@
       'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'
     ];
 
-    const BUNDLED_BACKUP_DATA = {
+    let BUNDLED_BACKUP_DATA = {
       "customTabNames": {
         "red": "Abim",
         "blue": "Babam"
@@ -2665,7 +3203,7 @@
       ]
     };
 
-    const EMBEDDED_APP_HTML = (() => {
+    const BASE_HTML_TEMPLATE = (() => {
       try {
         return '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       } catch (e) {
@@ -2673,8 +3211,46 @@
       }
     })();
 
+    function extractDataSnapshotForCode() {
+      return {
+        customTabNames: state.customTabNames,
+        personMonthlyPaid: state.personMonthlyPaid,
+        redInstallments: state.redInstallments,
+        blueInstallments: state.blueInstallments,
+        accountBalance: state.accountBalance,
+        incomes: state.incomes,
+        cardInstallments: state.cardInstallments,
+        cardDaily: state.cardDaily,
+        bills: state.bills,
+        billMonthlyStatus: state.billMonthlyStatus,
+        otherPayments: state.otherPayments
+      };
+    }
+
+    function syncBundledBackupCode() {
+      try {
+        const latestData = extractDataSnapshotForCode();
+        BUNDLED_BACKUP_DATA = JSON.parse(JSON.stringify(latestData));
+      } catch (e) {
+        console.error('Güncel kod verisi senkronize edilemedi:', e);
+      }
+    }
+
+    function getLatestAppSourceCode() {
+      syncBundledBackupCode();
+      const rawHtml = BASE_HTML_TEMPLATE || ('<!DOCTYPE html>\n' + document.documentElement.outerHTML);
+      const serializedData = JSON.stringify(BUNDLED_BACKUP_DATA, null, 2);
+      const markerRegex = /(let\s+BUNDLED_BACKUP_DATA\s*=\s*)[\s\S]*?(\n\s*const\s+BASE_HTML_TEMPLATE)/;
+      if (markerRegex.test(rawHtml)) {
+        return rawHtml.replace(markerRegex, function(_, prefix, suffix) {
+          return prefix + serializedData + ';' + suffix;
+        });
+      }
+      return rawHtml;
+    }
+
     async function copyAppSourceCode(btnEl) {
-      const code = EMBEDDED_APP_HTML || ('<!DOCTYPE html>\n' + document.documentElement.outerHTML);
+      const code = getLatestAppSourceCode();
       let copied = false;
 
       try {
@@ -2708,7 +3284,7 @@
         const origHtml = btnEl.dataset.origHtml || btnEl.innerHTML;
         btnEl.dataset.origHtml = origHtml;
         if (copied) {
-          btnEl.innerHTML = '✅ Uygulama Kodu Kopyalandı!';
+          btnEl.innerHTML = '✅ Güncel Uygulama Kodu Kopyalandı!';
           setTimeout(() => {
             btnEl.innerHTML = btnEl.dataset.origHtml;
           }, 2200);
@@ -2735,10 +3311,16 @@
     let isInitialLoad = true;
     let autoSaveTimer = null;
     let drivePollTimer = null;
+    let toastAutoHideTimer = null;
+    let errorToastDelayTimer = null;
+    let greenToastDelayTimer = null;
+    let lastToastSignature = '';
+    let advancingFromFirstDesc = false;
 
     let undoStack = [];
     let redoStack = [];
     let isApplyingHistory = false;
+    let activeFieldEditSnapshot = null;
 
     let state = {
       colorMode: 'auto',
@@ -2798,6 +3380,7 @@
 
     function recordActionForHistory(beforeSnapshot, afterSnapshot) {
       if (isInitialLoad || isApplyingHistory) return;
+      if (JSON.stringify(beforeSnapshot) === JSON.stringify(afterSnapshot)) return;
       pruneExpiredHistory();
       const entry = {
         timestamp: Date.now(),
@@ -2812,8 +3395,8 @@
       updateHistoryButtonsUi();
     }
 
-    function runMutatingAction(mutatorFn) {
-      const beforeSnap = cloneStateSnapshot(state);
+    function runMutatingAction(mutatorFn, customBeforeSnapshot = null) {
+      const beforeSnap = customBeforeSnapshot ? cloneStateSnapshot(customBeforeSnapshot) : cloneStateSnapshot(state);
       const result = mutatorFn();
       if (result === false) {
         updateHistoryButtonsUi();
@@ -2825,6 +3408,7 @@
     }
 
     function undoLastAction() {
+      activeFieldEditSnapshot = null;
       pruneExpiredHistory();
       if (undoStack.length === 0) {
         updateHistoryButtonsUi();
@@ -2848,6 +3432,7 @@
         normalizeState();
         applyColorMode();
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        syncBundledBackupCode();
         hasUnsavedDriveChanges = true;
         updateGoogleUi();
         scheduleAutoDriveSync();
@@ -2859,6 +3444,7 @@
     }
 
     function redoLastAction() {
+      activeFieldEditSnapshot = null;
       pruneExpiredHistory();
       if (redoStack.length === 0) {
         updateHistoryButtonsUi();
@@ -2882,6 +3468,7 @@
         normalizeState();
         applyColorMode();
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        syncBundledBackupCode();
         hasUnsavedDriveChanges = true;
         updateGoogleUi();
         scheduleAutoDriveSync();
@@ -2897,17 +3484,117 @@
 
     const systemDarkMedia = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
 
-    function updateNewDriveBackupBar() {
-      const bar = document.getElementById('newDriveBackupBar');
-      const txt = document.getElementById('newDriveBackupText');
-      if (!bar || !txt) return;
+    function clearErrorToastDelay() {
+      if (errorToastDelayTimer) {
+        clearTimeout(errorToastDelayTimer);
+        errorToastDelayTimer = null;
+      }
+    }
 
+    function clearGreenToastDelay() {
+      if (greenToastDelayTimer) {
+        clearTimeout(greenToastDelayTimer);
+        greenToastDelayTimer = null;
+      }
+    }
+
+    function clearToastDelays() {
+      clearErrorToastDelay();
+      clearGreenToastDelay();
+    }
+
+    function presentToastBannerNow(tone, titleText, subText = '', showSyncBtn = false, autoHideMs = 3400, persistent = false) {
+      const banner = document.getElementById('topToastBanner');
+      const titleEl = document.getElementById('topToastTitle');
+      const subEl = document.getElementById('topToastSub');
+      const btnEl = document.getElementById('topToastActionBtn');
+      if (!banner || !titleEl || !subEl) return;
+
+      const sig = `${tone}|${titleText}|${subText}|${showSyncBtn}|${persistent}`;
+      const isSameAsLast = (sig === lastToastSignature);
+      lastToastSignature = sig;
+
+      banner.classList.remove('tone-red', 'tone-green');
+      banner.classList.add(tone === 'red' ? 'tone-red' : 'tone-green');
+
+      titleEl.textContent = titleText;
+      subEl.textContent = subText;
+      if (btnEl) {
+        btnEl.style.display = showSyncBtn ? 'inline-block' : 'none';
+      }
+
+      banner.classList.add('visible');
+
+      if (toastAutoHideTimer) {
+        clearTimeout(toastAutoHideTimer);
+        toastAutoHideTimer = null;
+      }
+
+      if (!persistent && !isSameAsLast) {
+        toastAutoHideTimer = setTimeout(() => {
+          banner.classList.remove('visible');
+          lastToastSignature = '';
+        }, autoHideMs);
+      }
+    }
+
+    function showTopToast(tone, titleText, subText = '', showSyncBtn = false, autoHideMs = 3400, persistent = false) {
+      if (tone === 'green') {
+        clearErrorToastDelay();
+        clearGreenToastDelay();
+        greenToastDelayTimer = setTimeout(() => {
+          greenToastDelayTimer = null;
+          presentToastBannerNow('green', titleText, subText, showSyncBtn, autoHideMs, persistent);
+        }, TOAST_DELAY_MS);
+        return;
+      }
+
+      clearGreenToastDelay();
+      presentToastBannerNow('red', titleText, subText, showSyncBtn, autoHideMs, persistent);
+    }
+
+    function hideTopToast() {
+      clearToastDelays();
+      const banner = document.getElementById('topToastBanner');
+      if (toastAutoHideTimer) {
+        clearTimeout(toastAutoHideTimer);
+        toastAutoHideTimer = null;
+      }
+      lastToastSignature = '';
+      if (banner) {
+        banner.classList.remove('visible');
+      }
+    }
+
+    function scheduleDelayedRedToast(titleText, subText, showSyncBtn) {
+      clearToastDelays();
+      errorToastDelayTimer = setTimeout(() => {
+        errorToastDelayTimer = null;
+        if (!syncFailedState && !hasUnsavedDriveChanges) return;
+        presentToastBannerNow('red', titleText, subText, showSyncBtn, 4200, true);
+      }, TOAST_DELAY_MS);
+    }
+
+    function updateNewDriveBackupBar() {
       if ((hasNewerDriveBackup || isAutoPullingDrive) && googleAccessToken) {
+        clearErrorToastDelay();
         const stampText = latestRemoteBackupStamp ? ` (${formatDateTimeTr(latestRemoteBackupStamp)})` : '';
-        txt.textContent = `🟢 Drive'da yeni yedek algılandı${stampText} — Son sürüm otomatik yükleniyor...`;
-        bar.classList.add('visible');
+        showTopToast(
+          'green',
+          `🟢 Drive'da yeni yedek algılandı${stampText}`,
+          'Son sürüm otomatik yükleniyor...',
+          false,
+          3600,
+          true
+        );
       } else {
-        bar.classList.remove('visible');
+        clearGreenToastDelay();
+        if (!syncFailedState && !isBackingUpNow && !hasUnsavedDriveChanges) {
+          clearErrorToastDelay();
+          if (lastToastSignature.startsWith('green|🟢 Drive\'da yeni yedek')) {
+            hideTopToast();
+          }
+        }
       }
     }
 
@@ -3007,10 +3694,6 @@
     }
 
     function updateTimestampsUi() {
-      const el = document.getElementById('syncTimestampsText');
-      if (el) {
-        el.textContent = `Son Kayıt: ${formatDateTimeTr(state.lastLocalSaveAt)} • Son Yedek: ${formatDateTimeTr(state.lastDriveBackupAt)}`;
-      }
       const headerSub = document.getElementById('headerLastUpdateSub');
       if (headerSub) {
         const latest = getLatestUpdateStamp();
@@ -3137,7 +3820,9 @@
       hasNewerDriveBackup = false;
       isBackingUpNow = false;
       isAutoPullingDrive = false;
-      updateNewDriveBackupBar();
+      activeFieldEditSnapshot = null;
+      hideTopToast();
+      syncBundledBackupCode();
       googleAccessToken = null;
       localStorage.removeItem(DAILY_AUTH_KEY);
       closeDataModal();
@@ -3147,17 +3832,21 @@
 
     function setCloudStatus(msg, isError = false, isPendingDrive = false, showBar = false) {
       syncFailedState = Boolean(isError);
-      const shouldBlink = Boolean(isError || isPendingDrive);
-      const el = document.getElementById('cloudStatusText');
-      const bar = document.getElementById('cloudBar');
-      const syncBtn = document.getElementById('syncNowBtn');
-      if (el) el.textContent = msg;
-      if (bar) {
-        bar.classList.toggle('sync-blink', shouldBlink);
-        bar.classList.toggle('visible', Boolean(showBar || isBackingUpNow || isPendingDrive || isError));
-      }
-      if (syncBtn) {
-        syncBtn.style.color = shouldBlink ? 'currentColor' : 'var(--primary)';
+      const stampInfo = `Son Kayıt: ${formatDateTimeTr(state.lastLocalSaveAt)} • Son Yedek: ${formatDateTimeTr(state.lastDriveBackupAt)}`;
+      if (isError) {
+        scheduleDelayedRedToast(`⚠️ ${msg}`, stampInfo, true);
+      } else if (isPendingDrive) {
+        scheduleDelayedRedToast(`🔴 ${msg}`, stampInfo, true);
+      } else {
+        clearErrorToastDelay();
+        if (showBar) {
+          showTopToast('green', `🟢 ${msg}`, stampInfo, false, 3000, false);
+        } else {
+          clearGreenToastDelay();
+          if (!hasNewerDriveBackup && !isAutoPullingDrive) {
+            hideTopToast();
+          }
+        }
       }
     }
 
@@ -3167,10 +3856,10 @@
 
       if (syncFailedState) {
         setCloudStatus('Yedekleme yapılamadı — Drive bağlantısını kontrol edin', true, false, true);
-      } else if (isBackingUpNow) {
-        setCloudStatus(`${DISPLAY_OWNER_NAME} — Google Drive yedekleniyor...`, false, false, true);
       } else if (hasUnsavedDriveChanges) {
         setCloudStatus(`${DISPLAY_OWNER_NAME} — Yedekleme bekleniyor...`, false, true, true);
+      } else if (isBackingUpNow) {
+        clearToastDelays();
       } else {
         setCloudStatus(`${DISPLAY_OWNER_NAME} — Güncel`, false, false, false);
       }
@@ -3218,6 +3907,7 @@
               hideAuthError();
               syncFailedState = false;
               setUnlocked(true);
+              showTopToast('green', '🟢 Google Drive oturumu açıldı', `${DISPLAY_OWNER_NAME} • Senkronize ediliyor...`, false, 3000, false);
               startDrivePolling();
               await pullFromGoogleDrive(false);
               if (hasUnsavedDriveChanges) syncDriveNow(false);
@@ -3329,14 +4019,17 @@
           normalizeState();
           applyColorMode();
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          syncBundledBackupCode();
           hasUnsavedDriveChanges = false;
           hasNewerDriveBackup = false;
           latestRemoteBackupStamp = '';
           syncFailedState = false;
+          clearErrorToastDelay();
           isAutoPullingDrive = false;
           isBackingUpNow = false;
           renderAll();
           updateGoogleUi();
+          showTopToast('green', '🟢 Drive açıldı ve son sürüm yüklendi', `${DISPLAY_OWNER_NAME} • Güncel`, false, 3200, false);
           if (showAlert) alert('Google Drive\'daki son sürüm bu ekrana yüklendi!');
         }
       } catch (err) {
@@ -3366,6 +4059,7 @@
         state.lastDriveBackupAt = nowIso;
         if (!state.lastLocalSaveAt) state.lastLocalSaveAt = nowIso;
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        syncBundledBackupCode();
 
         const existing = await findDriveBackupFile();
         const jsonPayload = JSON.stringify(state, null, 2);
@@ -3408,8 +4102,11 @@
         hasNewerDriveBackup = false;
         latestRemoteBackupStamp = '';
         syncFailedState = false;
+        clearErrorToastDelay();
         isBackingUpNow = false;
-        updateGoogleUi();
+        updateTimestampsUi();
+        showTopToast('green', '🟢 Google Drive yedeklendi', `Son Yedek: ${formatDateTimeTr(state.lastDriveBackupAt)}`, false, 3000, false);
+        updateHistoryButtonsUi();
         if (showAlert) alert('Veriler Google Drive\'a kaydedildi!');
         return true;
       } catch (err) {
@@ -3436,10 +4133,28 @@
       if (!state.billMonthlyStatus) state.billMonthlyStatus = {};
       if (!Array.isArray(state.incomes)) state.incomes = [];
       if (!Array.isArray(state.cardInstallments)) state.cardInstallments = [];
-      if (!state.cardDaily) state.cardDaily = {};
+      if (!state.cardDaily || typeof state.cardDaily !== 'object') state.cardDaily = {};
       if (!Array.isArray(state.otherPayments)) state.otherPayments = [];
       if (typeof state.lastLocalSaveAt !== 'string') state.lastLocalSaveAt = '';
       if (typeof state.lastDriveBackupAt !== 'string') state.lastDriveBackupAt = '';
+
+      Object.keys(state.cardDaily).forEach(monthKey => {
+        const arr = state.cardDaily[monthKey];
+        if (Array.isArray(arr)) {
+          let lastFilled = -1;
+          for (let i = 0; i < arr.length; i++) {
+            if (isDailyRowFilled(arr[i])) lastFilled = i;
+          }
+          const targetLen = Math.max(INITIAL_DAILY_ROW_COUNT, lastFilled + 2);
+          if (arr.length > targetLen) {
+            state.cardDaily[monthKey] = arr.slice(0, targetLen);
+          } else {
+            while (arr.length < targetLen) {
+              arr.push({ desc: '', amount: '' });
+            }
+          }
+        }
+      });
     }
 
     function loadState() {
@@ -3462,11 +4177,13 @@
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         }
         normalizeState();
+        syncBundledBackupCode();
         applyColorMode();
       } catch (e) {
         console.error('Veri okuma hatası:', e);
         state = { ...BUNDLED_BACKUP_DATA, colorMode: 'auto' };
         normalizeState();
+        syncBundledBackupCode();
         applyColorMode();
       } finally {
         isInitialLoad = false;
@@ -3489,6 +4206,7 @@
           hasUnsavedDriveChanges = true;
         }
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        syncBundledBackupCode();
         if (!isInitialLoad) {
           updateGoogleUi();
           scheduleAutoDriveSync();
@@ -3701,13 +4419,21 @@
       return isNaN(val) ? 0 : val;
     }
 
-    function updateAccountBalance(value) {
-      runMutatingAction(() => {
-        const parsed = parseFloat(value);
-        state.accountBalance[getMonthKey()] = (!isNaN(parsed) && parsed >= 0) ? parsed : 0;
-        saveState();
-      });
+    function updateAccountBalanceDraft(value) {
+      if (!activeFieldEditSnapshot) {
+        activeFieldEditSnapshot = cloneStateSnapshot(state);
+      }
+      const parsed = parseFloat(value);
+      state.accountBalance[getMonthKey()] = (!isNaN(parsed) && parsed >= 0) ? parsed : 0;
+      saveState();
       updateTotalsOnly();
+    }
+
+    function commitAccountBalanceInput() {
+      if (!activeFieldEditSnapshot) return;
+      const beforeSnap = activeFieldEditSnapshot;
+      activeFieldEditSnapshot = null;
+      recordActionForHistory(beforeSnap, state);
     }
 
     function isPersonMonthPaid(colorKey) {
@@ -3808,6 +4534,7 @@
     }
 
     function changeMonth(delta) {
+      activeFieldEditSnapshot = null;
       currentMonthIdx += delta;
       if (currentMonthIdx > 11) {
         currentMonthIdx = 0;
@@ -3820,6 +4547,7 @@
     }
 
     function switchTab(tabId) {
+      activeFieldEditSnapshot = null;
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
       document.getElementById('page-' + tabId).classList.add('active');
 
@@ -3920,21 +4648,129 @@
       return list;
     }
 
-    function ensureDailyRows() {
-      const key = getMonthKey();
-      if (!state.cardDaily[key] || !Array.isArray(state.cardDaily[key]) || state.cardDaily[key].length === 0) {
-        state.cardDaily[key] = Array.from({ length: 50 }, () => ({ desc: '', amount: '' }));
-      }
-      return state.cardDaily[key];
+    function isDailyRowFilled(row) {
+      if (!row) return false;
+      const descFilled = String(row.desc || '').trim().length > 0;
+      const amtNum = parseFloat(row.amount);
+      const amtFilled = !isNaN(amtNum) && amtNum > 0;
+      return descFilled || amtFilled;
     }
 
-    function updateDailyRow(index, field, value) {
-      runMutatingAction(() => {
-        const rows = ensureDailyRows();
-        rows[index][field] = value;
+    function ensureDailyRows() {
+      const key = getMonthKey();
+      let rows = state.cardDaily[key];
+      if (!Array.isArray(rows) || rows.length === 0) {
+        rows = Array.from({ length: INITIAL_DAILY_ROW_COUNT }, () => ({ desc: '', amount: '' }));
+        state.cardDaily[key] = rows;
+        return rows;
+      }
+
+      let lastFilledIndex = -1;
+      for (let i = 0; i < rows.length; i++) {
+        if (isDailyRowFilled(rows[i])) {
+          lastFilledIndex = i;
+        }
+      }
+
+      const desiredLength = Math.max(INITIAL_DAILY_ROW_COUNT, lastFilledIndex + 2);
+      if (rows.length > desiredLength) {
+        rows = rows.slice(0, desiredLength);
+        state.cardDaily[key] = rows;
+      } else {
+        while (rows.length < desiredLength) {
+          rows.push({ desc: '', amount: '' });
+        }
+      }
+
+      return rows;
+    }
+
+    function focusFirstAmountInput() {
+      const amtInput = document.getElementById('dailyAmountInput_0');
+      if (amtInput) {
+        amtInput.focus();
+        try {
+          if (typeof amtInput.select === 'function') amtInput.select();
+        } catch (_) {}
+      }
+    }
+
+    function advanceFirstDescToAmount(inputEl) {
+      if (!inputEl) return;
+      const cleaned = String(inputEl.value || '').replace(/[\r\n]+/g, ' ');
+      if (cleaned !== inputEl.value) {
+        inputEl.value = cleaned;
+      }
+      const rows = ensureDailyRows();
+      if (rows[0]) {
+        rows[0].desc = cleaned;
         saveState();
-      });
+      }
+      advancingFromFirstDesc = true;
+      focusFirstAmountInput();
+      setTimeout(() => {
+        advancingFromFirstDesc = false;
+      }, 250);
+    }
+
+    function handleFirstDescBeforeInput(event) {
+      if (!event) return;
+      const it = event.inputType || '';
+      if (it === 'insertParagraph' || it === 'insertLineBreak') {
+        event.preventDefault();
+        advanceFirstDescToAmount(event.target);
+      }
+    }
+
+    function updateDailyRowDraft(index, field, value, inputEl = null) {
+      if (!activeFieldEditSnapshot) {
+        activeFieldEditSnapshot = cloneStateSnapshot(state);
+      }
+
+      let cleanVal = value;
+      const hasNewline = index === 0 && field === 'desc' && /[\r\n]/.test(String(value || ''));
+      if (hasNewline) {
+        cleanVal = String(value || '').replace(/[\r\n]+/g, ' ').trim();
+        if (inputEl) inputEl.value = cleanVal;
+      }
+
+      const rows = ensureDailyRows();
+      if (!rows[index]) return;
+      rows[index][field] = cleanVal;
+
+      if (hasNewline) {
+        saveState();
+        updateTotalsOnly();
+        advancingFromFirstDesc = true;
+        focusFirstAmountInput();
+        setTimeout(() => {
+          advancingFromFirstDesc = false;
+        }, 250);
+        return;
+      }
+
+      if (index > 0 && isDailyRowFilled(rows[index]) && index >= rows.length - 2) {
+        rows.push({ desc: '', amount: '' });
+        saveState();
+        renderAll();
+        return;
+      }
+
+      saveState();
       updateTotalsOnly();
+    }
+
+    function commitDailyRowFieldEdit(index = -1, field = '') {
+      if (index === 0 && field === 'desc' && advancingFromFirstDesc) {
+        return;
+      }
+      if (!activeFieldEditSnapshot) return;
+      const beforeSnap = activeFieldEditSnapshot;
+      activeFieldEditSnapshot = null;
+      recordActionForHistory(beforeSnap, state);
+      ensureDailyRows();
+      saveState();
+      renderAll();
     }
 
     function commitFirstRowToSecond() {
@@ -3945,20 +4781,38 @@
       const amtNum = parseFloat(first.amount);
       if (isNaN(amtNum) || amtNum <= 0) return;
 
+      const beforeSnap = activeFieldEditSnapshot ? cloneStateSnapshot(activeFieldEditSnapshot) : cloneStateSnapshot(state);
+      activeFieldEditSnapshot = null;
+
       runMutatingAction(() => {
+        const currentRows = ensureDailyRows();
         const newEntry = {
           desc: descVal || 'Kart Harcaması',
           amount: amtNum
         };
 
-        for (let i = rows.length - 1; i >= 2; i--) {
-          rows[i] = { ...rows[i - 1] };
+        const shiftedTail = [];
+        for (let i = 1; i < currentRows.length; i++) {
+          const item = currentRows[i];
+          if (item && isDailyRowFilled(item)) {
+            shiftedTail.push({ desc: item.desc || '', amount: item.amount });
+          }
         }
-        rows[1] = newEntry;
-        rows[0] = { desc: '', amount: '' };
 
+        const nextRows = [
+          { desc: '', amount: '' },
+          newEntry,
+          ...shiftedTail
+        ];
+
+        const minRows = Math.max(INITIAL_DAILY_ROW_COUNT, nextRows.length + 1);
+        while (nextRows.length < minRows) {
+          nextRows.push({ desc: '', amount: '' });
+        }
+
+        state.cardDaily[getMonthKey()] = nextRows;
         saveState();
-      });
+      }, beforeSnap);
 
       renderAll();
 
@@ -3968,16 +4822,36 @@
       });
     }
 
-    function handleDailyInputKeydown(event, index) {
-      if (event.key === 'Enter') {
-        event.preventDefault();
-        if (index === 0) commitFirstRowToSecond();
+    function handleDailyInputKeydown(event, index, field) {
+      const isAdvanceKey = event.key === 'Enter' || event.keyCode === 13 || event.key === 'Go' || event.key === 'Next';
+      if (!isAdvanceKey) return;
+      event.preventDefault();
+
+      if (index === 0) {
+        if (field === 'desc') {
+          advanceFirstDescToAmount(event.target);
+        } else {
+          commitFirstRowToSecond();
+        }
+      } else {
+        commitDailyRowFieldEdit(index, field);
+        if (field === 'desc') {
+          const amtInput = document.getElementById(`dailyAmountInput_${index}`);
+          if (amtInput) amtInput.focus();
+        } else {
+          const nextDesc = document.getElementById(`dailyDescInput_${index + 1}`);
+          if (nextDesc) nextDesc.focus();
+        }
       }
     }
 
     function clearDailyRow(index) {
+      activeFieldEditSnapshot = null;
       runMutatingAction(() => {
         const rows = ensureDailyRows();
+        if (!rows[index]) return false;
+        const hadData = isDailyRowFilled(rows[index]);
+        if (!hadData) return false;
         rows[index] = { desc: '', amount: '' };
         saveState();
       });
@@ -4293,21 +5167,25 @@
       const dailyContainer = document.getElementById('ccDailyRows');
       dailyContainer.innerHTML = rows.map((r, idx) => {
         const isFirst = idx === 0;
-        const onAmountChangeAttr = isFirst
-          ? `oninput="updateDailyRow(${idx}, 'amount', this.value)" onchange="commitFirstRowToSecond()"`
-          : `oninput="updateDailyRow(${idx}, 'amount', this.value)"`;
-        const onDescChangeAttr = isFirst
-          ? `oninput="updateDailyRow(${idx}, 'desc', this.value)" onchange="if(parseFloat(rows[0].amount)>0) commitFirstRowToSecond()"`
-          : `oninput="updateDailyRow(${idx}, 'desc', this.value)"`;
+        const onAmountInputAttr = `oninput="updateDailyRowDraft(${idx}, 'amount', this.value, this)" onblur="commitDailyRowFieldEdit(${idx}, 'amount')"`;
+        const onDescInputAttr = `oninput="updateDailyRowDraft(${idx}, 'desc', this.value, this)" onblur="commitDailyRowFieldEdit(${idx}, 'desc')"`;
+        const beforeInputAttr = isFirst ? `onbeforeinput="handleFirstDescBeforeInput(event)"` : '';
+        const amountOnChangeAttr = isFirst ? `onchange="commitFirstRowToSecond()"` : '';
+        const descOnChangeAttr = isFirst
+          ? `onchange="const latestRows = ensureDailyRows(); if (latestRows[0] && parseFloat(latestRows[0].amount) > 0) commitFirstRowToSecond();"`
+          : '';
+        const actionBtnHtml = isFirst
+          ? `<button type="button" class="btn-icon check active" onclick="commitFirstRowToSecond()" title="Harcamayı Onayla ve Aşağı Aktar">✓</button>`
+          : `<button type="button" class="btn-icon del" onclick="clearDailyRow(${idx})" title="Satırı Temizle">✕</button>`;
 
         return `
           <div class="daily-row ${isFirst ? 'first-entry-row' : ''}">
             <div class="row-num">${isFirst ? 'Yeni' : idx + '.'}</div>
-            <input type="text" id="dailyDescInput_${idx}" placeholder="${isFirst ? 'Yeni harcama açıklaması...' : 'Harcama açıklaması...'}"
-                   value="${escapeHtml(r.desc)}" ${onDescChangeAttr} onkeydown="handleDailyInputKeydown(event, ${idx})" />
-            <input type="number" id="dailyAmountInput_${idx}" placeholder="0 ₺" step="0.01"
-                   value="${r.amount}" ${onAmountChangeAttr} onkeydown="handleDailyInputKeydown(event, ${idx})" />
-            <button type="button" class="btn-icon del" onclick="clearDailyRow(${idx})" title="Satırı Temizle">✕</button>
+            <input type="text" id="dailyDescInput_${idx}" enterkeyhint="next" placeholder="${isFirst ? 'Yeni harcama açıklaması...' : 'Harcama açıklaması...'}"
+                   value="${escapeHtml(r.desc)}" ${beforeInputAttr} ${onDescInputAttr} ${descOnChangeAttr} onkeydown="handleDailyInputKeydown(event, ${idx}, 'desc')" />
+            <input type="number" id="dailyAmountInput_${idx}" enterkeyhint="${isFirst ? 'done' : 'next'}" placeholder="0 ₺" step="0.01"
+                   value="${r.amount}" ${onAmountInputAttr} ${amountOnChangeAttr} onkeydown="handleDailyInputKeydown(event, ${idx}, 'amount')" />
+            ${actionBtnHtml}
           </div>
         `;
       }).join('');
@@ -4453,6 +5331,7 @@
     function importBackup(event) {
       const file = event.target.files[0];
       if (!file) return;
+      activeFieldEditSnapshot = null;
       const reader = new FileReader();
       reader.onload = function(e) {
         try {
@@ -4476,6 +5355,7 @@
 
     function resetAllData() {
       if (!confirm('Tüm kayıtlı veriler silinip sıfırdan tertemiz bir sayfa açılacak. Emin misiniz?')) return;
+      activeFieldEditSnapshot = null;
       runMutatingAction(() => {
         state = {
           colorMode: state.colorMode || 'auto',
@@ -4687,12 +5567,9 @@
             try {
               tokenClient.requestAccessToken({ prompt: 'select_account' });
             } catch (e) {
-              // Tarayıcı otomatik açılır pencereyi engellerse kullanıcı ana butona tıklar
             }
           }
         }, 250);
       }
     });
-  </script>
-</body>
-</html>
+  </script></body></html>
