@@ -736,11 +736,14 @@
 
     .hero-badge {
       background: rgba(255, 255, 255, 0.22);
-      padding: 4px 11px;
+      padding: 3px 10px 3px 4px;
       border-radius: 20px;
       font-size: 11px;
       font-weight: 700;
       color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
     .hero-amount {
@@ -787,7 +790,7 @@
       padding: 14px;
       cursor: pointer;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-      transition: transform 0.16s ease, box-shadow 0.2s ease;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease;
     }
 
     .stat-card:hover {
@@ -807,14 +810,104 @@
       border-left: 4px solid #2563eb;
     }
 
+    .stat-card.person-paid {
+      opacity: 0.78;
+      border-left-color: var(--primary);
+    }
+
     .stat-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 6px;
       font-size: 13px;
       font-weight: 700;
       color: var(--text-muted);
       margin-bottom: 8px;
+    }
+
+    .stat-title-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .stat-title-group span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mini-face-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .mini-face-badge svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .nav-face-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .nav-face-icon svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .paid-tick-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.14s ease, background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .paid-tick-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .paid-tick-btn:active {
+      transform: scale(0.9);
+    }
+
+    .paid-tick-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.3);
     }
 
     .stat-value {
@@ -1200,6 +1293,9 @@
     .nav-btn .nav-ico {
       font-size: 19px;
       line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .nav-btn .nav-lbl {
@@ -1216,25 +1312,37 @@
       background: var(--primary-soft);
     }
 
-    .nav-btn.tab-red {
+    .nav-btn.tab-person-red {
       color: #dc2626;
-      background: rgba(220, 38, 38, 0.07);
-      border: 1px solid rgba(220, 38, 38, 0.22);
+      background: #fef2f2;
+      border: 1px solid #fecaca;
     }
 
-    .nav-btn.tab-red.active {
+    body[data-mode="dark"] .nav-btn.tab-person-red {
+      color: #fca5a5;
+      background: rgba(220, 38, 38, 0.14);
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+
+    .nav-btn.tab-person-red.active {
       color: #ffffff;
       background: #dc2626;
       border-color: #dc2626;
     }
 
-    .nav-btn.tab-blue {
+    .nav-btn.tab-person-blue {
       color: #2563eb;
-      background: rgba(37, 99, 235, 0.07);
-      border: 1px solid rgba(37, 99, 235, 0.22);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
     }
 
-    .nav-btn.tab-blue.active {
+    body[data-mode="dark"] .nav-btn.tab-person-blue {
+      color: #93c5fd;
+      background: rgba(37, 99, 235, 0.14);
+      border-color: rgba(96, 165, 250, 0.35);
+    }
+
+    .nav-btn.tab-person-blue.active {
       color: #ffffff;
       background: #2563eb;
       border-color: #2563eb;
@@ -1676,12 +1784,12 @@
             <span class="nav-ico">📦</span>
             <span class="nav-lbl">Diğer</span>
           </button>
-          <button type="button" class="nav-btn tab-red" data-tab="red" onclick="switchTab('red')">
-            <span class="nav-ico">🔴</span>
+          <button type="button" class="nav-btn tab-person-red" data-tab="red" onclick="switchTab('red')">
+            <span class="nav-ico nav-face-icon" id="navFaceRed"></span>
             <span class="nav-lbl" id="navLabelRed">Abim</span>
           </button>
-          <button type="button" class="nav-btn tab-blue" data-tab="blue" onclick="switchTab('blue')">
-            <span class="nav-ico">🔵</span>
+          <button type="button" class="nav-btn tab-person-blue" data-tab="blue" onclick="switchTab('blue')">
+            <span class="nav-ico nav-face-icon" id="navFaceBlue"></span>
             <span class="nav-lbl" id="navLabelBlue">Babam</span>
           </button>
         </nav>
@@ -1769,19 +1877,25 @@
             <div class="stat-sub" id="sumOtherCount">0 ödeme kalemi</div>
           </div>
 
-          <div class="stat-card stat-red" onclick="switchTab('red')">
+          <div class="stat-card stat-red" id="homeCardRed" onclick="switchTab('red')">
             <div class="stat-header">
-              <span id="homeRedTitle">Abim Taksit</span>
-              <span>🔴</span>
+              <div class="stat-title-group">
+                <span class="mini-face-badge" id="homeFaceRed"></span>
+                <span id="homeRedTitle">Abim Taksit</span>
+              </div>
+              <button type="button" class="paid-tick-btn" id="homeTickRed" onclick="event.stopPropagation(); togglePersonMonthPaid('red')" title="Bu ay için ödendi olarak işaretle">✓</button>
             </div>
             <div class="stat-value" style="color:#dc2626;" id="sumRed">0,00 ₺</div>
             <div class="stat-sub" id="sumRedCount">Bu ay 0 taksit</div>
           </div>
 
-          <div class="stat-card stat-blue" onclick="switchTab('blue')">
+          <div class="stat-card stat-blue" id="homeCardBlue" onclick="switchTab('blue')">
             <div class="stat-header">
-              <span id="homeBlueTitle">Babam Taksit</span>
-              <span>🔵</span>
+              <div class="stat-title-group">
+                <span class="mini-face-badge" id="homeFaceBlue"></span>
+                <span id="homeBlueTitle">Babam Taksit</span>
+              </div>
+              <button type="button" class="paid-tick-btn" id="homeTickBlue" onclick="event.stopPropagation(); togglePersonMonthPaid('blue')" title="Bu ay için ödendi olarak işaretle">✓</button>
             </div>
             <div class="stat-value" style="color:#2563eb;" id="sumBlue">0,00 ₺</div>
             <div class="stat-sub" id="sumBlueCount">Bu ay 0 taksit</div>
@@ -1954,12 +2068,12 @@
         </div>
       </section>
 
-      <!-- 6. KIRMIZI SEKME (ABİM) -->
+      <!-- 6. ABİM SEKMESİ -->
       <section id="page-red" class="page">
-        <div class="hero-card">
+        <div class="hero-card" style="background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); box-shadow: 0 12px 26px rgba(220, 38, 38, 0.25);">
           <div class="hero-top">
             <span class="hero-label" id="redHeroLabel">OCAK ABİM TAKSİT TOPLAMI</span>
-            <span class="hero-badge">🔴 Abim</span>
+            <span class="hero-badge" id="redHeroBadge"></span>
           </div>
           <div class="hero-amount" id="redHeroAmount">0,00 ₺</div>
           <div class="hero-footer">
@@ -1970,7 +2084,7 @@
 
         <div class="card red-accent">
           <div class="card-title">
-            <span style="color:#dc2626;">🔴 Yeni Taksit Girişi</span>
+            <span style="color:#dc2626;" id="redNewInstTitle">➕ Yeni Taksit Girişi</span>
           </div>
           <div class="form-row">
             <div class="form-group">
@@ -2007,12 +2121,12 @@
         </div>
       </section>
 
-      <!-- 7. MAVİ SEKME (BABAM) -->
+      <!-- 7. BABAM SEKMESİ -->
       <section id="page-blue" class="page">
-        <div class="hero-card">
+        <div class="hero-card" style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); box-shadow: 0 12px 26px rgba(37, 99, 235, 0.25);">
           <div class="hero-top">
             <span class="hero-label" id="blueHeroLabel">OCAK BABAM TAKSİT TOPLAMI</span>
-            <span class="hero-badge">🔵 Babam</span>
+            <span class="hero-badge" id="blueHeroBadge"></span>
           </div>
           <div class="hero-amount" id="blueHeroAmount">0,00 ₺</div>
           <div class="hero-footer">
@@ -2023,7 +2137,7 @@
 
         <div class="card blue-accent">
           <div class="card-title">
-            <span style="color:#2563eb;">🔵 Yeni Taksit Girişi</span>
+            <span style="color:#2563eb;" id="blueNewInstTitle">➕ Yeni Taksit Girişi</span>
           </div>
           <div class="form-row">
             <div class="form-group">
@@ -2116,6 +2230,70 @@
     const MAX_HISTORY_STEPS = 10;
     const ONE_HOUR_MS = 60 * 60 * 1000;
 
+    // Gönderilen görsellere göre uyarlanmış minik avatar SVG'leri:
+    // brother = 1. görsel (koyu gür saç, sakal-bıyık, kot ceket ve çizgili gömlek)
+    // father  = 2. görsel (kırçıllı gri-koyu saç, kırçıllı bıyık-sakal, bej gömlek)
+    const MINI_FACE_SVG = {
+      brother: `
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="Abim Avatarı">
+          <defs>
+            <radialGradient id="skinBrother" cx="45%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#fcd34d"/>
+              <stop offset="100%" stop-color="#d97706"/>
+            </radialGradient>
+            <linearGradient id="hairBrother" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#334155"/>
+              <stop offset="100%" stop-color="#0f172a"/>
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="30" fill="#f8fafc"/>
+          <path d="M12 57 C14 48, 22 45, 32 45 C42 45, 50 48, 52 57 Z" fill="#2563eb"/>
+          <path d="M25 46 L32 56 L39 46 Z" fill="#e2e8f0"/>
+          <circle cx="32" cy="30" r="14.5" fill="url(#skinBrother)"/>
+          <path d="M17.5 27 C17.5 14.5, 46.5 14.5, 46.5 27 C44.5 19.5, 39 17.5, 32 17.5 C25 17.5, 19.5 19.5, 17.5 27 Z" fill="url(#hairBrother)"/>
+          <path d="M21.5 26.5 Q25.5 24.5 29 26.5" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+          <path d="M35 26.5 Q38.5 24.5 42.5 26.5" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="25.5" cy="30.5" r="2.2" fill="#27170d"/>
+          <circle cx="38.5" cy="30.5" r="2.2" fill="#27170d"/>
+          <circle cx="26.1" cy="29.9" r="0.7" fill="#ffffff"/>
+          <circle cx="39.1" cy="29.9" r="0.7" fill="#ffffff"/>
+          <path d="M32 30.5 L30.8 35 L33.2 35.4" fill="none" stroke="#b45309" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18.2 30.5 C17.8 41.5, 23.5 46.2, 32 46.2 C40.5 46.2, 46.2 41.5, 45.8 30.5 C44.2 35.5, 41.5 37, 38.5 37.5 C36 36.2, 34 36.2, 32 37 C30 36.2, 28 36.2, 25.5 37.5 C22.5 37, 19.8 35.5, 18.2 30.5 Z" fill="#1e293b"/>
+          <path d="M27.5 39.2 Q32 41.5 36.5 39.2" fill="none" stroke="#fca5a5" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      `,
+      father: `
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="Babam Avatarı">
+          <defs>
+            <radialGradient id="skinFather" cx="45%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#fcd34d"/>
+              <stop offset="100%" stop-color="#d97706"/>
+            </radialGradient>
+            <linearGradient id="hairFather" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#94a3b8"/>
+              <stop offset="65%" stop-color="#475569"/>
+              <stop offset="100%" stop-color="#1e293b"/>
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="30" fill="#f8fafc"/>
+          <path d="M12 57 C14 48, 22 45, 32 45 C42 45, 50 48, 52 57 Z" fill="#cbd5e1"/>
+          <path d="M26 46 L32 55 L38 46 Z" fill="#f1f5f9"/>
+          <circle cx="32" cy="30.5" r="14.5" fill="url(#skinFather)"/>
+          <path d="M17.5 27.5 C18 15, 46 15, 46.5 27.5 C44 20.5, 39 18.5, 32 18.5 C25 18.5, 20 20.5, 17.5 27.5 Z" fill="url(#hairFather)"/>
+          <path d="M24 22.5 Q32 20.5 40 22.5" fill="none" stroke="#b45309" stroke-width="1" opacity="0.65"/>
+          <path d="M21.2 26.8 Q25.2 25 28.8 26.8" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+          <path d="M35.2 26.8 Q38.8 25 42.8 26.8" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="25.5" cy="30.5" r="2.2" fill="#334155"/>
+          <circle cx="38.5" cy="30.5" r="2.2" fill="#334155"/>
+          <circle cx="26.1" cy="29.9" r="0.7" fill="#ffffff"/>
+          <circle cx="39.1" cy="29.9" r="0.7" fill="#ffffff"/>
+          <path d="M32 30.5 L30.6 35.2 L33.4 35.6" fill="none" stroke="#b45309" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18.4 31.5 C18.2 42, 23.8 46.3, 32 46.3 C40.2 46.3, 45.8 42, 45.6 31.5 C43.8 36, 41 37.5, 38.2 38 C35.8 36.8, 34 36.8, 32 37.5 C30 36.8, 28.2 36.8, 25.8 38 C23 37.5, 20.2 36, 18.4 31.5 Z" fill="#64748b"/>
+          <path d="M27.5 39.5 Q32 41.8 36.5 39.5" fill="none" stroke="#fca5a5" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      `
+    };
+
     const MONTHS_TR = [
       'OCAK', 'ŞUBAT', 'MART', 'NİSAN', 'MAYIS', 'HAZİRAN',
       'TEMMUZ', 'AĞUSTOS', 'EYLÜL', 'EKİM', 'KASIM', 'ARALIK'
@@ -2131,6 +2309,7 @@
         "red": "Abim",
         "blue": "Babam"
       },
+      "personMonthlyPaid": {},
       "redInstallments": [
         {
           "id": 1796293805481,
@@ -2496,6 +2675,7 @@
       lastLocalSaveAt: '',
       lastDriveBackupAt: '',
       customTabNames: { red: 'Abim', blue: 'Babam' },
+      personMonthlyPaid: {},
       redInstallments: [],
       blueInstallments: [],
       accountBalance: {},
@@ -3194,6 +3374,7 @@
       if (!state.customTabNames) state.customTabNames = { red: 'Abim', blue: 'Babam' };
       if (!state.customTabNames.red) state.customTabNames.red = 'Abim';
       if (!state.customTabNames.blue) state.customTabNames.blue = 'Babam';
+      if (!state.personMonthlyPaid || typeof state.personMonthlyPaid !== 'object') state.personMonthlyPaid = {};
       if (!Array.isArray(state.redInstallments)) state.redInstallments = [];
       if (!Array.isArray(state.blueInstallments)) state.blueInstallments = [];
       if (!Array.isArray(state.bills)) state.bills = [];
@@ -3323,13 +3504,13 @@
       const redName = (state.customTabNames.red || 'Abim').toLocaleLowerCase('tr');
       const blueName = (state.customTabNames.blue || 'Babam').toLocaleLowerCase('tr');
 
-      if (lower.includes('abim') || lower.includes('kırmızı') || lower.includes(redName)) {
+      if (lower.includes('abim') || lower.includes(redName)) {
         target = 'red';
-        targetLabel = `🔴 ${state.customTabNames.red || 'Abim'}`;
+        targetLabel = state.customTabNames.red || 'Abim';
         debtType = lower.includes('kredi kart') || lower.includes('kart') ? 'Kredi Kartı Taksiti' : 'Kredi Taksiti';
-      } else if (lower.includes('babam') || lower.includes('mavi') || lower.includes(blueName)) {
+      } else if (lower.includes('babam') || lower.includes(blueName)) {
         target = 'blue';
-        targetLabel = `🔵 ${state.customTabNames.blue || 'Babam'}`;
+        targetLabel = state.customTabNames.blue || 'Babam';
         debtType = lower.includes('kredi kart') || lower.includes('kart') ? 'Kredi Kartı Taksiti' : 'Kredi Taksiti';
       } else if (lower.includes('maaş') || lower.includes('gelir') || lower.includes('ek ders') || lower.includes('kira gelir')) {
         target = 'income';
@@ -3343,7 +3524,7 @@
       }
 
       let title = text
-        .replace(/\b(güncelle|güncelleştir|değiştir|düzelt|abim|babam|kırmızı|mavi|için|kredi|kartı|kart|taksit|taksitli|aylık|ay|tl|₺|lira|ekle|yaz|gir)\b/gi, ' ')
+        .replace(/\b(güncelle|güncelleştir|değiştir|düzelt|abim|babam|için|kredi|kartı|kart|taksit|taksitli|aylık|ay|tl|₺|lira|ekle|yaz|gir)\b/gi, ' ')
         .replace(/\d+(?:[.,]\d+)?/g, ' ')
         .replace(/\s+/g, ' ')
         .trim();
@@ -3474,6 +3655,21 @@
       updateTotalsOnly();
     }
 
+    function isPersonMonthPaid(colorKey) {
+      const key = getMonthKey();
+      return Boolean(state.personMonthlyPaid && state.personMonthlyPaid[key] && state.personMonthlyPaid[key][colorKey]);
+    }
+
+    function togglePersonMonthPaid(colorKey) {
+      runMutatingAction(() => {
+        const key = getMonthKey();
+        if (!state.personMonthlyPaid[key]) state.personMonthlyPaid[key] = {};
+        state.personMonthlyPaid[key][colorKey] = !state.personMonthlyPaid[key][colorKey];
+        saveState();
+      });
+      renderAll();
+    }
+
     function updateTabLabels() {
       const redName = state.customTabNames.red || 'Abim';
       const blueName = state.customTabNames.blue || 'Babam';
@@ -3483,6 +3679,20 @@
       document.getElementById('homeBlueTitle').textContent = `${blueName} Taksit`;
       document.getElementById('redListHeaderTitle').textContent = `📌 ${redName} — Aktif Taksitler`;
       document.getElementById('blueListHeaderTitle').textContent = `📌 ${blueName} — Aktif Taksitler`;
+
+      const navFaceRed = document.getElementById('navFaceRed');
+      const navFaceBlue = document.getElementById('navFaceBlue');
+      const homeFaceRed = document.getElementById('homeFaceRed');
+      const homeFaceBlue = document.getElementById('homeFaceBlue');
+      const redHeroBadge = document.getElementById('redHeroBadge');
+      const blueHeroBadge = document.getElementById('blueHeroBadge');
+
+      if (navFaceRed) navFaceRed.innerHTML = MINI_FACE_SVG.brother;
+      if (navFaceBlue) navFaceBlue.innerHTML = MINI_FACE_SVG.father;
+      if (homeFaceRed) homeFaceRed.innerHTML = MINI_FACE_SVG.brother;
+      if (homeFaceBlue) homeFaceBlue.innerHTML = MINI_FACE_SVG.father;
+      if (redHeroBadge) redHeroBadge.innerHTML = `<span class="mini-face-badge">${MINI_FACE_SVG.brother}</span><span>${escapeHtml(redName)}</span>`;
+      if (blueHeroBadge) blueHeroBadge.innerHTML = `<span class="mini-face-badge">${MINI_FACE_SVG.father}</span><span>${escapeHtml(blueName)}</span>`;
     }
 
     function addPersonInstallment(colorKey) {
@@ -3875,9 +4085,11 @@
 
       const activeRed = getActivePersonInstallments('red');
       const redTotal = activeRed.reduce((s, x) => s + x.amount, 0);
+      const redPaid = isPersonMonthPaid('red');
 
       const activeBlue = getActivePersonInstallments('blue');
       const blueTotal = activeBlue.reduce((s, x) => s + x.amount, 0);
+      const bluePaid = isPersonMonthPaid('blue');
 
       const redName = state.customTabNames.red || 'Abim';
       const blueName = state.customTabNames.blue || 'Babam';
@@ -3915,10 +4127,31 @@
       document.getElementById('sumOtherCount').textContent = `${activeOther.length} ödeme kalemi`;
 
       document.getElementById('sumRed').textContent = formatMoney(redTotal);
-      document.getElementById('sumRedCount').textContent = `Bu ay ${activeRed.length} taksit`;
+      document.getElementById('sumRedCount').textContent = redPaid
+        ? `✅ Bu ay ödendi (${activeRed.length} taksit)`
+        : `Bu ay ${activeRed.length} taksit`;
 
       document.getElementById('sumBlue').textContent = formatMoney(blueTotal);
-      document.getElementById('sumBlueCount').textContent = `Bu ay ${activeBlue.length} taksit`;
+      document.getElementById('sumBlueCount').textContent = bluePaid
+        ? `✅ Bu ay ödendi (${activeBlue.length} taksit)`
+        : `Bu ay ${activeBlue.length} taksit`;
+
+      const homeCardRed = document.getElementById('homeCardRed');
+      const homeCardBlue = document.getElementById('homeCardBlue');
+      const homeTickRed = document.getElementById('homeTickRed');
+      const homeTickBlue = document.getElementById('homeTickBlue');
+
+      if (homeCardRed) homeCardRed.classList.toggle('person-paid', redPaid);
+      if (homeCardBlue) homeCardBlue.classList.toggle('person-paid', bluePaid);
+
+      if (homeTickRed) {
+        homeTickRed.classList.toggle('active', redPaid);
+        homeTickRed.title = redPaid ? `${redName} için bu ay ödendi işaretli (Kaldırmak için tıklayın)` : `${redName} için ödendi tikle`;
+      }
+      if (homeTickBlue) {
+        homeTickBlue.classList.toggle('active', bluePaid);
+        homeTickBlue.title = bluePaid ? `${blueName} için bu ay ödendi işaretli (Kaldırmak için tıklayın)` : `${blueName} için ödendi tikle`;
+      }
 
       document.getElementById('redHeroLabel').textContent = `${MONTHS_TR[currentMonthIdx]} ${redName.toUpperCase()} TAKSİT TOPLAMI`;
       document.getElementById('redHeroAmount').textContent = formatMoney(redTotal);
@@ -4194,6 +4427,7 @@
           lastLocalSaveAt: new Date().toISOString(),
           lastDriveBackupAt: state.lastDriveBackupAt || '',
           customTabNames: { red: 'Abim', blue: 'Babam' },
+          personMonthlyPaid: {},
           redInstallments: [],
           blueInstallments: [],
           accountBalance: {},
