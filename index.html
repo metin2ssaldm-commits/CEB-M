@@ -584,7 +584,7 @@ window.print = function() { AndroidAPI.printPage(); };
     body {
       background-color: var(--bg);
       color: var(--text);
-      padding-bottom: calc(var(--nav-height) + var(--ad-safe-area) + 18px);
+      padding-bottom: calc(var(--nav-height) + var(--ad-safe-area) + 46px);
       min-height: 100vh;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
@@ -600,7 +600,6 @@ window.print = function() { AndroidAPI.printPage(); };
       }
     }
 
-    /* EKRANI KAYDIRMAYAN ÜSTTEN İNEN BİLDİRİM ŞERİDİ */
     .top-toast-banner {
       position: fixed;
       top: 10px;
@@ -1651,7 +1650,6 @@ window.print = function() { AndroidAPI.printPage(); };
       border-left: 4px solid var(--primary);
     }
 
-    /* SON TAKSİT SATIR VURGUSU */
     .list-item.last-installment-row {
       background: #ecfdf5;
       border-color: #34d399;
@@ -1954,25 +1952,61 @@ window.print = function() { AndroidAPI.printPage(); };
       border-color: #2563eb;
     }
 
+    /* ALT BOŞLUKTA EKLEMLİ + AKILLI ÇÖP ADAM SAHNESİ (HER EKRANDA GÖRÜNÜR) */
     #moneyStickmanStage {
-      display: none;
+      display: block;
       position: fixed;
       left: 0;
       right: 0;
-      bottom: 0;
-      height: 124px;
+      bottom: calc(var(--nav-height) + var(--ad-safe-area));
+      height: 112px;
       pointer-events: none;
-      z-index: 1;
-      overflow: hidden;
+      z-index: 45;
+      overflow: visible;
     }
 
     #stickmanRunner {
       position: fixed;
-      width: 68px;
-      height: 84px;
-      pointer-events: none;
+      width: 64px;
+      height: 76px;
+      pointer-events: auto;
+      cursor: pointer;
       will-change: transform;
-      filter: drop-shadow(0 6px 10px rgba(16, 185, 129, 0.28));
+      filter: drop-shadow(0 5px 10px rgba(16, 185, 129, 0.25));
+    }
+
+    .stickman-speech-bubble {
+      position: fixed;
+      max-width: 220px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--primary);
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.3;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+      pointer-events: none;
+      opacity: 0;
+      transform: translate3d(0, 6px, 0);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 46;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stickman-speech-bubble.visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    body[data-mode="dark"] .stickman-speech-bubble {
+      background: #131c2e;
+      color: #f1f5f9;
+      border-color: #10b981;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
     }
 
     #stickmanRunner .joint-head,
@@ -2007,15 +2041,16 @@ window.print = function() { AndroidAPI.printPage(); };
       position: fixed;
       font-family: var(--font-display);
       font-weight: 900;
-      font-size: 15px;
+      font-size: 14px;
       line-height: 1;
       color: #059669;
       background: rgba(16, 185, 129, 0.14);
       border: 1.5px solid rgba(5, 150, 105, 0.45);
       border-radius: 999px;
-      padding: 3px 7px;
+      padding: 2px 6px;
       pointer-events: none;
       user-select: none;
+      z-index: 44;
       will-change: transform, opacity;
       transition: opacity 0.5s ease;
     }
@@ -2027,13 +2062,14 @@ window.print = function() { AndroidAPI.printPage(); };
     }
 
     @media (min-width: 768px) {
-      #moneyStickmanStage {
-        display: block;
-      }
-
       body {
         padding-bottom: 135px;
         font-size: 15px;
+      }
+
+      #moneyStickmanStage {
+        bottom: 0;
+        height: 118px;
       }
 
       .ad-spacer {
@@ -2292,7 +2328,6 @@ window.print = function() { AndroidAPI.printPage(); };
 </head>
 <body>
 
-  <!-- ÜSTTEN İNEN BİLDİRİM ŞERİDİ (EKRANI KAYDIRMAZ) -->
   <div class="top-toast-banner" id="topToastBanner" role="status" aria-live="polite">
     <div class="top-toast-meta">
       <span class="top-toast-title" id="topToastTitle"></span>
@@ -2301,7 +2336,6 @@ window.print = function() { AndroidAPI.printPage(); };
     <button type="button" class="top-toast-btn" id="topToastActionBtn" style="display:none;" onclick="syncDriveNow(true)">Eşitle</button>
   </div>
 
-  <!-- AÇILIŞ / DRIVE YÖNLENDİRME EKRANI -->
   <div class="auth-gate" id="authGate">
     <div class="auth-top-spacer"></div>
     <div class="auth-box">
@@ -2344,7 +2378,6 @@ window.print = function() { AndroidAPI.printPage(); };
     </div>
   </div>
 
-  <!-- UYGULAMA EKRANI -->
   <div class="app-shell" id="appShell">
     <header>
       <div class="header-inner">
@@ -2438,7 +2471,6 @@ window.print = function() { AndroidAPI.printPage(); };
     </header>
 
     <main class="container" id="mainContainer">
-      <!-- 1. ÖZET EKRANI -->
       <section id="page-home" class="page active">
         <div class="ai-card" id="aiCard">
           <div class="ai-header">
@@ -2552,7 +2584,6 @@ window.print = function() { AndroidAPI.printPage(); };
         </div>
       </section>
 
-      <!-- 2. KREDİ KARTI EKRANI -->
       <section id="page-card" class="page">
         <div class="card">
           <div class="card-title">
@@ -2597,7 +2628,6 @@ window.print = function() { AndroidAPI.printPage(); };
         </div>
       </section>
 
-      <!-- 3. GELİRLER EKRANI -->
       <section id="page-income" class="page">
         <div class="card">
           <div class="card-title">
@@ -2648,7 +2678,6 @@ window.print = function() { AndroidAPI.printPage(); };
         </div>
       </section>
 
-      <!-- 4. FATURALAR EKRANI -->
       <section id="page-bills" class="page">
         <div class="card">
           <div class="card-title"><span>➕ Sabit / Aylık Fatura Ekle</span></div>
@@ -2677,7 +2706,6 @@ window.print = function() { AndroidAPI.printPage(); };
         </div>
       </section>
 
-      <!-- 5. DİĞER ÖDEMELER -->
       <section id="page-other" class="page">
         <div class="card">
           <div class="card-title"><span>➕ Kart Dışı Ödeme / Taksit Ekle</span></div>
@@ -2709,7 +2737,6 @@ window.print = function() { AndroidAPI.printPage(); };
         </div>
       </section>
 
-      <!-- 6. ABİM SEKMESİ -->
       <section id="page-red" class="page">
         <div class="hero-card" style="background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); box-shadow: 0 12px 26px rgba(220, 38, 38, 0.25);">
           <div class="hero-top">
@@ -2762,7 +2789,6 @@ window.print = function() { AndroidAPI.printPage(); };
         </div>
       </section>
 
-      <!-- 7. BABAM SEKMESİ -->
       <section id="page-blue" class="page">
         <div class="hero-card" style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); box-shadow: 0 12px 26px rgba(37, 99, 235, 0.25);">
           <div class="hero-top">
@@ -2816,10 +2842,11 @@ window.print = function() { AndroidAPI.printPage(); };
       </section>
     </main>
 
-    <!-- ALT BOŞLUKTA EKLEMLİ KOŞAN PARA SAÇAN YEŞİL ÇÖP ADAM SAHNESİ -->
+    <!-- ALT BOŞLUKTA EKLEMLİ + AKILLI ÇÖP ADAM SAHNESİ -->
     <div id="moneyStickmanStage" aria-hidden="true">
-      <div id="stickmanRunner">
-        <svg viewBox="0 0 80 96" width="68" height="84" xmlns="http://www.w3.org/2000/svg">
+      <div class="stickman-speech-bubble" id="stickmanSpeechBubble">Bütçe takipte! ₺</div>
+      <div id="stickmanRunner" title="Tıkla: Espri / hareket değiştir">
+        <svg viewBox="0 0 80 96" width="64" height="76" xmlns="http://www.w3.org/2000/svg">
           <g class="joint-arm-l">
             <line x1="40" y1="33" x2="21" y2="48" stroke="#059669" stroke-width="5.5" stroke-linecap="round"></line>
             <circle cx="20" cy="49" r="3" fill="#059669"></circle>
@@ -2850,7 +2877,6 @@ window.print = function() { AndroidAPI.printPage(); };
     <div class="ad-spacer"></div>
   </div>
 
-  <!-- Veri Yedekleme & Sıfırlama Modalı -->
   <div class="modal-backdrop" id="dataModal">
     <div class="modal-box">
       <div class="card-title">
@@ -3121,566 +3147,168 @@ window.print = function() { AndroidAPI.printPage(); };
   ],
   "cardDaily": {
     "2027-0": [
-      {
-        "desc": "",
-        "amount": ""
-      },
-      {
-        "desc": "",
-        "amount": ""
-      },
-      {
-        "desc": "",
-        "amount": ""
-      },
-      {
-        "desc": "",
-        "amount": ""
-      },
-      {
-        "desc": "",
-        "amount": ""
-      },
-      {
-        "desc": "",
-        "amount": ""
-      },
-      {
-        "desc": "",
-        "amount": ""
-      },
-      {
-        "desc": "",
-        "amount": ""
-      },
-      {
-        "desc": "",
-        "amount": ""
-      },
-      {
-        "desc": "",
-        "amount": ""
-      }
+      { "desc": "", "amount": "" },
+      { "desc": "", "amount": "" },
+      { "desc": "", "amount": "" },
+      { "desc": "", "amount": "" },
+      { "desc": "", "amount": "" },
+      { "desc": "", "amount": "" },
+      { "desc": "", "amount": "" },
+      { "desc": "", "amount": "" },
+      { "desc": "", "amount": "" },
+      { "desc": "", "amount": "" }
     ]
   },
   "bills": [
-    {
-      "id": 1796272161102,
-      "title": "Doğalgaz",
-      "defaultAmount": 4000
-    },
-    {
-      "id": 1796272182392,
-      "title": "Elektrik",
-      "defaultAmount": 1500
-    },
-    {
-      "id": 1796272204926,
-      "title": "İnternet",
-      "defaultAmount": 1000
-    },
-    {
-      "id": 1796272225812,
-      "title": "Sevgi Telefon",
-      "defaultAmount": 550
-    },
-    {
-      "id": 1796272235625,
-      "title": "Metin Telefon",
-      "defaultAmount": 550
-    },
-    {
-      "id": 1796272258958,
-      "title": "Su Faturası",
-      "defaultAmount": 1000
-    },
-    {
-      "id": 1796272291428,
-      "title": "Benzin",
-      "defaultAmount": 6000
-    },
-    {
-      "id": 1796272302214,
-      "title": "Pazar",
-      "defaultAmount": 6000
-    }
+    { "id": 1796272161102, "title": "Doğalgaz", "defaultAmount": 4000 },
+    { "id": 1796272182392, "title": "Elektrik", "defaultAmount": 1500 },
+    { "id": 1796272204926, "title": "İnternet", "defaultAmount": 1000 },
+    { "id": 1796272225812, "title": "Sevgi Telefon", "defaultAmount": 550 },
+    { "id": 1796272235625, "title": "Metin Telefon", "defaultAmount": 550 },
+    { "id": 1796272258958, "title": "Su Faturası", "defaultAmount": 1000 },
+    { "id": 1796272291428, "title": "Benzin", "defaultAmount": 6000 },
+    { "id": 1796272302214, "title": "Pazar", "defaultAmount": 6000 }
   ],
   "billMonthlyStatus": {
     "2027-0": {
-      "1796272161102": {
-        "paid": false,
-        "amount": 4000
-      },
-      "1796272182392": {
-        "paid": false,
-        "amount": 1500
-      },
-      "1796272204926": {
-        "paid": false,
-        "amount": 1000
-      },
-      "1796272225812": {
-        "paid": false,
-        "amount": 550
-      },
-      "1796272235625": {
-        "paid": false,
-        "amount": 550
-      },
-      "1796272258958": {
-        "paid": false,
-        "amount": 1000
-      },
-      "1796272291428": {
-        "paid": false,
-        "amount": 6000
-      },
-      "1796272302214": {
-        "paid": false,
-        "amount": 6000
-      }
+      "1796272161102": { "paid": false, "amount": 4000 },
+      "1796272182392": { "paid": false, "amount": 1500 },
+      "1796272204926": { "paid": false, "amount": 1000 },
+      "1796272225812": { "paid": false, "amount": 550 },
+      "1796272235625": { "paid": false, "amount": 550 },
+      "1796272258958": { "paid": false, "amount": 1000 },
+      "1796272291428": { "paid": false, "amount": 6000 },
+      "1796272302214": { "paid": false, "amount": 6000 }
     },
     "2027-1": {
-      "1796272161102": {
-        "paid": false,
-        "amount": 4000
-      },
-      "1796272182392": {
-        "paid": false,
-        "amount": 1500
-      },
-      "1796272204926": {
-        "paid": false,
-        "amount": 1000
-      },
-      "1796272225812": {
-        "paid": false,
-        "amount": 550
-      },
-      "1796272235625": {
-        "paid": false,
-        "amount": 550
-      },
-      "1796272258958": {
-        "paid": false,
-        "amount": 1000
-      },
-      "1796272291428": {
-        "paid": false,
-        "amount": 6000
-      },
-      "1796272302214": {
-        "paid": false,
-        "amount": 6000
-      }
+      "1796272161102": { "paid": false, "amount": 4000 },
+      "1796272182392": { "paid": false, "amount": 1500 },
+      "1796272204926": { "paid": false, "amount": 1000 },
+      "1796272225812": { "paid": false, "amount": 550 },
+      "1796272235625": { "paid": false, "amount": 550 },
+      "1796272258958": { "paid": false, "amount": 1000 },
+      "1796272291428": { "paid": false, "amount": 6000 },
+      "1796272302214": { "paid": false, "amount": 6000 }
     },
     "2027-2": {
-      "1796272161102": {
-        "paid": false,
-        "amount": 4000
-      },
-      "1796272182392": {
-        "paid": false,
-        "amount": 1500
-      },
-      "1796272204926": {
-        "paid": false,
-        "amount": 1000
-      },
-      "1796272225812": {
-        "paid": false,
-        "amount": 550
-      },
-      "1796272235625": {
-        "paid": false,
-        "amount": 550
-      },
-      "1796272258958": {
-        "paid": false,
-        "amount": 1000
-      },
-      "1796272291428": {
-        "paid": false,
-        "amount": 6000
-      },
-      "1796272302214": {
-        "paid": false,
-        "amount": 6000
-      }
+      "1796272161102": { "paid": false, "amount": 4000 },
+      "1796272182392": { "paid": false, "amount": 1500 },
+      "1796272204926": { "paid": false, "amount": 1000 },
+      "1796272225812": { "paid": false, "amount": 550 },
+      "1796272235625": { "paid": false, "amount": 550 },
+      "1796272258958": { "paid": false, "amount": 1000 },
+      "1796272291428": { "paid": false, "amount": 6000 },
+      "1796272302214": { "paid": false, "amount": 6000 }
     },
     "2027-3": {
-      "1796272161102": {
-        "paid": false,
-        "amount": 3000
-      },
-      "1796272182392": {
-        "paid": false,
-        "amount": 1500
-      },
-      "1796272204926": {
-        "paid": false,
-        "amount": 1000
-      },
-      "1796272225812": {
-        "paid": false,
-        "amount": 550
-      },
-      "1796272235625": {
-        "paid": false,
-        "amount": 550
-      },
-      "1796272258958": {
-        "paid": false,
-        "amount": 1000
-      },
-      "1796272291428": {
-        "paid": false,
-        "amount": 6000
-      },
-      "1796272302214": {
-        "paid": false,
-        "amount": 6000
-      }
+      "1796272161102": { "paid": false, "amount": 3000 },
+      "1796272182392": { "paid": false, "amount": 1500 },
+      "1796272204926": { "paid": false, "amount": 1000 },
+      "1796272225812": { "paid": false, "amount": 550 },
+      "1796272235625": { "paid": false, "amount": 550 },
+      "1796272258958": { "paid": false, "amount": 1000 },
+      "1796272291428": { "paid": false, "amount": 6000 },
+      "1796272302214": { "paid": false, "amount": 6000 }
     },
     "2027-4": {
-      "1796272161102": {
-        "paid": false,
-        "amount": 2000
-      },
-      "1796272182392": {
-        "paid": false,
-        "amount": 1500
-      },
-      "1796272204926": {
-        "paid": false,
-        "amount": 1000
-      },
-      "1796272225812": {
-        "paid": false,
-        "amount": 550
-      },
-      "1796272235625": {
-        "paid": false,
-        "amount": 550
-      },
-      "1796272258958": {
-        "paid": false,
-        "amount": 1000
-      },
-      "1796272291428": {
-        "paid": false,
-        "amount": 6000
-      },
-      "1796272302214": {
-        "paid": false,
-        "amount": 6000
-      }
+      "1796272161102": { "paid": false, "amount": 2000 },
+      "1796272182392": { "paid": false, "amount": 1500 },
+      "1796272204926": { "paid": false, "amount": 1000 },
+      "1796272225812": { "paid": false, "amount": 550 },
+      "1796272235625": { "paid": false, "amount": 550 },
+      "1796272258958": { "paid": false, "amount": 1000 },
+      "1796272291428": { "paid": false, "amount": 6000 },
+      "1796272302214": { "paid": false, "amount": 6000 }
     },
     "2027-5": {
-      "1796272161102": {
-        "paid": false,
-        "amount": 1000
-      },
-      "1796272182392": {
-        "paid": false,
-        "amount": 1500
-      },
-      "1796272204926": {
-        "paid": false,
-        "amount": 1000
-      },
-      "1796272225812": {
-        "paid": false,
-        "amount": 550
-      },
-      "1796272235625": {
-        "paid": false,
-        "amount": 550
-      },
-      "1796272258958": {
-        "paid": false,
-        "amount": 1000
-      },
-      "1796272291428": {
-        "paid": false,
-        "amount": 6000
-      },
-      "1796272302214": {
-        "paid": false,
-        "amount": 6000
-      }
+      "1796272161102": { "paid": false, "amount": 1000 },
+      "1796272182392": { "paid": false, "amount": 1500 },
+      "1796272204926": { "paid": false, "amount": 1000 },
+      "1796272225812": { "paid": false, "amount": 550 },
+      "1796272235625": { "paid": false, "amount": 550 },
+      "1796272258958": { "paid": false, "amount": 1000 },
+      "1796272291428": { "paid": false, "amount": 6000 },
+      "1796272302214": { "paid": false, "amount": 6000 }
     },
     "2027-6": {
-      "1796272161102": {
-        "paid": false,
-        "amount": 500
-      },
-      "1796272182392": {
-        "paid": false,
-        "amount": 1500
-      },
-      "1796272204926": {
-        "paid": false,
-        "amount": 1000
-      },
-      "1796272225812": {
-        "paid": false,
-        "amount": 550
-      },
-      "1796272235625": {
-        "paid": false,
-        "amount": 550
-      },
-      "1796272258958": {
-        "paid": false,
-        "amount": 1000
-      },
-      "1796272291428": {
-        "paid": false,
-        "amount": 6000
-      },
-      "1796272302214": {
-        "paid": false,
-        "amount": 6000
-      }
+      "1796272161102": { "paid": false, "amount": 500 },
+      "1796272182392": { "paid": false, "amount": 1500 },
+      "1796272204926": { "paid": false, "amount": 1000 },
+      "1796272225812": { "paid": false, "amount": 550 },
+      "1796272235625": { "paid": false, "amount": 550 },
+      "1796272258958": { "paid": false, "amount": 1000 },
+      "1796272291428": { "paid": false, "amount": 6000 },
+      "1796272302214": { "paid": false, "amount": 6000 }
     },
     "2027-7": {
-      "1796272161102": {
-        "paid": false,
-        "amount": 500
-      },
-      "1796272182392": {
-        "paid": false,
-        "amount": 1500
-      },
-      "1796272204926": {
-        "paid": false,
-        "amount": 1000
-      },
-      "1796272225812": {
-        "paid": false,
-        "amount": 550
-      },
-      "1796272235625": {
-        "paid": false,
-        "amount": 550
-      },
-      "1796272258958": {
-        "paid": false,
-        "amount": 1000
-      },
-      "1796272291428": {
-        "paid": false,
-        "amount": 6000
-      },
-      "1796272302214": {
-        "paid": false,
-        "amount": 6000
-      }
+      "1796272161102": { "paid": false, "amount": 500 },
+      "1796272182392": { "paid": false, "amount": 1500 },
+      "1796272204926": { "paid": false, "amount": 1000 },
+      "1796272225812": { "paid": false, "amount": 550 },
+      "1796272235625": { "paid": false, "amount": 550 },
+      "1796272258958": { "paid": false, "amount": 1000 },
+      "1796272291428": { "paid": false, "amount": 6000 },
+      "1796272302214": { "paid": false, "amount": 6000 }
     },
     "2027-8": {
-      "1796272161102": {
-        "paid": false,
-        "amount": 500
-      },
-      "1796272182392": {
-        "paid": false,
-        "amount": 1500
-      },
-      "1796272204926": {
-        "paid": false,
-        "amount": 1000
-      },
-      "1796272225812": {
-        "paid": false,
-        "amount": 550
-      },
-      "1796272235625": {
-        "paid": false,
-        "amount": 550
-      },
-      "1796272258958": {
-        "paid": false,
-        "amount": 1000
-      },
-      "1796272291428": {
-        "paid": false,
-        "amount": 6000
-      },
-      "1796272302214": {
-        "paid": false,
-        "amount": 6000
-      }
+      "1796272161102": { "paid": false, "amount": 500 },
+      "1796272182392": { "paid": false, "amount": 1500 },
+      "1796272204926": { "paid": false, "amount": 1000 },
+      "1796272225812": { "paid": false, "amount": 550 },
+      "1796272235625": { "paid": false, "amount": 550 },
+      "1796272258958": { "paid": false, "amount": 1000 },
+      "1796272291428": { "paid": false, "amount": 6000 },
+      "1796272302214": { "paid": false, "amount": 6000 }
     },
     "2027-9": {
-      "1796272161102": {
-        "paid": false,
-        "amount": 1500
-      },
-      "1796272182392": {
-        "paid": false,
-        "amount": 1500
-      },
-      "1796272204926": {
-        "paid": false,
-        "amount": 1000
-      },
-      "1796272225812": {
-        "paid": false,
-        "amount": 550
-      },
-      "1796272235625": {
-        "paid": false,
-        "amount": 550
-      },
-      "1796272258958": {
-        "paid": false,
-        "amount": 1000
-      },
-      "1796272291428": {
-        "paid": false,
-        "amount": 6000
-      },
-      "1796272302214": {
-        "paid": false,
-        "amount": 6000
-      }
+      "1796272161102": { "paid": false, "amount": 1500 },
+      "1796272182392": { "paid": false, "amount": 1500 },
+      "1796272204926": { "paid": false, "amount": 1000 },
+      "1796272225812": { "paid": false, "amount": 550 },
+      "1796272235625": { "paid": false, "amount": 550 },
+      "1796272258958": { "paid": false, "amount": 1000 },
+      "1796272291428": { "paid": false, "amount": 6000 },
+      "1796272302214": { "paid": false, "amount": 6000 }
     },
     "2027-10": {
-      "1796272161102": {
-        "paid": false,
-        "amount": 2500
-      },
-      "1796272182392": {
-        "paid": false,
-        "amount": 1500
-      },
-      "1796272204926": {
-        "paid": false,
-        "amount": 1000
-      },
-      "1796272225812": {
-        "paid": false,
-        "amount": 550
-      },
-      "1796272235625": {
-        "paid": false,
-        "amount": 550
-      },
-      "1796272258958": {
-        "paid": false,
-        "amount": 1000
-      },
-      "1796272291428": {
-        "paid": false,
-        "amount": 6000
-      },
-      "1796272302214": {
-        "paid": false,
-        "amount": 6000
-      }
+      "1796272161102": { "paid": false, "amount": 2500 },
+      "1796272182392": { "paid": false, "amount": 1500 },
+      "1796272204926": { "paid": false, "amount": 1000 },
+      "1796272225812": { "paid": false, "amount": 550 },
+      "1796272235625": { "paid": false, "amount": 550 },
+      "1796272258958": { "paid": false, "amount": 1000 },
+      "1796272291428": { "paid": false, "amount": 6000 },
+      "1796272302214": { "paid": false, "amount": 6000 }
     },
     "2027-11": {
-      "1796272161102": {
-        "paid": false,
-        "amount": 4000
-      },
-      "1796272182392": {
-        "paid": false,
-        "amount": 1500
-      },
-      "1796272204926": {
-        "paid": false,
-        "amount": 1000
-      },
-      "1796272225812": {
-        "paid": false,
-        "amount": 550
-      },
-      "1796272235625": {
-        "paid": false,
-        "amount": 550
-      },
-      "1796272258958": {
-        "paid": false,
-        "amount": 1000
-      },
-      "1796272291428": {
-        "paid": false,
-        "amount": 6000
-      },
-      "1796272302214": {
-        "paid": false,
-        "amount": 6000
-      }
+      "1796272161102": { "paid": false, "amount": 4000 },
+      "1796272182392": { "paid": false, "amount": 1500 },
+      "1796272204926": { "paid": false, "amount": 1000 },
+      "1796272225812": { "paid": false, "amount": 550 },
+      "1796272235625": { "paid": false, "amount": 550 },
+      "1796272258958": { "paid": false, "amount": 1000 },
+      "1796272291428": { "paid": false, "amount": 6000 },
+      "1796272302214": { "paid": false, "amount": 6000 }
     },
     "2026-11": {
-      "1796272161102": {
-        "paid": false,
-        "amount": 4000
-      },
-      "1796272182392": {
-        "paid": false,
-        "amount": 1500
-      },
-      "1796272204926": {
-        "paid": false,
-        "amount": 1000
-      },
-      "1796272225812": {
-        "paid": false,
-        "amount": 550
-      },
-      "1796272235625": {
-        "paid": false,
-        "amount": 550
-      },
-      "1796272258958": {
-        "paid": false,
-        "amount": 1000
-      },
-      "1796272291428": {
-        "paid": false,
-        "amount": 6000
-      },
-      "1796272302214": {
-        "paid": false,
-        "amount": 6000
-      }
+      "1796272161102": { "paid": false, "amount": 4000 },
+      "1796272182392": { "paid": false, "amount": 1500 },
+      "1796272204926": { "paid": false, "amount": 1000 },
+      "1796272225812": { "paid": false, "amount": 550 },
+      "1796272235625": { "paid": false, "amount": 550 },
+      "1796272258958": { "paid": false, "amount": 1000 },
+      "1796272291428": { "paid": false, "amount": 6000 },
+      "1796272302214": { "paid": false, "amount": 6000 }
     },
     "2026-10": {
-      "1796272161102": {
-        "paid": false,
-        "amount": 4000
-      },
-      "1796272182392": {
-        "paid": false,
-        "amount": 1500
-      },
-      "1796272204926": {
-        "paid": false,
-        "amount": 1000
-      },
-      "1796272225812": {
-        "paid": false,
-        "amount": 550
-      },
-      "1796272235625": {
-        "paid": false,
-        "amount": 550
-      },
-      "1796272258958": {
-        "paid": false,
-        "amount": 1000
-      },
-      "1796272291428": {
-        "paid": false,
-        "amount": 6000
-      },
-      "1796272302214": {
-        "paid": false,
-        "amount": 6000
-      }
+      "1796272161102": { "paid": false, "amount": 4000 },
+      "1796272182392": { "paid": false, "amount": 1500 },
+      "1796272204926": { "paid": false, "amount": 1000 },
+      "1796272225812": { "paid": false, "amount": 550 },
+      "1796272235625": { "paid": false, "amount": 550 },
+      "1796272258958": { "paid": false, "amount": 1000 },
+      "1796272291428": { "paid": false, "amount": 6000 },
+      "1796272302214": { "paid": false, "amount": 6000 }
     }
   },
   "otherPayments": [
@@ -4933,7 +4561,6 @@ window.print = function() { AndroidAPI.printPage(); };
       return (targetY - startY) * 12 + (targetM - startM);
     }
 
-    /* TAKSİT SIRALAMA VE SON TAKSİT YARDIMCILARI */
     function sortInstallmentsAsc(list, origIndexMap) {
       return list.sort((a, b) => {
         const remA = typeof a.remainingMonths === 'number' ? a.remainingMonths : Number.MAX_SAFE_INTEGER;
@@ -5592,7 +5219,7 @@ window.print = function() { AndroidAPI.printPage(); };
       return sortInstallmentsAsc(list, origIndexMap);
     }
 
-    function updateTotalsOnly() {
+    function getBudgetSnapshot() {
       const accountMoney = getAccountBalance();
       const activeIncomes = getActiveIncomes();
       const listIncome = activeIncomes.reduce((s, x) => s + x.amount, 0);
@@ -5626,6 +5253,34 @@ window.print = function() { AndroidAPI.printPage(); };
       const blueTotal = activeBlue.reduce((s, x) => s + x.amount, 0);
       const bluePaid = isPersonMonthPaid('blue');
 
+      const lastInstItem = [...activeInst, ...activeOther].find(i => isLastInstallmentItem(i));
+
+      return {
+        accountMoney,
+        activeIncomes,
+        totalIncome,
+        activeInst,
+        instTotal,
+        daily,
+        totalCard,
+        totalBills,
+        unpaidBillsCount,
+        activeOther,
+        totalOther,
+        totalExpense,
+        remaining,
+        activeRed,
+        redTotal,
+        redPaid,
+        activeBlue,
+        blueTotal,
+        bluePaid,
+        lastInstItem
+      };
+    }
+
+    function updateTotalsOnly() {
+      const snap = getBudgetSnapshot();
       const redName = state.customTabNames.red || 'Abim';
       const blueName = state.customTabNames.blue || 'Babam';
 
@@ -5633,14 +5288,14 @@ window.print = function() { AndroidAPI.printPage(); };
       document.getElementById('headerMonthSub').textContent = `15 ${MONTHS_TITLE_CASE[currentMonthIdx]} Maaş Dönemi`;
 
       document.getElementById('heroMonthLabel').textContent = `${MONTHS_TR[currentMonthIdx]} KALAN PARA`;
-      document.getElementById('heroRemaining').textContent = formatMoney(remaining);
-      document.getElementById('heroIncome').textContent = formatMoney(totalIncome);
-      document.getElementById('heroExpense').textContent = formatMoney(totalExpense);
-      document.getElementById('heroAccountMoney').textContent = formatMoney(accountMoney);
+      document.getElementById('heroRemaining').textContent = formatMoney(snap.remaining);
+      document.getElementById('heroIncome').textContent = formatMoney(snap.totalIncome);
+      document.getElementById('heroExpense').textContent = formatMoney(snap.totalExpense);
+      document.getElementById('heroAccountMoney').textContent = formatMoney(snap.accountMoney);
 
       const heroCard = document.getElementById('heroCard');
       const heroBadge = document.getElementById('heroStatusBadge');
-      if (remaining < 0) {
+      if (snap.remaining < 0) {
         heroCard.classList.add('negative');
         heroBadge.textContent = 'Bütçe Ekside';
       } else {
@@ -5648,62 +5303,62 @@ window.print = function() { AndroidAPI.printPage(); };
         heroBadge.textContent = 'Bütçe Artıda';
       }
 
-      document.getElementById('sumIncome').textContent = formatMoney(totalIncome);
-      document.getElementById('sumIncomeCount').textContent = `${activeIncomes.length} gelir kalemi`;
-      document.getElementById('sumAccountMoney').textContent = formatMoney(accountMoney);
+      document.getElementById('sumIncome').textContent = formatMoney(snap.totalIncome);
+      document.getElementById('sumIncomeCount').textContent = `${snap.activeIncomes.length} gelir kalemi`;
+      document.getElementById('sumAccountMoney').textContent = formatMoney(snap.accountMoney);
 
-      document.getElementById('sumCard').textContent = formatMoney(totalCard);
-      document.getElementById('sumCardCount').textContent = `${activeInst.length} taksit + ${daily.count} harcama`;
+      document.getElementById('sumCard').textContent = formatMoney(snap.totalCard);
+      document.getElementById('sumCardCount').textContent = `${snap.activeInst.length} taksit + ${snap.daily.count} harcama`;
 
-      document.getElementById('sumBills').textContent = formatMoney(totalBills);
-      document.getElementById('sumBillsCount').textContent = unpaidBillsCount > 0 ? `${unpaidBillsCount} fatura bekliyor` : 'Tüm faturalar ödendi';
+      document.getElementById('sumBills').textContent = formatMoney(snap.totalBills);
+      document.getElementById('sumBillsCount').textContent = snap.unpaidBillsCount > 0 ? `${snap.unpaidBillsCount} fatura bekliyor` : 'Tüm faturalar ödendi';
 
-      document.getElementById('sumOther').textContent = formatMoney(totalOther);
-      document.getElementById('sumOtherCount').textContent = `${activeOther.length} ödeme kalemi`;
+      document.getElementById('sumOther').textContent = formatMoney(snap.totalOther);
+      document.getElementById('sumOtherCount').textContent = `${snap.activeOther.length} ödeme kalemi`;
 
-      document.getElementById('sumRed').textContent = formatMoney(redTotal);
-      document.getElementById('sumRedCount').textContent = redPaid
-        ? `✅ Bu ay ödendi (${activeRed.length} taksit)`
-        : `Bu ay ${activeRed.length} taksit`;
+      document.getElementById('sumRed').textContent = formatMoney(snap.redTotal);
+      document.getElementById('sumRedCount').textContent = snap.redPaid
+        ? `✅ Bu ay ödendi (${snap.activeRed.length} taksit)`
+        : `Bu ay ${snap.activeRed.length} taksit`;
 
-      document.getElementById('sumBlue').textContent = formatMoney(blueTotal);
-      document.getElementById('sumBlueCount').textContent = bluePaid
-        ? `✅ Bu ay ödendi (${activeBlue.length} taksit)`
-        : `Bu ay ${activeBlue.length} taksit`;
+      document.getElementById('sumBlue').textContent = formatMoney(snap.blueTotal);
+      document.getElementById('sumBlueCount').textContent = snap.bluePaid
+        ? `✅ Bu ay ödendi (${snap.activeBlue.length} taksit)`
+        : `Bu ay ${snap.activeBlue.length} taksit`;
 
       const homeCardRed = document.getElementById('homeCardRed');
       const homeCardBlue = document.getElementById('homeCardBlue');
       const homeTickRed = document.getElementById('homeTickRed');
       const homeTickBlue = document.getElementById('homeTickBlue');
 
-      if (homeCardRed) homeCardRed.classList.toggle('person-paid', redPaid);
-      if (homeCardBlue) homeCardBlue.classList.toggle('person-paid', bluePaid);
+      if (homeCardRed) homeCardRed.classList.toggle('person-paid', snap.redPaid);
+      if (homeCardBlue) homeCardBlue.classList.toggle('person-paid', snap.bluePaid);
 
       if (homeTickRed) {
-        homeTickRed.classList.toggle('active', redPaid);
-        homeTickRed.title = redPaid ? `${redName} için bu ay ödendi işaretli (Kaldırmak için tıklayın)` : `${redName} için ödendi tikle`;
+        homeTickRed.classList.toggle('active', snap.redPaid);
+        homeTickRed.title = snap.redPaid ? `${redName} için bu ay ödendi işaretli (Kaldırmak için tıklayın)` : `${redName} için ödendi tikle`;
       }
       if (homeTickBlue) {
-        homeTickBlue.classList.toggle('active', bluePaid);
-        homeTickBlue.title = bluePaid ? `${blueName} için bu ay ödendi işaretli (Kaldırmak için tıklayın)` : `${blueName} için ödendi tikle`;
+        homeTickBlue.classList.toggle('active', snap.bluePaid);
+        homeTickBlue.title = snap.bluePaid ? `${blueName} için bu ay ödendi işaretli (Kaldırmak için tıklayın)` : `${blueName} için ödendi tikle`;
       }
 
       document.getElementById('redHeroLabel').textContent = `${MONTHS_TR[currentMonthIdx]} ${redName.toUpperCase()} TAKSİT TOPLAMI`;
-      document.getElementById('redHeroAmount').textContent = formatMoney(redTotal);
-      document.getElementById('redHeroCount').textContent = `${activeRed.length} adet`;
+      document.getElementById('redHeroAmount').textContent = formatMoney(snap.redTotal);
+      document.getElementById('redHeroCount').textContent = `${snap.activeRed.length} adet`;
 
       document.getElementById('blueHeroLabel').textContent = `${MONTHS_TR[currentMonthIdx]} ${blueName.toUpperCase()} TAKSİT TOPLAMI`;
-      document.getElementById('blueHeroAmount').textContent = formatMoney(blueTotal);
-      document.getElementById('blueHeroCount').textContent = `${activeBlue.length} adet`;
+      document.getElementById('blueHeroAmount').textContent = formatMoney(snap.blueTotal);
+      document.getElementById('blueHeroCount').textContent = `${snap.activeBlue.length} adet`;
 
-      document.getElementById('accSectionTotal').textContent = formatMoney(accountMoney);
-      document.getElementById('ccInstTotal').textContent = formatMoney(instTotal);
-      document.getElementById('ccDailyTotal').textContent = formatMoney(daily.total);
-      document.getElementById('incListTotal').textContent = formatMoney(totalIncome);
-      document.getElementById('billListTotal').textContent = formatMoney(totalBills);
-      document.getElementById('othListTotal').textContent = formatMoney(totalOther);
-      document.getElementById('redInstTotal').textContent = formatMoney(redTotal);
-      document.getElementById('blueInstTotal').textContent = formatMoney(blueTotal);
+      document.getElementById('accSectionTotal').textContent = formatMoney(snap.accountMoney);
+      document.getElementById('ccInstTotal').textContent = formatMoney(snap.instTotal);
+      document.getElementById('ccDailyTotal').textContent = formatMoney(snap.daily.total);
+      document.getElementById('incListTotal').textContent = formatMoney(snap.totalIncome);
+      document.getElementById('billListTotal').textContent = formatMoney(snap.totalBills);
+      document.getElementById('othListTotal').textContent = formatMoney(snap.totalOther);
+      document.getElementById('redInstTotal').textContent = formatMoney(snap.redTotal);
+      document.getElementById('blueInstTotal').textContent = formatMoney(snap.blueTotal);
     }
 
     function renderPersonInstallments(colorKey, containerId, emptyText) {
@@ -5998,9 +5653,11 @@ window.print = function() { AndroidAPI.printPage(); };
         .replace(/"/g, '&quot;');
     }
 
-    (function initMoneyStickmanRunner() {
+    /* EKLEMLİ + DAVRANIŞ MOTORLU (MİNİ AI) ÇÖP ADAM */
+    (function initSmartStickmanAi() {
       const stage = document.getElementById('moneyStickmanStage');
       const runner = document.getElementById('stickmanRunner');
+      const bubble = document.getElementById('stickmanSpeechBubble');
       if (!stage || !runner) return;
 
       const armL = runner.querySelector('.joint-arm-l');
@@ -6010,19 +5667,112 @@ window.print = function() { AndroidAPI.printPage(); };
       const torso = runner.querySelector('.joint-torso');
       const head = runner.querySelector('.joint-head');
 
-      const SYMBOLS = ['₺', '$', '€', '£'];
-      const runnerW = 68;
-      const runnerH = 84;
-      let x = 48;
-      let vx = 148;
+      const SYMBOLS = ['₺', '$', '€'];
+      const runnerW = 64;
+      const runnerH = 76;
+
+      let x = 36;
+      let vx = 135;
       let cycle = 0;
       let prevLegSwing = 0;
       let lastFrameTime = performance.now();
 
-      function getBottomLaneY(h) {
-        const bandHeight = 124;
-        const groundOffset = 14;
-        return Math.max(24, h - bandHeight + (bandHeight - runnerH - groundOffset));
+      // Davranış motoru durumları: 'run' | 'celebrate' | 'ponder' | 'panic'
+      let behavior = 'run';
+      let behaviorTimer = 3.2;
+      let speechHideTimer = null;
+      let lastJokeIndex = -1;
+
+      function pickContextualJoke() {
+        const snap = getBudgetSnapshot();
+        const redName = state.customTabNames.red || 'Abim';
+        const blueName = state.customTabNames.blue || 'Babam';
+        const pool = [];
+
+        if (snap.remaining < 0) {
+          pool.push('Bütçe ekside! Kartla hızlı koşuyorum 🏃💨');
+          pool.push('Kalan para eksiye düştü, ₺ bulursam haber ver!');
+        } else if (snap.remaining > 20000) {
+          pool.push('Kasa sağlam, bugün adım başı ₺ saçılır!');
+          pool.push('Bütçe artıda, çöp adam mod: VIP 🕺');
+        }
+
+        if (snap.unpaidBillsCount > 0) {
+          pool.push(`${snap.unpaidBillsCount} fatura sırada, görmezden gelme modu!`);
+        } else if (state.bills.length > 0) {
+          pool.push('Tüm faturalar tamam, kafa rahat! 😎');
+        }
+
+        if (snap.lastInstItem) {
+          pool.push(`"${snap.lastInstItem.title}" son taksitte, bitiyor! 🎉`);
+        }
+
+        if (snap.redTotal > 0 && !snap.redPaid) {
+          pool.push(`${redName} taksiti (${formatMoney(snap.redTotal)}) radarda!`);
+        }
+        if (snap.blueTotal > 0 && !snap.bluePaid) {
+          pool.push(`${blueName} taksiti (${formatMoney(snap.blueTotal)}) listelenmiş!`);
+        }
+
+        pool.push('Günlük kart satırını unutmadın değil mi? 🛒');
+        pool.push('Bana tıkla, bir sonraki hareketi seçeyim!');
+
+        let idx = Math.floor(Math.random() * pool.length);
+        if (pool.length > 1 && idx === lastJokeIndex) {
+          idx = (idx + 1) % pool.length;
+        }
+        lastJokeIndex = idx;
+        return pool[idx];
+      }
+
+      function sayJoke(customText = null) {
+        if (!bubble) return;
+        const text = customText || pickContextualJoke();
+        bubble.textContent = text;
+        bubble.classList.add('visible');
+        if (speechHideTimer) clearTimeout(speechHideTimer);
+        speechHideTimer = setTimeout(() => {
+          bubble.classList.remove('visible');
+        }, 3200);
+      }
+
+      function decideNextBehavior() {
+        const snap = getBudgetSnapshot();
+        const roll = Math.random();
+        if (snap.remaining < 0 && roll < 0.45) {
+          behavior = 'panic';
+          behaviorTimer = 2.4;
+          vx = (vx < 0 ? -1 : 1) * 185;
+        } else if (snap.remaining > 15000 && roll < 0.35) {
+          behavior = 'celebrate';
+          behaviorTimer = 2.2;
+          vx = (vx < 0 ? -1 : 1) * 75;
+        } else if (roll < 0.62) {
+          behavior = 'ponder';
+          behaviorTimer = 2.0;
+        } else {
+          behavior = 'run';
+          behaviorTimer = 3.0 + Math.random() * 1.8;
+          vx = (vx < 0 ? -1 : 1) * (125 + Math.random() * 45);
+        }
+
+        if (Math.random() < 0.65) {
+          sayJoke();
+        }
+      }
+
+      runner.addEventListener('click', () => {
+        const modes = ['run', 'celebrate', 'ponder', 'panic'];
+        const curIdx = modes.indexOf(behavior);
+        behavior = modes[(curIdx + 1) % modes.length];
+        behaviorTimer = 2.6;
+        sayJoke();
+      });
+
+      function getStageBottomY(h) {
+        const isDesktop = window.innerWidth >= 768;
+        const navSpace = isDesktop ? 16 : 104;
+        return Math.max(30, h - navSpace - runnerH - 8);
       }
 
       function tick(now) {
@@ -6031,62 +5781,95 @@ window.print = function() { AndroidAPI.printPage(); };
 
         const w = window.innerWidth;
         const h = window.innerHeight;
+        const unlocked = document.getElementById('appShell').classList.contains('unlocked');
 
-        if (w >= 768 && document.getElementById('appShell').classList.contains('unlocked')) {
-          const minX = 16;
-          const maxX = Math.max(minX + 20, w - runnerW - 16);
-          const groundY = getBottomLaneY(h);
-
-          const cadence = 13.5;
-          cycle += dt * cadence;
-
-          const strideWave = Math.sin(cycle);
-          const strideDrive = Math.sin(cycle - 0.35);
-          const doubleBounce = Math.abs(Math.sin(cycle));
-          const speedPulse = 0.72 + 0.45 * doubleBounce;
-
-          x += vx * speedPulse * dt;
-          if (x <= minX) {
-            x = minX;
-            vx = Math.abs(vx);
-          } else if (x >= maxX) {
-            x = maxX;
-            vx = -Math.abs(vx);
+        if (unlocked && stage && bubble) {
+          behaviorTimer -= dt;
+          if (behaviorTimer <= 0) {
+            decideNextBehavior();
           }
 
-          const hopY = doubleBounce * 7.5;
+          const minX = 14;
+          const maxX = Math.max(minX + 20, w - runnerW - 14);
+          const groundY = getStageBottomY(h);
+
+          let hopY = 0;
+          let legSwing = 0;
+          let armSwing = 0;
+          let torsoLean = 0;
+          let headBob = 0;
+          let headTilt = 0;
+
+          if (behavior === 'run' || behavior === 'panic') {
+            const cadence = behavior === 'panic' ? 17.5 : 13.5;
+            cycle += dt * cadence;
+            const strideWave = Math.sin(cycle);
+            const bounce = Math.abs(Math.sin(cycle));
+            const speedFactor = (behavior === 'panic' ? 1.15 : 0.78) + 0.35 * bounce;
+
+            x += vx * speedFactor * dt;
+            if (x <= minX) {
+              x = minX;
+              vx = Math.abs(vx);
+            } else if (x >= maxX) {
+              x = maxX;
+              vx = -Math.abs(vx);
+            }
+
+            hopY = bounce * (behavior === 'panic' ? 10 : 7);
+            legSwing = strideWave * (behavior === 'panic' ? 44 : 36);
+            armSwing = -strideWave * (behavior === 'panic' ? 48 : 40);
+            torsoLean = (behavior === 'panic' ? 16 : 10) + Math.cos(cycle) * 4;
+            headBob = Math.sin(cycle * 2) * 3.5;
+            headTilt = -torsoLean * 0.55;
+
+            const crossedZero = (prevLegSwing <= 0 && legSwing > 0) || (prevLegSwing >= 0 && legSwing < 0);
+            if (crossedZero) {
+              const flipX = vx < 0 ? -1 : 1;
+              spawnMoneyCoin(x + runnerW * 0.5 + flipX * 8, groundY + runnerH - 6, flipX);
+            }
+            prevLegSwing = legSwing;
+          } else if (behavior === 'celebrate') {
+            cycle += dt * 11;
+            const jumpWave = Math.abs(Math.sin(cycle));
+            hopY = jumpWave * 16;
+            legSwing = Math.sin(cycle * 2) * 18;
+            armSwing = -115 - Math.cos(cycle) * 16;
+            torsoLean = -4;
+            headBob = -jumpWave * 3;
+            headTilt = Math.sin(cycle) * 10;
+          } else {
+            // 'ponder': yerinde durup kafa kaşıma / düşünme
+            cycle += dt * 4.5;
+            hopY = Math.abs(Math.sin(cycle)) * 2;
+            legSwing = Math.sin(cycle * 0.5) * 4;
+            armSwing = -12;
+            torsoLean = 2;
+            headBob = Math.sin(cycle) * 2;
+            headTilt = 14 + Math.sin(cycle) * 6;
+          }
+
           const flipX = vx < 0 ? -1 : 1;
-
-          const legSwing = strideWave * 36;
-          const legKneeLiftL = Math.max(0, -Math.cos(cycle)) * 16;
-          const legKneeLiftR = Math.max(0, Math.cos(cycle)) * 16;
-
-          const armSwing = -strideWave * 42;
-          const torsoLean = 10 + Math.cos(cycle) * 4.5;
-          const headBob = Math.sin(cycle * 2) * 3.5;
-
-          if (legL) legL.style.transform = `rotate(${(legSwing - legKneeLiftL * 0.4).toFixed(1)}deg)`;
-          if (legR) legR.style.transform = `rotate(${(-legSwing - legKneeLiftR * 0.4).toFixed(1)}deg)`;
+          if (legL) legL.style.transform = `rotate(${legSwing.toFixed(1)}deg)`;
+          if (legR) legR.style.transform = `rotate(${(-legSwing).toFixed(1)}deg)`;
           if (armL) armL.style.transform = `rotate(${armSwing.toFixed(1)}deg)`;
-          if (armR) armR.style.transform = `rotate(${(-armSwing).toFixed(1)}deg)`;
+          if (armR) armR.style.transform = `rotate(${(-armSwing * 0.65).toFixed(1)}deg)`;
           if (torso) torso.style.transform = `rotate(${torsoLean.toFixed(1)}deg)`;
-          if (head) head.style.transform = `translateY(${headBob.toFixed(1)}px) rotate(${(-torsoLean * 0.6).toFixed(1)}deg)`;
+          if (head) head.style.transform = `translateY(${headBob.toFixed(1)}px) rotate(${headTilt.toFixed(1)}deg)`;
 
           runner.style.transform = `translate3d(${x.toFixed(1)}px, ${(groundY - hopY).toFixed(1)}px, 0) scaleX(${flipX})`;
 
-          const crossedZero = (prevLegSwing <= 0 && legSwing > 0) || (prevLegSwing >= 0 && legSwing < 0);
-          if (crossedZero) {
-            const footX = x + runnerW * 0.5 + flipX * (strideDrive * 10);
-            const footY = groundY + runnerH - 8;
-            spawnMoneyCoin(footX, footY, flipX);
-          }
-          prevLegSwing = legSwing;
+          const bubbleX = Math.min(Math.max(12, x - 20), Math.max(12, w - 232));
+          const bubbleY = Math.max(8, groundY - hopY - 34);
+          bubble.style.left = `${bubbleX.toFixed(0)}px`;
+          bubble.style.top = `${bubbleY.toFixed(0)}px`;
         }
 
         requestAnimationFrame(tick);
       }
 
       function spawnMoneyCoin(startX, startY, dirX) {
+        if (!stage) return;
         const coin = document.createElement('div');
         coin.className = 'dropped-money-coin';
         coin.textContent = SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)];
@@ -6094,38 +5877,40 @@ window.print = function() { AndroidAPI.printPage(); };
         coin.style.top = `${startY}px`;
         stage.appendChild(coin);
 
-        const driftX = -dirX * (16 + Math.random() * 24) + (Math.random() - 0.5) * 14;
-        const bounceUp = -(12 + Math.random() * 14);
-        const rot = (Math.random() - 0.5) * 42;
+        const driftX = (-dirX * (16 + Math.random() * 20)) + (Math.random() - 0.5) * 14;
+        const liftY = -(14 + Math.random() * 14);
+        const rot = (Math.random() - 0.5) * 32;
 
         requestAnimationFrame(() => {
-          coin.style.transform = `translate3d(${driftX.toFixed(1)}px, ${bounceUp.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg) scale(0.92)`;
+          coin.style.transition = 'transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease-out';
+          coin.style.transform = `translate3d(${driftX.toFixed(1)}px, ${liftY.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg) scale(0.92)`;
           coin.style.opacity = '0';
         });
 
         setTimeout(() => {
           if (coin.parentNode) coin.parentNode.removeChild(coin);
-        }, 560);
+        }, 700);
       }
 
       requestAnimationFrame(tick);
     })();
 
     loadState();
-    const hasDailyAccess = isAuthorizedToday();
-    setUnlocked(hasDailyAccess);
-    updateGoogleUi();
-
-    window.addEventListener('load', () => {
+    if (isAuthorizedToday()) {
+      setUnlocked(true);
       initGoogleClient(false);
-      syncHistoryRowWidth();
-      if (hasDailyAccess) {
-        startDrivePolling();
+      startDrivePolling();
+      setTimeout(() => {
         if (googleAccessToken) {
           pullFromGoogleDrive(false);
+        } else {
+          updateGoogleUi();
         }
-      }
-    });
+      }, 600);
+    } else {
+      setUnlocked(false);
+      updateGoogleUi();
+    }
   </script>
 
 
