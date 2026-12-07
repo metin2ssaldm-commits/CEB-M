@@ -1957,7 +1957,10 @@ window.print = function() { AndroidAPI.printPage(); };
     #moneyStickmanStage {
       display: none;
       position: fixed;
-      inset: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 124px;
       pointer-events: none;
       z-index: 1;
       overflow: hidden;
@@ -1970,6 +1973,34 @@ window.print = function() { AndroidAPI.printPage(); };
       pointer-events: none;
       will-change: transform;
       filter: drop-shadow(0 6px 10px rgba(16, 185, 129, 0.28));
+    }
+
+    #stickmanRunner .joint-head,
+    #stickmanRunner .joint-torso,
+    #stickmanRunner .joint-arm-l,
+    #stickmanRunner .joint-arm-r,
+    #stickmanRunner .joint-leg-l,
+    #stickmanRunner .joint-leg-r {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    #stickmanRunner .joint-arm-l,
+    #stickmanRunner .joint-arm-r {
+      transform-origin: 40px 33px;
+    }
+
+    #stickmanRunner .joint-leg-l,
+    #stickmanRunner .joint-leg-r {
+      transform-origin: 40px 55px;
+    }
+
+    #stickmanRunner .joint-torso {
+      transform-origin: 40px 55px;
+    }
+
+    #stickmanRunner .joint-head {
+      transform-origin: 40px 23px;
     }
 
     .dropped-money-coin {
@@ -2785,17 +2816,33 @@ window.print = function() { AndroidAPI.printPage(); };
       </section>
     </main>
 
-    <!-- MASAÜSTÜ PARA SAÇAN YEŞİL KALIN PUNTOLU ÇÖP ADAM SAHNESİ -->
+    <!-- ALT BOŞLUKTA EKLEMLİ KOŞAN PARA SAÇAN YEŞİL ÇÖP ADAM SAHNESİ -->
     <div id="moneyStickmanStage" aria-hidden="true">
       <div id="stickmanRunner">
         <svg viewBox="0 0 80 96" width="68" height="84" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="40" cy="15" r="9.5" fill="none" stroke="#10b981" stroke-width="5.5"></circle>
-          <line x1="40" y1="24.5" x2="40" y2="55" stroke="#10b981" stroke-width="6" stroke-linecap="round"></line>
-          <line x1="40" y1="33" x2="17" y2="22" stroke="#10b981" stroke-width="5.5" stroke-linecap="round"></line>
-          <line x1="40" y1="33" x2="63" y2="44" stroke="#10b981" stroke-width="5.5" stroke-linecap="round"></line>
-          <line x1="40" y1="55" x2="22" y2="85" stroke="#10b981" stroke-width="6" stroke-linecap="round"></line>
-          <line x1="40" y1="55" x2="58" y2="85" stroke="#10b981" stroke-width="6" stroke-linecap="round"></line>
-          <text x="4" y="18" fill="#059669" font-size="16" font-weight="900" font-family="Plus Jakarta Sans, sans-serif">₺</text>
+          <g class="joint-arm-l">
+            <line x1="40" y1="33" x2="21" y2="48" stroke="#059669" stroke-width="5.5" stroke-linecap="round"></line>
+            <circle cx="20" cy="49" r="3" fill="#059669"></circle>
+          </g>
+          <g class="joint-leg-l">
+            <line x1="40" y1="55" x2="24" y2="85" stroke="#059669" stroke-width="6" stroke-linecap="round"></line>
+            <line x1="24" y1="85" x2="17" y2="86" stroke="#059669" stroke-width="5.5" stroke-linecap="round"></line>
+          </g>
+          <g class="joint-torso">
+            <line x1="40" y1="55" x2="40" y2="25" stroke="#10b981" stroke-width="6" stroke-linecap="round"></line>
+          </g>
+          <g class="joint-head">
+            <circle cx="40" cy="14" r="9" fill="none" stroke="#10b981" stroke-width="5.5"></circle>
+            <text x="1" y="16" fill="#059669" font-size="15" font-weight="900" font-family="Plus Jakarta Sans, sans-serif">₺</text>
+          </g>
+          <g class="joint-leg-r">
+            <line x1="40" y1="55" x2="57" y2="85" stroke="#10b981" stroke-width="6" stroke-linecap="round"></line>
+            <line x1="57" y1="85" x2="65" y2="86" stroke="#10b981" stroke-width="5.5" stroke-linecap="round"></line>
+          </g>
+          <g class="joint-arm-r">
+            <line x1="40" y1="33" x2="59" y2="21" stroke="#10b981" stroke-width="5.5" stroke-linecap="round"></line>
+            <circle cx="60" cy="20" r="3.2" fill="#10b981"></circle>
+          </g>
         </svg>
       </div>
     </div>
@@ -5956,14 +6003,27 @@ window.print = function() { AndroidAPI.printPage(); };
       const runner = document.getElementById('stickmanRunner');
       if (!stage || !runner) return;
 
+      const armL = runner.querySelector('.joint-arm-l');
+      const armR = runner.querySelector('.joint-arm-r');
+      const legL = runner.querySelector('.joint-leg-l');
+      const legR = runner.querySelector('.joint-leg-r');
+      const torso = runner.querySelector('.joint-torso');
+      const head = runner.querySelector('.joint-head');
+
       const SYMBOLS = ['₺', '$', '€', '£'];
-      let x = 80;
-      let y = 140;
-      let vx = 135;
-      let vy = 95;
-      let stepPhase = 0;
-      let lastCoinTime = 0;
+      const runnerW = 68;
+      const runnerH = 84;
+      let x = 48;
+      let vx = 148;
+      let cycle = 0;
+      let prevLegSwing = 0;
       let lastFrameTime = performance.now();
+
+      function getBottomLaneY(h) {
+        const bandHeight = 124;
+        const groundOffset = 14;
+        return Math.max(24, h - bandHeight + (bandHeight - runnerH - groundOffset));
+      }
 
       function tick(now) {
         const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
@@ -5971,50 +6031,62 @@ window.print = function() { AndroidAPI.printPage(); };
 
         const w = window.innerWidth;
         const h = window.innerHeight;
-        const runnerW = 68;
-        const runnerH = 84;
 
         if (w >= 768 && document.getElementById('appShell').classList.contains('unlocked')) {
-          x += vx * dt;
-          y += vy * dt;
+          const minX = 16;
+          const maxX = Math.max(minX + 20, w - runnerW - 16);
+          const groundY = getBottomLaneY(h);
 
-          const minY = 120;
-          const maxY = Math.max(minY + 40, h - runnerH - 24);
-          const maxX = Math.max(20, w - runnerW - 20);
+          const cadence = 13.5;
+          cycle += dt * cadence;
 
-          if (x <= 16) {
-            x = 16;
+          const strideWave = Math.sin(cycle);
+          const strideDrive = Math.sin(cycle - 0.35);
+          const doubleBounce = Math.abs(Math.sin(cycle));
+          const speedPulse = 0.72 + 0.45 * doubleBounce;
+
+          x += vx * speedPulse * dt;
+          if (x <= minX) {
+            x = minX;
             vx = Math.abs(vx);
           } else if (x >= maxX) {
             x = maxX;
             vx = -Math.abs(vx);
           }
 
-          if (y <= minY) {
-            y = minY;
-            vy = Math.abs(vy);
-          } else if (y >= maxY) {
-            y = maxY;
-            vy = -Math.abs(vy);
-          }
-
-          stepPhase += dt * 11;
-          const hop = Math.abs(Math.sin(stepPhase)) * 7;
-          const tilt = Math.sin(stepPhase) * 7;
+          const hopY = doubleBounce * 7.5;
           const flipX = vx < 0 ? -1 : 1;
 
-          runner.style.transform = `translate3d(${x.toFixed(1)}px, ${(y - hop).toFixed(1)}px, 0) scaleX(${flipX}) rotate(${tilt.toFixed(1)}deg)`;
+          const legSwing = strideWave * 36;
+          const legKneeLiftL = Math.max(0, -Math.cos(cycle)) * 16;
+          const legKneeLiftR = Math.max(0, Math.cos(cycle)) * 16;
 
-          if (now - lastCoinTime > 420) {
-            lastCoinTime = now;
-            spawnMoneyCoin(x + runnerW * 0.5, y + runnerH * 0.45);
+          const armSwing = -strideWave * 42;
+          const torsoLean = 10 + Math.cos(cycle) * 4.5;
+          const headBob = Math.sin(cycle * 2) * 3.5;
+
+          if (legL) legL.style.transform = `rotate(${(legSwing - legKneeLiftL * 0.4).toFixed(1)}deg)`;
+          if (legR) legR.style.transform = `rotate(${(-legSwing - legKneeLiftR * 0.4).toFixed(1)}deg)`;
+          if (armL) armL.style.transform = `rotate(${armSwing.toFixed(1)}deg)`;
+          if (armR) armR.style.transform = `rotate(${(-armSwing).toFixed(1)}deg)`;
+          if (torso) torso.style.transform = `rotate(${torsoLean.toFixed(1)}deg)`;
+          if (head) head.style.transform = `translateY(${headBob.toFixed(1)}px) rotate(${(-torsoLean * 0.6).toFixed(1)}deg)`;
+
+          runner.style.transform = `translate3d(${x.toFixed(1)}px, ${(groundY - hopY).toFixed(1)}px, 0) scaleX(${flipX})`;
+
+          const crossedZero = (prevLegSwing <= 0 && legSwing > 0) || (prevLegSwing >= 0 && legSwing < 0);
+          if (crossedZero) {
+            const footX = x + runnerW * 0.5 + flipX * (strideDrive * 10);
+            const footY = groundY + runnerH - 8;
+            spawnMoneyCoin(footX, footY, flipX);
           }
+          prevLegSwing = legSwing;
         }
 
         requestAnimationFrame(tick);
       }
 
-      function spawnMoneyCoin(startX, startY) {
+      function spawnMoneyCoin(startX, startY, dirX) {
         const coin = document.createElement('div');
         coin.className = 'dropped-money-coin';
         coin.textContent = SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)];
@@ -6022,18 +6094,18 @@ window.print = function() { AndroidAPI.printPage(); };
         coin.style.top = `${startY}px`;
         stage.appendChild(coin);
 
-        const driftX = (Math.random() - 0.5) * 70;
-        const fallDist = 45 + Math.random() * 55;
-        const rot = (Math.random() - 0.5) * 45;
+        const driftX = -dirX * (16 + Math.random() * 24) + (Math.random() - 0.5) * 14;
+        const bounceUp = -(12 + Math.random() * 14);
+        const rot = (Math.random() - 0.5) * 42;
 
         requestAnimationFrame(() => {
-          coin.style.transform = `translate3d(${driftX.toFixed(1)}px, ${fallDist.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg) scale(0.92)`;
+          coin.style.transform = `translate3d(${driftX.toFixed(1)}px, ${bounceUp.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg) scale(0.92)`;
           coin.style.opacity = '0';
         });
 
         setTimeout(() => {
           if (coin.parentNode) coin.parentNode.removeChild(coin);
-        }, 620);
+        }, 560);
       }
 
       requestAnimationFrame(tick);
