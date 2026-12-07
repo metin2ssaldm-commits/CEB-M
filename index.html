@@ -67,7 +67,7 @@
     body {
       background-color: var(--bg);
       color: var(--text);
-      padding-bottom: calc(var(--nav-height) + var(--ad-safe-area) + 46px);
+      padding-bottom: calc(var(--nav-height) + var(--ad-safe-area) + 20px);
       min-height: 100vh;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
@@ -1435,134 +1435,14 @@
       border-color: #2563eb;
     }
 
-    /* MOBİLDE TAMAMEN GİZLİ — SADECE WEB EKRANINDA (>= 768px) AKTİF */
-    #webOnlyStickmanStage,
-    #webOnlyStickmanRunner,
-    #webOnlyStickmanBubble {
-      display: none;
-    }
-
     @media (min-width: 768px) {
       body {
-        padding-bottom: 130px;
+        padding-bottom: 40px;
         font-size: 15px;
       }
 
       .ad-spacer {
         display: none;
-      }
-
-      #webOnlyStickmanStage {
-        display: block;
-        position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        height: 112px;
-        pointer-events: none;
-        z-index: 80;
-        overflow: visible;
-      }
-
-      #webOnlyStickmanRunner {
-        display: block;
-        position: fixed;
-        bottom: 12px;
-        left: 0;
-        width: 66px;
-        height: 80px;
-        pointer-events: auto;
-        cursor: pointer;
-        will-change: transform;
-        filter: drop-shadow(0 6px 12px rgba(16, 185, 129, 0.28));
-      }
-
-      #webOnlyStickmanBubble {
-        display: block;
-        position: fixed;
-        bottom: 98px;
-        left: 24px;
-        max-width: 340px;
-        background: var(--surface);
-        color: var(--text);
-        border: 1.5px solid var(--primary);
-        border-radius: 14px;
-        padding: 9px 13px;
-        font-size: 12.5px;
-        font-weight: 700;
-        line-height: 1.4;
-        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
-        pointer-events: none;
-        opacity: 0;
-        transform: translate3d(0, 6px, 0);
-        transition: opacity 0.3s ease, transform 0.3s ease;
-        z-index: 82;
-        white-space: normal;
-        word-break: break-word;
-      }
-
-      #webOnlyStickmanBubble.visible {
-        opacity: 1;
-        transform: translate3d(0, 0, 0);
-      }
-
-      body[data-mode="dark"] #webOnlyStickmanBubble {
-        background: #131c2e;
-        color: #f1f5f9;
-        border-color: #10b981;
-        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55);
-      }
-
-      #webOnlyStickmanRunner .joint-head,
-      #webOnlyStickmanRunner .joint-torso,
-      #webOnlyStickmanRunner .joint-arm-l,
-      #webOnlyStickmanRunner .joint-arm-r,
-      #webOnlyStickmanRunner .joint-leg-l,
-      #webOnlyStickmanRunner .joint-leg-r {
-        transform-box: fill-box;
-        transform-origin: center;
-      }
-
-      #webOnlyStickmanRunner .joint-arm-l,
-      #webOnlyStickmanRunner .joint-arm-r {
-        transform-origin: 40px 33px;
-      }
-
-      #webOnlyStickmanRunner .joint-leg-l,
-      #webOnlyStickmanRunner .joint-leg-r {
-        transform-origin: 40px 55px;
-      }
-
-      #webOnlyStickmanRunner .joint-torso {
-        transform-origin: 40px 55px;
-      }
-
-      #webOnlyStickmanRunner .joint-head {
-        transform-origin: 40px 23px;
-      }
-
-      .web-money-coin {
-        position: fixed;
-        font-family: var(--font-display);
-        font-weight: 900;
-        font-size: 14px;
-        line-height: 1;
-        color: #059669;
-        background: rgba(16, 185, 129, 0.14);
-        border: 1.5px solid rgba(5, 150, 105, 0.45);
-        border-radius: 999px;
-        padding: 2px 6px;
-        pointer-events: none;
-        user-select: none;
-        z-index: 79;
-        will-change: transform, opacity;
-        transition: opacity 0.7s ease;
-      }
-
-      body[data-mode="dark"] .web-money-coin {
-        color: #34d399;
-        background: rgba(16, 185, 129, 0.18);
-        border-color: rgba(52, 211, 153, 0.5);
       }
 
       .auth-box,
@@ -2330,37 +2210,6 @@
         </div>
       </section>
     </main>
-
-    <!-- SADECE WEB EKRANINDA (>= 768px) GÖRÜNEN ÇÖP ADAM -->
-    <div id="webOnlyStickmanStage" aria-hidden="true"></div>
-    <div id="webOnlyStickmanBubble">Bütçe takipte! Tıklayarak espri ve hareket değiştirebilirsin.</div>
-    <div id="webOnlyStickmanRunner" title="Tıkla: Espri ve hareket değiştir">
-      <svg viewBox="0 0 80 96" width="66" height="80" xmlns="http://www.w3.org/2000/svg">
-        <g class="joint-arm-l">
-          <line x1="40" y1="33" x2="21" y2="48" stroke="#059669" stroke-width="5.5" stroke-linecap="round"></line>
-          <circle cx="20" cy="49" r="3" fill="#059669"></circle>
-        </g>
-        <g class="joint-leg-l">
-          <line x1="40" y1="55" x2="24" y2="85" stroke="#059669" stroke-width="6" stroke-linecap="round"></line>
-          <line x1="24" y1="85" x2="17" y2="86" stroke="#059669" stroke-width="5.5" stroke-linecap="round"></line>
-        </g>
-        <g class="joint-torso">
-          <line x1="40" y1="55" x2="40" y2="25" stroke="#10b981" stroke-width="6" stroke-linecap="round"></line>
-        </g>
-        <g class="joint-head">
-          <circle cx="40" cy="14" r="9" fill="none" stroke="#10b981" stroke-width="5.5"></circle>
-          <text x="1" y="16" fill="#059669" font-size="15" font-weight="900" font-family="Plus Jakarta Sans, sans-serif">₺</text>
-        </g>
-        <g class="joint-leg-r">
-          <line x1="40" y1="55" x2="57" y2="85" stroke="#10b981" stroke-width="6" stroke-linecap="round"></line>
-          <line x1="57" y1="85" x2="65" y2="86" stroke="#10b981" stroke-width="5.5" stroke-linecap="round"></line>
-        </g>
-        <g class="joint-arm-r">
-          <line x1="40" y1="33" x2="59" y2="21" stroke="#10b981" stroke-width="5.5" stroke-linecap="round"></line>
-          <circle cx="60" cy="20" r="3.2" fill="#10b981"></circle>
-        </g>
-      </svg>
-    </div>
 
     <div class="ad-spacer"></div>
   </div>
@@ -4393,8 +4242,6 @@
       const blueTotal = activeBlue.reduce((s, x) => s + x.amount, 0);
       const bluePaid = isPersonMonthPaid('blue');
 
-      const lastInstItem = [...activeInst, ...activeOther].find(i => isLastInstallmentItem(i));
-
       return {
         accountMoney,
         activeIncomes,
@@ -4414,8 +4261,7 @@
         redPaid,
         activeBlue,
         blueTotal,
-        bluePaid,
-        lastInstItem
+        bluePaid
       };
     }
 
@@ -4792,244 +4638,6 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
     }
-
-    /* SADECE WEB EKRANINDA (>= 768px) ÇALIŞAN ÇÖP ADAM VE OKUNAKLI ESPRİ MOTORU */
-    (function initWebOnlyStickman() {
-      const stage = document.getElementById('webOnlyStickmanStage');
-      const runner = document.getElementById('webOnlyStickmanRunner');
-      const bubble = document.getElementById('webOnlyStickmanBubble');
-      if (!stage || !runner || !bubble) return;
-
-      const armL = runner.querySelector('.joint-arm-l');
-      const armR = runner.querySelector('.joint-arm-r');
-      const legL = runner.querySelector('.joint-leg-l');
-      const legR = runner.querySelector('.joint-leg-r');
-      const torso = runner.querySelector('.joint-torso');
-      const head = runner.querySelector('.joint-head');
-
-      const SYMBOLS = ['₺', '$', '€'];
-      const runnerW = 66;
-
-      let x = 48;
-      let vx = 82;
-      let cycle = 0;
-      let prevLegSwing = 0;
-      let lastFrameTime = performance.now();
-
-      let behavior = 'run';
-      let behaviorTimer = 6.5;
-      let speechHideTimer = null;
-      let lastJokeIndex = -1;
-
-      function isWebViewport() {
-        return window.innerWidth >= 768;
-      }
-
-      function pickContextualJoke() {
-        const snap = getBudgetSnapshot();
-        const redName = state.customTabNames.red || 'Abim';
-        const blueName = state.customTabNames.blue || 'Babam';
-        const pool = [];
-
-        if (snap.remaining < 0) {
-          pool.push(`Kalan ${formatMoney(snap.remaining)} — bütçe ekside, tempolu koşuyorum!`);
-          pool.push('Ekstre beni solladı, ekstra ₺ aramaya çıktım!');
-        } else if (snap.remaining > 20000) {
-          pool.push(`Kasa artıda (${formatMoney(snap.remaining)}), bugün adım başı ₺ saçılır!`);
-          pool.push('Bütçe yüz güldürüyor, çöp adam mod: keyif yerinde!');
-        }
-
-        if (snap.unpaidBillsCount > 0) {
-          pool.push(`${snap.unpaidBillsCount} fatura ödeme bekliyor, görmezden gelme modu açıldı.`);
-        } else if (state.bills.length > 0) {
-          pool.push('Bu ayki tüm faturalar tamam, kafa rahat!');
-        }
-
-        if (snap.lastInstItem) {
-          pool.push(`"${snap.lastInstItem.title}" son taksitinde, az kaldı bitiyor!`);
-        }
-
-        if (snap.redTotal > 0 && !snap.redPaid) {
-          pool.push(`${redName} taksitleri (${formatMoney(snap.redTotal)}) bu ay listelenmiş.`);
-        }
-        if (snap.blueTotal > 0 && !snap.bluePaid) {
-          pool.push(`${blueName} taksitleri (${formatMoney(snap.blueTotal)}) bu ay listelenmiş.`);
-        }
-
-        pool.push('Günlük kart satırını unutmadın değil mi?');
-        pool.push('Bana tıklarsan bir sonraki espri ve hareketi seçerim.');
-
-        let idx = Math.floor(Math.random() * pool.length);
-        if (pool.length > 1 && idx === lastJokeIndex) {
-          idx = (idx + 1) % pool.length;
-        }
-        lastJokeIndex = idx;
-        return pool[idx];
-      }
-
-      function sayJoke(customText = null) {
-        if (!isWebViewport() || !bubble) return;
-        bubble.textContent = customText || pickContextualJoke();
-        bubble.classList.add('visible');
-        if (speechHideTimer) clearTimeout(speechHideTimer);
-        speechHideTimer = setTimeout(() => {
-          bubble.classList.remove('visible');
-        }, 6500);
-      }
-
-      function decideNextBehavior() {
-        const snap = getBudgetSnapshot();
-        const roll = Math.random();
-        if (snap.remaining < 0 && roll < 0.45) {
-          behavior = 'panic';
-          behaviorTimer = 5.5;
-          vx = (vx < 0 ? -1 : 1) * 115;
-        } else if (snap.remaining > 15000 && roll < 0.35) {
-          behavior = 'celebrate';
-          behaviorTimer = 5.5;
-          vx = (vx < 0 ? -1 : 1) * 52;
-        } else if (roll < 0.6) {
-          behavior = 'ponder';
-          behaviorTimer = 5.5;
-        } else {
-          behavior = 'run';
-          behaviorTimer = 7.0;
-          vx = (vx < 0 ? -1 : 1) * 78;
-        }
-        sayJoke();
-      }
-
-      runner.addEventListener('click', () => {
-        if (!isWebViewport()) return;
-        const modes = ['run', 'celebrate', 'ponder', 'panic'];
-        const curIdx = modes.indexOf(behavior);
-        behavior = modes[(curIdx + 1) % modes.length];
-        behaviorTimer = 6.5;
-        sayJoke();
-      });
-
-      setTimeout(() => {
-        if (isWebViewport() && document.getElementById('appShell').classList.contains('unlocked')) {
-          sayJoke('Selam! Bütçene göz kulak oluyorum.');
-        }
-      }, 1500);
-
-      function tick(now) {
-        const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
-        lastFrameTime = now;
-
-        const w = window.innerWidth;
-        const unlocked = document.getElementById('appShell').classList.contains('unlocked');
-
-        if (unlocked && isWebViewport() && stage && bubble) {
-          behaviorTimer -= dt;
-          if (behaviorTimer <= 0) {
-            decideNextBehavior();
-          }
-
-          const minX = 18;
-          const maxX = Math.max(minX + 20, w - runnerW - 18);
-
-          let hopY = 0;
-          let legSwing = 0;
-          let armSwing = 0;
-          let torsoLean = 0;
-          let headBob = 0;
-          let headTilt = 0;
-
-          if (behavior === 'run' || behavior === 'panic') {
-            const cadence = behavior === 'panic' ? 12.0 : 8.8;
-            cycle += dt * cadence;
-            const strideWave = Math.sin(cycle);
-            const bounce = Math.abs(Math.sin(cycle));
-            const speedFactor = (behavior === 'panic' ? 1.05 : 0.72) + 0.25 * bounce;
-
-            x += vx * speedFactor * dt;
-            if (x <= minX) {
-              x = minX;
-              vx = Math.abs(vx);
-            } else if (x >= maxX) {
-              x = maxX;
-              vx = -Math.abs(vx);
-            }
-
-            hopY = bounce * (behavior === 'panic' ? 8 : 5.5);
-            legSwing = strideWave * (behavior === 'panic' ? 38 : 30);
-            armSwing = -strideWave * (behavior === 'panic' ? 42 : 34);
-            torsoLean = (behavior === 'panic' ? 13 : 8) + Math.cos(cycle) * 3;
-            headBob = Math.sin(cycle * 2) * 2.8;
-            headTilt = -torsoLean * 0.5;
-
-            const crossedZero = (prevLegSwing <= 0 && legSwing > 0) || (prevLegSwing >= 0 && legSwing < 0);
-            if (crossedZero) {
-              const flipX = vx < 0 ? -1 : 1;
-              spawnMoneyCoin(x + runnerW * 0.5 + flipX * 8, window.innerHeight - 18, flipX);
-            }
-            prevLegSwing = legSwing;
-          } else if (behavior === 'celebrate') {
-            cycle += dt * 7.5;
-            const jumpWave = Math.abs(Math.sin(cycle));
-            hopY = jumpWave * 12;
-            legSwing = Math.sin(cycle * 2) * 14;
-            armSwing = -110 - Math.cos(cycle) * 14;
-            torsoLean = -3;
-            headBob = -jumpWave * 2.5;
-            headTilt = Math.sin(cycle) * 8;
-          } else {
-            cycle += dt * 3.2;
-            hopY = Math.abs(Math.sin(cycle)) * 1.5;
-            legSwing = Math.sin(cycle * 0.5) * 3;
-            armSwing = -10;
-            torsoLean = 2;
-            headBob = Math.sin(cycle) * 1.5;
-            headTilt = 12 + Math.sin(cycle) * 5;
-          }
-
-          const flipX = vx < 0 ? -1 : 1;
-          if (legL) legL.style.transform = `rotate(${legSwing.toFixed(1)}deg)`;
-          if (legR) legR.style.transform = `rotate(${(-legSwing).toFixed(1)}deg)`;
-          if (armL) armL.style.transform = `rotate(${armSwing.toFixed(1)}deg)`;
-          if (armR) armR.style.transform = `rotate(${(-armSwing * 0.65).toFixed(1)}deg)`;
-          if (torso) torso.style.transform = `rotate(${torsoLean.toFixed(1)}deg)`;
-          if (head) head.style.transform = `translateY(${headBob.toFixed(1)}px) rotate(${headTilt.toFixed(1)}deg)`;
-
-          runner.style.transform = `translate3d(${x.toFixed(1)}px, ${(-hopY).toFixed(1)}px, 0) scaleX(${flipX})`;
-
-          const bubbleW = Math.min(340, w - 24);
-          const bubbleX = Math.min(Math.max(12, x - 40), Math.max(12, w - bubbleW - 12));
-          bubble.style.left = `${bubbleX.toFixed(0)}px`;
-          bubble.style.bottom = `${(96 + hopY).toFixed(0)}px`;
-        }
-
-        requestAnimationFrame(tick);
-      }
-
-      function spawnMoneyCoin(startX, startY, dirX) {
-        if (!stage || !isWebViewport()) return;
-        const coin = document.createElement('div');
-        coin.className = 'web-money-coin';
-        coin.textContent = SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)];
-        coin.style.left = `${startX}px`;
-        coin.style.top = `${startY}px`;
-        stage.appendChild(coin);
-
-        const driftX = (-dirX * (18 + Math.random() * 20)) + (Math.random() - 0.5) * 12;
-        const liftY = -(16 + Math.random() * 14);
-        const rot = (Math.random() - 0.5) * 28;
-
-        requestAnimationFrame(() => {
-          coin.style.transition = 'transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease-out';
-          coin.style.transform = `translate3d(${driftX.toFixed(1)}px, ${liftY.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg) scale(0.92)`;
-          coin.style.opacity = '0';
-        });
-
-        setTimeout(() => {
-          if (coin.parentNode) coin.parentNode.removeChild(coin);
-        }, 800);
-      }
-
-      requestAnimationFrame(tick);
-    })();
 
     loadState();
     if (isAuthorizedToday()) {
