@@ -1252,8 +1252,10 @@ window.print = function() { AndroidAPI.printPage(); };
       transition: transform 0.2s ease, box-shadow 0.25s ease;
     }
 
-    .hero-card:hover {
-      transform: translateY(-2px);
+    @media (hover: hover) and (pointer: fine) {
+      .hero-card:hover {
+        transform: translateY(-2px);
+      }
     }
 
     .hero-card.negative {
@@ -1335,9 +1337,11 @@ window.print = function() { AndroidAPI.printPage(); };
       transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease;
     }
 
-    .stat-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+    @media (hover: hover) and (pointer: fine) {
+      .stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+      }
     }
 
     .stat-card:active {
@@ -1436,9 +1440,11 @@ window.print = function() { AndroidAPI.printPage(); };
       transition: transform 0.14s ease, background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
     }
 
-    .paid-tick-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
+    @media (hover: hover) and (pointer: fine) {
+      .paid-tick-btn:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+      }
     }
 
     .paid-tick-btn:active {
@@ -1559,8 +1565,22 @@ window.print = function() { AndroidAPI.printPage(); };
       transition: transform 0.14s ease, background-color 0.18s ease;
     }
 
-    .btn:hover {
-      background: var(--primary-dark);
+    @media (hover: hover) and (pointer: fine) {
+      .btn:hover {
+        background: var(--primary-dark);
+      }
+
+      .btn-red:hover {
+        background: #b91c1c;
+      }
+
+      .btn-blue:hover {
+        background: #1d4ed8;
+      }
+
+      .btn-secondary:hover {
+        background: var(--border);
+      }
     }
 
     .btn:active {
@@ -1571,16 +1591,8 @@ window.print = function() { AndroidAPI.printPage(); };
       background: #dc2626;
     }
 
-    .btn-red:hover {
-      background: #b91c1c;
-    }
-
     .btn-blue {
       background: #2563eb;
-    }
-
-    .btn-blue:hover {
-      background: #1d4ed8;
     }
 
     .btn-secondary {
@@ -1588,10 +1600,6 @@ window.print = function() { AndroidAPI.printPage(); };
       border: 1px solid var(--border);
       color: var(--text);
       box-shadow: none;
-    }
-
-    .btn-secondary:hover {
-      background: var(--border);
     }
 
     .btn-danger {
@@ -1619,9 +1627,11 @@ window.print = function() { AndroidAPI.printPage(); };
       transition: transform 0.15s ease, box-shadow 0.18s ease;
     }
 
-    .list-item:hover {
-      transform: translateX(2px);
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    @media (hover: hover) and (pointer: fine) {
+      .list-item:hover {
+        transform: translateX(2px);
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      }
     }
 
     .list-item.installment-highlight {
@@ -1639,6 +1649,36 @@ window.print = function() { AndroidAPI.printPage(); };
     .list-item.paid {
       opacity: 0.72;
       border-left: 4px solid var(--primary);
+    }
+
+    /* SON TAKSİT SATIR VURGUSU */
+    .list-item.last-installment-row {
+      background: #ecfdf5;
+      border-color: #34d399;
+      border-left: 4px solid #059669;
+    }
+
+    body[data-mode="dark"] .list-item.last-installment-row {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(52, 211, 153, 0.55);
+      border-left: 4px solid #10b981;
+    }
+
+    .badge-last-inst {
+      display: inline-block;
+      background: #059669;
+      color: #ffffff;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 10px;
+      margin-right: 5px;
+      letter-spacing: 0.03em;
+    }
+
+    body[data-mode="dark"] .badge-last-inst {
+      background: #10b981;
+      color: #062e22;
     }
 
     .item-info {
@@ -1731,24 +1771,37 @@ window.print = function() { AndroidAPI.printPage(); };
       justify-content: center;
       font-size: 14px;
       font-weight: 700;
-      transition: transform 0.14s ease, background-color 0.16s ease, color 0.16s ease;
+      transition: transform 0.14s ease, background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
     }
 
     .btn-icon:active {
       transform: scale(0.92);
     }
 
-    .btn-icon.del:hover {
+    .btn-icon.del:active {
       background: var(--danger);
       border-color: var(--danger);
       color: #ffffff;
     }
 
-    .btn-icon.check.active,
-    .btn-icon.check:hover {
+    .btn-icon.check.active {
       background: var(--primary);
       border-color: var(--primary);
       color: #ffffff;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-icon.del:hover {
+        background: var(--danger);
+        border-color: var(--danger);
+        color: #ffffff;
+      }
+
+      .btn-icon.check:hover {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: #ffffff;
+      }
     }
 
     .daily-rows {
@@ -2860,348 +2913,764 @@ window.print = function() { AndroidAPI.printPage(); };
     ];
 
     let BUNDLED_BACKUP_DATA = {
-      "customTabNames": {
-        "red": "Abim",
-        "blue": "Babam"
+  "customTabNames": {
+    "red": "Abim",
+    "blue": "Babam"
+  },
+  "personMonthlyPaid": {
+    "2027-0": {
+      "red": false,
+      "blue": false
+    }
+  },
+  "redInstallments": [
+    {
+      "id": 1796293805481,
+      "title": "İMM",
+      "debtType": "Kredi Kartı Taksiti",
+      "amount": 1016.5,
+      "totalMonths": 1,
+      "startYear": 2027,
+      "startMonth": 0
+    },
+    {
+      "id": 1796293874632,
+      "title": "Sigorta",
+      "debtType": "Kredi Kartı Taksiti",
+      "amount": 893.97,
+      "totalMonths": 4,
+      "startYear": 2027,
+      "startMonth": 0
+    }
+  ],
+  "blueInstallments": [
+    {
+      "id": 1796293551419,
+      "title": "Kurutma Makinesi",
+      "debtType": "Kredi Kartı Taksiti",
+      "amount": 1708.25,
+      "totalMonths": 10,
+      "startYear": 2027,
+      "startMonth": 0
+    },
+    {
+      "id": 1796293725085,
+      "title": "Buzdolabi",
+      "debtType": "Kredi Kartı Taksiti",
+      "amount": 7949.85,
+      "totalMonths": 4,
+      "startYear": 2027,
+      "startMonth": 0
+    }
+  ],
+  "accountBalance": {},
+  "incomes": [
+    {
+      "id": 1796271560970,
+      "title": "MAAŞ",
+      "amount": 112500,
+      "type": "standard",
+      "year": 2027,
+      "month": 0
+    }
+  ],
+  "cardInstallments": [
+    {
+      "id": 1796271609451,
+      "title": "Doğum",
+      "amount": 2954.55,
+      "totalMonths": 2,
+      "startYear": 2027,
+      "startMonth": 0
+    },
+    {
+      "id": 1796271697105,
+      "title": "Bisiklet",
+      "amount": 5222.22,
+      "totalMonths": 3,
+      "startYear": 2027,
+      "startMonth": 0
+    },
+    {
+      "id": 1796271751277,
+      "title": "Bisiklet Parça",
+      "amount": 1019.9,
+      "totalMonths": 1,
+      "startYear": 2027,
+      "startMonth": 0
+    },
+    {
+      "id": 1796271784246,
+      "title": "Kasko",
+      "amount": 1635.95,
+      "totalMonths": 5,
+      "startYear": 2027,
+      "startMonth": 0
+    },
+    {
+      "id": 1796271873314,
+      "title": "Çorap",
+      "amount": 783.31,
+      "totalMonths": 1,
+      "startYear": 2027,
+      "startMonth": 0
+    },
+    {
+      "id": 1796271919904,
+      "title": "Ebebek1",
+      "amount": 1012.71,
+      "totalMonths": 3,
+      "startYear": 2027,
+      "startMonth": 0
+    },
+    {
+      "id": 1796271972462,
+      "title": "Bilezik",
+      "amount": 7333.33,
+      "totalMonths": 2,
+      "startYear": 2027,
+      "startMonth": 0
+    },
+    {
+      "id": 1796272016023,
+      "title": "Ebebek2",
+      "amount": 1265.3,
+      "totalMonths": 3,
+      "startYear": 2027,
+      "startMonth": 0
+    },
+    {
+      "id": 1796272082689,
+      "title": "Silecek",
+      "amount": 400,
+      "totalMonths": 2,
+      "startYear": 2027,
+      "startMonth": 0
+    },
+    {
+      "id": 1796272443076,
+      "title": "Diş",
+      "amount": 3500,
+      "totalMonths": 1,
+      "startYear": 2027,
+      "startMonth": 0
+    },
+    {
+      "id": 1796272665220,
+      "title": "Kamera Araç",
+      "amount": 2200,
+      "totalMonths": 3,
+      "startYear": 2027,
+      "startMonth": 0
+    },
+    {
+      "id": 1796626053562,
+      "title": "Kurutma p.",
+      "amount": 478.7,
+      "totalMonths": 1,
+      "startYear": 2027,
+      "startMonth": 0
+    }
+  ],
+  "cardDaily": {
+    "2027-0": [
+      {
+        "desc": "",
+        "amount": ""
       },
-      "personMonthlyPaid": {},
-      "redInstallments": [
-        {
-          "id": 1796293805481,
-          "title": "İMM",
-          "debtType": "Kredi Kartı Taksiti",
-          "amount": 1016.5,
-          "totalMonths": 1,
-          "startYear": 2027,
-          "startMonth": 0
-        },
-        {
-          "id": 1796293874632,
-          "title": "Sigorta",
-          "debtType": "Kredi Kartı Taksiti",
-          "amount": 893.97,
-          "totalMonths": 4,
-          "startYear": 2027,
-          "startMonth": 0
-        }
-      ],
-      "blueInstallments": [
-        {
-          "id": 1796293551419,
-          "title": "Kurutma Makinesi",
-          "debtType": "Kredi Kartı Taksiti",
-          "amount": 1708.25,
-          "totalMonths": 10,
-          "startYear": 2027,
-          "startMonth": 0
-        },
-        {
-          "id": 1796293725085,
-          "title": "Buzdolabi",
-          "debtType": "Kredi Kartı Taksiti",
-          "amount": 7949.85,
-          "totalMonths": 4,
-          "startYear": 2027,
-          "startMonth": 0
-        }
-      ],
-      "accountBalance": {},
-      "incomes": [
-        {
-          "id": 1796271560970,
-          "title": "MAAŞ",
-          "amount": 112500,
-          "type": "standard",
-          "year": 2027,
-          "month": 0
-        }
-      ],
-      "cardInstallments": [
-        {
-          "id": 1796271609451,
-          "title": "Doğum",
-          "amount": 2954.55,
-          "totalMonths": 2,
-          "startYear": 2027,
-          "startMonth": 0
-        },
-        {
-          "id": 1796271697105,
-          "title": "Bisiklet",
-          "amount": 5222.22,
-          "totalMonths": 3,
-          "startYear": 2027,
-          "startMonth": 0
-        },
-        {
-          "id": 1796271751277,
-          "title": "Bisiklet Parça",
-          "amount": 1019.9,
-          "totalMonths": 1,
-          "startYear": 2027,
-          "startMonth": 0
-        },
-        {
-          "id": 1796271784246,
-          "title": "Kasko",
-          "amount": 1635.95,
-          "totalMonths": 5,
-          "startYear": 2027,
-          "startMonth": 0
-        },
-        {
-          "id": 1796271873314,
-          "title": "Çorap",
-          "amount": 783.31,
-          "totalMonths": 1,
-          "startYear": 2027,
-          "startMonth": 0
-        },
-        {
-          "id": 1796271919904,
-          "title": "Ebebek1",
-          "amount": 1012.71,
-          "totalMonths": 3,
-          "startYear": 2027,
-          "startMonth": 0
-        },
-        {
-          "id": 1796271972462,
-          "title": "Bilezik",
-          "amount": 7333.33,
-          "totalMonths": 2,
-          "startYear": 2027,
-          "startMonth": 0
-        },
-        {
-          "id": 1796272016023,
-          "title": "Ebebek2",
-          "amount": 1265.3,
-          "totalMonths": 3,
-          "startYear": 2027,
-          "startMonth": 0
-        },
-        {
-          "id": 1796272082689,
-          "title": "Silecek",
-          "amount": 400,
-          "totalMonths": 2,
-          "startYear": 2027,
-          "startMonth": 0
-        },
-        {
-          "id": 1796272443076,
-          "title": "Diş",
-          "amount": 3500,
-          "totalMonths": 1,
-          "startYear": 2027,
-          "startMonth": 0
-        },
-        {
-          "id": 1796272608969,
-          "title": "Kurutma Parça",
-          "amount": 478.7,
-          "totalMonths": 1,
-          "startYear": 2027,
-          "startMonth": 0
-        },
-        {
-          "id": 1796272665220,
-          "title": "Kamera Araç",
-          "amount": 2200,
-          "totalMonths": 3,
-          "startYear": 2027,
-          "startMonth": 0
-        }
-      ],
-      "cardDaily": {},
-      "bills": [
-        { "id": 1796272161102, "title": "Doğalgaz", "defaultAmount": 4000 },
-        { "id": 1796272182392, "title": "Elektrik", "defaultAmount": 1500 },
-        { "id": 1796272204926, "title": "İnternet", "defaultAmount": 1000 },
-        { "id": 1796272225812, "title": "Sevgi Telefon", "defaultAmount": 550 },
-        { "id": 1796272235625, "title": "Metin Telefon", "defaultAmount": 550 },
-        { "id": 1796272258958, "title": "Su Faturası", "defaultAmount": 1000 },
-        { "id": 1796272291428, "title": "Benzin", "defaultAmount": 6000 },
-        { "id": 1796272302214, "title": "Pazar", "defaultAmount": 6000 }
-      ],
-      "billMonthlyStatus": {
-        "2027-0": {
-          "1796272161102": { "paid": false, "amount": 4000 },
-          "1796272182392": { "paid": false, "amount": 1500 },
-          "1796272204926": { "paid": false, "amount": 1000 },
-          "1796272225812": { "paid": false, "amount": 550 },
-          "1796272235625": { "paid": false, "amount": 550 },
-          "1796272258958": { "paid": false, "amount": 1000 },
-          "1796272291428": { "paid": false, "amount": 6000 },
-          "1796272302214": { "paid": false, "amount": 6000 }
-        },
-        "2027-1": {
-          "1796272161102": { "paid": false, "amount": 4000 },
-          "1796272182392": { "paid": false, "amount": 1500 },
-          "1796272204926": { "paid": false, "amount": 1000 },
-          "1796272225812": { "paid": false, "amount": 550 },
-          "1796272235625": { "paid": false, "amount": 550 },
-          "1796272258958": { "paid": false, "amount": 1000 },
-          "1796272291428": { "paid": false, "amount": 6000 },
-          "1796272302214": { "paid": false, "amount": 6000 }
-        },
-        "2027-2": {
-          "1796272161102": { "paid": false, "amount": 4000 },
-          "1796272182392": { "paid": false, "amount": 1500 },
-          "1796272204926": { "paid": false, "amount": 1000 },
-          "1796272225812": { "paid": false, "amount": 550 },
-          "1796272235625": { "paid": false, "amount": 550 },
-          "1796272258958": { "paid": false, "amount": 1000 },
-          "1796272291428": { "paid": false, "amount": 6000 },
-          "1796272302214": { "paid": false, "amount": 6000 }
-        },
-        "2027-3": {
-          "1796272161102": { "paid": false, "amount": 3000 },
-          "1796272182392": { "paid": false, "amount": 1500 },
-          "1796272204926": { "paid": false, "amount": 1000 },
-          "1796272225812": { "paid": false, "amount": 550 },
-          "1796272235625": { "paid": false, "amount": 550 },
-          "1796272258958": { "paid": false, "amount": 1000 },
-          "1796272291428": { "paid": false, "amount": 6000 },
-          "1796272302214": { "paid": false, "amount": 6000 }
-        },
-        "2027-4": {
-          "1796272161102": { "paid": false, "amount": 2000 },
-          "1796272182392": { "paid": false, "amount": 1500 },
-          "1796272204926": { "paid": false, "amount": 1000 },
-          "1796272225812": { "paid": false, "amount": 550 },
-          "1796272235625": { "paid": false, "amount": 550 },
-          "1796272258958": { "paid": false, "amount": 1000 },
-          "1796272291428": { "paid": false, "amount": 6000 },
-          "1796272302214": { "paid": false, "amount": 6000 }
-        },
-        "2027-5": {
-          "1796272161102": { "paid": false, "amount": 1000 },
-          "1796272182392": { "paid": false, "amount": 1500 },
-          "1796272204926": { "paid": false, "amount": 1000 },
-          "1796272225812": { "paid": false, "amount": 550 },
-          "1796272235625": { "paid": false, "amount": 550 },
-          "1796272258958": { "paid": false, "amount": 1000 },
-          "1796272291428": { "paid": false, "amount": 6000 },
-          "1796272302214": { "paid": false, "amount": 6000 }
-        },
-        "2027-6": {
-          "1796272161102": { "paid": false, "amount": 500 },
-          "1796272182392": { "paid": false, "amount": 1500 },
-          "1796272204926": { "paid": false, "amount": 1000 },
-          "1796272225812": { "paid": false, "amount": 550 },
-          "1796272235625": { "paid": false, "amount": 550 },
-          "1796272258958": { "paid": false, "amount": 1000 },
-          "1796272291428": { "paid": false, "amount": 6000 },
-          "1796272302214": { "paid": false, "amount": 6000 }
-        },
-        "2027-7": {
-          "1796272161102": { "paid": false, "amount": 500 },
-          "1796272182392": { "paid": false, "amount": 1500 },
-          "1796272204926": { "paid": false, "amount": 1000 },
-          "1796272225812": { "paid": false, "amount": 550 },
-          "1796272235625": { "paid": false, "amount": 550 },
-          "1796272258958": { "paid": false, "amount": 1000 },
-          "1796272291428": { "paid": false, "amount": 6000 },
-          "1796272302214": { "paid": false, "amount": 6000 }
-        },
-        "2027-8": {
-          "1796272161102": { "paid": false, "amount": 500 },
-          "1796272182392": { "paid": false, "amount": 1500 },
-          "1796272204926": { "paid": false, "amount": 1000 },
-          "1796272225812": { "paid": false, "amount": 550 },
-          "1796272235625": { "paid": false, "amount": 550 },
-          "1796272258958": { "paid": false, "amount": 1000 },
-          "1796272291428": { "paid": false, "amount": 6000 },
-          "1796272302214": { "paid": false, "amount": 6000 }
-        },
-        "2027-9": {
-          "1796272161102": { "paid": false, "amount": 1500 },
-          "1796272182392": { "paid": false, "amount": 1500 },
-          "1796272204926": { "paid": false, "amount": 1000 },
-          "1796272225812": { "paid": false, "amount": 550 },
-          "1796272235625": { "paid": false, "amount": 550 },
-          "1796272258958": { "paid": false, "amount": 1000 },
-          "1796272291428": { "paid": false, "amount": 6000 },
-          "1796272302214": { "paid": false, "amount": 6000 }
-        },
-        "2027-10": {
-          "1796272161102": { "paid": false, "amount": 2500 },
-          "1796272182392": { "paid": false, "amount": 1500 },
-          "1796272204926": { "paid": false, "amount": 1000 },
-          "1796272225812": { "paid": false, "amount": 550 },
-          "1796272235625": { "paid": false, "amount": 550 },
-          "1796272258958": { "paid": false, "amount": 1000 },
-          "1796272291428": { "paid": false, "amount": 6000 },
-          "1796272302214": { "paid": false, "amount": 6000 }
-        },
-        "2027-11": {
-          "1796272161102": { "paid": false, "amount": 4000 },
-          "1796272182392": { "paid": false, "amount": 1500 },
-          "1796272204926": { "paid": false, "amount": 1000 },
-          "1796272225812": { "paid": false, "amount": 550 },
-          "1796272235625": { "paid": false, "amount": 550 },
-          "1796272258958": { "paid": false, "amount": 1000 },
-          "1796272291428": { "paid": false, "amount": 6000 },
-          "1796272302214": { "paid": false, "amount": 6000 }
-        },
-        "2026-11": {
-          "1796272161102": { "paid": false, "amount": 4000 },
-          "1796272182392": { "paid": false, "amount": 1500 },
-          "1796272204926": { "paid": false, "amount": 1000 },
-          "1796272225812": { "paid": false, "amount": 550 },
-          "1796272235625": { "paid": false, "amount": 550 },
-          "1796272258958": { "paid": false, "amount": 1000 },
-          "1796272291428": { "paid": false, "amount": 6000 },
-          "1796272302214": { "paid": false, "amount": 6000 }
-        },
-        "2026-10": {
-          "1796272161102": { "paid": false, "amount": 4000 },
-          "1796272182392": { "paid": false, "amount": 1500 },
-          "1796272204926": { "paid": false, "amount": 1000 },
-          "1796272225812": { "paid": false, "amount": 550 },
-          "1796272235625": { "paid": false, "amount": 550 },
-          "1796272258958": { "paid": false, "amount": 1000 },
-          "1796272291428": { "paid": false, "amount": 6000 },
-          "1796272302214": { "paid": false, "amount": 6000 }
-        }
+      {
+        "desc": "",
+        "amount": ""
       },
-      "otherPayments": [
-        {
-          "id": 1796272395333,
-          "title": "Ahmet Kredi",
-          "amount": 3750,
-          "totalMonths": 2,
-          "startYear": 2027,
-          "startMonth": 0
-        },
-        {
-          "id": 1796272529109,
-          "title": "Televizyon Hadi",
-          "amount": 2566.58,
-          "totalMonths": 10,
-          "startYear": 2027,
-          "startMonth": 0
-        },
-        {
-          "id": 1796272552933,
-          "title": "Kurutma Hadi",
-          "amount": 1771.66,
-          "totalMonths": 12,
-          "startYear": 2027,
-          "startMonth": 0
-        },
-        {
-          "id": 1796273236398,
-          "title": "Ayak Albaraka",
-          "amount": 7000,
-          "totalMonths": 5,
-          "startYear": 2027,
-          "startMonth": 0
-        }
-      ]
-    };
+      {
+        "desc": "",
+        "amount": ""
+      },
+      {
+        "desc": "",
+        "amount": ""
+      },
+      {
+        "desc": "",
+        "amount": ""
+      },
+      {
+        "desc": "",
+        "amount": ""
+      },
+      {
+        "desc": "",
+        "amount": ""
+      },
+      {
+        "desc": "",
+        "amount": ""
+      },
+      {
+        "desc": "",
+        "amount": ""
+      },
+      {
+        "desc": "",
+        "amount": ""
+      }
+    ]
+  },
+  "bills": [
+    {
+      "id": 1796272161102,
+      "title": "Doğalgaz",
+      "defaultAmount": 4000
+    },
+    {
+      "id": 1796272182392,
+      "title": "Elektrik",
+      "defaultAmount": 1500
+    },
+    {
+      "id": 1796272204926,
+      "title": "İnternet",
+      "defaultAmount": 1000
+    },
+    {
+      "id": 1796272225812,
+      "title": "Sevgi Telefon",
+      "defaultAmount": 550
+    },
+    {
+      "id": 1796272235625,
+      "title": "Metin Telefon",
+      "defaultAmount": 550
+    },
+    {
+      "id": 1796272258958,
+      "title": "Su Faturası",
+      "defaultAmount": 1000
+    },
+    {
+      "id": 1796272291428,
+      "title": "Benzin",
+      "defaultAmount": 6000
+    },
+    {
+      "id": 1796272302214,
+      "title": "Pazar",
+      "defaultAmount": 6000
+    }
+  ],
+  "billMonthlyStatus": {
+    "2027-0": {
+      "1796272161102": {
+        "paid": false,
+        "amount": 4000
+      },
+      "1796272182392": {
+        "paid": false,
+        "amount": 1500
+      },
+      "1796272204926": {
+        "paid": false,
+        "amount": 1000
+      },
+      "1796272225812": {
+        "paid": false,
+        "amount": 550
+      },
+      "1796272235625": {
+        "paid": false,
+        "amount": 550
+      },
+      "1796272258958": {
+        "paid": false,
+        "amount": 1000
+      },
+      "1796272291428": {
+        "paid": false,
+        "amount": 6000
+      },
+      "1796272302214": {
+        "paid": false,
+        "amount": 6000
+      }
+    },
+    "2027-1": {
+      "1796272161102": {
+        "paid": false,
+        "amount": 4000
+      },
+      "1796272182392": {
+        "paid": false,
+        "amount": 1500
+      },
+      "1796272204926": {
+        "paid": false,
+        "amount": 1000
+      },
+      "1796272225812": {
+        "paid": false,
+        "amount": 550
+      },
+      "1796272235625": {
+        "paid": false,
+        "amount": 550
+      },
+      "1796272258958": {
+        "paid": false,
+        "amount": 1000
+      },
+      "1796272291428": {
+        "paid": false,
+        "amount": 6000
+      },
+      "1796272302214": {
+        "paid": false,
+        "amount": 6000
+      }
+    },
+    "2027-2": {
+      "1796272161102": {
+        "paid": false,
+        "amount": 4000
+      },
+      "1796272182392": {
+        "paid": false,
+        "amount": 1500
+      },
+      "1796272204926": {
+        "paid": false,
+        "amount": 1000
+      },
+      "1796272225812": {
+        "paid": false,
+        "amount": 550
+      },
+      "1796272235625": {
+        "paid": false,
+        "amount": 550
+      },
+      "1796272258958": {
+        "paid": false,
+        "amount": 1000
+      },
+      "1796272291428": {
+        "paid": false,
+        "amount": 6000
+      },
+      "1796272302214": {
+        "paid": false,
+        "amount": 6000
+      }
+    },
+    "2027-3": {
+      "1796272161102": {
+        "paid": false,
+        "amount": 3000
+      },
+      "1796272182392": {
+        "paid": false,
+        "amount": 1500
+      },
+      "1796272204926": {
+        "paid": false,
+        "amount": 1000
+      },
+      "1796272225812": {
+        "paid": false,
+        "amount": 550
+      },
+      "1796272235625": {
+        "paid": false,
+        "amount": 550
+      },
+      "1796272258958": {
+        "paid": false,
+        "amount": 1000
+      },
+      "1796272291428": {
+        "paid": false,
+        "amount": 6000
+      },
+      "1796272302214": {
+        "paid": false,
+        "amount": 6000
+      }
+    },
+    "2027-4": {
+      "1796272161102": {
+        "paid": false,
+        "amount": 2000
+      },
+      "1796272182392": {
+        "paid": false,
+        "amount": 1500
+      },
+      "1796272204926": {
+        "paid": false,
+        "amount": 1000
+      },
+      "1796272225812": {
+        "paid": false,
+        "amount": 550
+      },
+      "1796272235625": {
+        "paid": false,
+        "amount": 550
+      },
+      "1796272258958": {
+        "paid": false,
+        "amount": 1000
+      },
+      "1796272291428": {
+        "paid": false,
+        "amount": 6000
+      },
+      "1796272302214": {
+        "paid": false,
+        "amount": 6000
+      }
+    },
+    "2027-5": {
+      "1796272161102": {
+        "paid": false,
+        "amount": 1000
+      },
+      "1796272182392": {
+        "paid": false,
+        "amount": 1500
+      },
+      "1796272204926": {
+        "paid": false,
+        "amount": 1000
+      },
+      "1796272225812": {
+        "paid": false,
+        "amount": 550
+      },
+      "1796272235625": {
+        "paid": false,
+        "amount": 550
+      },
+      "1796272258958": {
+        "paid": false,
+        "amount": 1000
+      },
+      "1796272291428": {
+        "paid": false,
+        "amount": 6000
+      },
+      "1796272302214": {
+        "paid": false,
+        "amount": 6000
+      }
+    },
+    "2027-6": {
+      "1796272161102": {
+        "paid": false,
+        "amount": 500
+      },
+      "1796272182392": {
+        "paid": false,
+        "amount": 1500
+      },
+      "1796272204926": {
+        "paid": false,
+        "amount": 1000
+      },
+      "1796272225812": {
+        "paid": false,
+        "amount": 550
+      },
+      "1796272235625": {
+        "paid": false,
+        "amount": 550
+      },
+      "1796272258958": {
+        "paid": false,
+        "amount": 1000
+      },
+      "1796272291428": {
+        "paid": false,
+        "amount": 6000
+      },
+      "1796272302214": {
+        "paid": false,
+        "amount": 6000
+      }
+    },
+    "2027-7": {
+      "1796272161102": {
+        "paid": false,
+        "amount": 500
+      },
+      "1796272182392": {
+        "paid": false,
+        "amount": 1500
+      },
+      "1796272204926": {
+        "paid": false,
+        "amount": 1000
+      },
+      "1796272225812": {
+        "paid": false,
+        "amount": 550
+      },
+      "1796272235625": {
+        "paid": false,
+        "amount": 550
+      },
+      "1796272258958": {
+        "paid": false,
+        "amount": 1000
+      },
+      "1796272291428": {
+        "paid": false,
+        "amount": 6000
+      },
+      "1796272302214": {
+        "paid": false,
+        "amount": 6000
+      }
+    },
+    "2027-8": {
+      "1796272161102": {
+        "paid": false,
+        "amount": 500
+      },
+      "1796272182392": {
+        "paid": false,
+        "amount": 1500
+      },
+      "1796272204926": {
+        "paid": false,
+        "amount": 1000
+      },
+      "1796272225812": {
+        "paid": false,
+        "amount": 550
+      },
+      "1796272235625": {
+        "paid": false,
+        "amount": 550
+      },
+      "1796272258958": {
+        "paid": false,
+        "amount": 1000
+      },
+      "1796272291428": {
+        "paid": false,
+        "amount": 6000
+      },
+      "1796272302214": {
+        "paid": false,
+        "amount": 6000
+      }
+    },
+    "2027-9": {
+      "1796272161102": {
+        "paid": false,
+        "amount": 1500
+      },
+      "1796272182392": {
+        "paid": false,
+        "amount": 1500
+      },
+      "1796272204926": {
+        "paid": false,
+        "amount": 1000
+      },
+      "1796272225812": {
+        "paid": false,
+        "amount": 550
+      },
+      "1796272235625": {
+        "paid": false,
+        "amount": 550
+      },
+      "1796272258958": {
+        "paid": false,
+        "amount": 1000
+      },
+      "1796272291428": {
+        "paid": false,
+        "amount": 6000
+      },
+      "1796272302214": {
+        "paid": false,
+        "amount": 6000
+      }
+    },
+    "2027-10": {
+      "1796272161102": {
+        "paid": false,
+        "amount": 2500
+      },
+      "1796272182392": {
+        "paid": false,
+        "amount": 1500
+      },
+      "1796272204926": {
+        "paid": false,
+        "amount": 1000
+      },
+      "1796272225812": {
+        "paid": false,
+        "amount": 550
+      },
+      "1796272235625": {
+        "paid": false,
+        "amount": 550
+      },
+      "1796272258958": {
+        "paid": false,
+        "amount": 1000
+      },
+      "1796272291428": {
+        "paid": false,
+        "amount": 6000
+      },
+      "1796272302214": {
+        "paid": false,
+        "amount": 6000
+      }
+    },
+    "2027-11": {
+      "1796272161102": {
+        "paid": false,
+        "amount": 4000
+      },
+      "1796272182392": {
+        "paid": false,
+        "amount": 1500
+      },
+      "1796272204926": {
+        "paid": false,
+        "amount": 1000
+      },
+      "1796272225812": {
+        "paid": false,
+        "amount": 550
+      },
+      "1796272235625": {
+        "paid": false,
+        "amount": 550
+      },
+      "1796272258958": {
+        "paid": false,
+        "amount": 1000
+      },
+      "1796272291428": {
+        "paid": false,
+        "amount": 6000
+      },
+      "1796272302214": {
+        "paid": false,
+        "amount": 6000
+      }
+    },
+    "2026-11": {
+      "1796272161102": {
+        "paid": false,
+        "amount": 4000
+      },
+      "1796272182392": {
+        "paid": false,
+        "amount": 1500
+      },
+      "1796272204926": {
+        "paid": false,
+        "amount": 1000
+      },
+      "1796272225812": {
+        "paid": false,
+        "amount": 550
+      },
+      "1796272235625": {
+        "paid": false,
+        "amount": 550
+      },
+      "1796272258958": {
+        "paid": false,
+        "amount": 1000
+      },
+      "1796272291428": {
+        "paid": false,
+        "amount": 6000
+      },
+      "1796272302214": {
+        "paid": false,
+        "amount": 6000
+      }
+    },
+    "2026-10": {
+      "1796272161102": {
+        "paid": false,
+        "amount": 4000
+      },
+      "1796272182392": {
+        "paid": false,
+        "amount": 1500
+      },
+      "1796272204926": {
+        "paid": false,
+        "amount": 1000
+      },
+      "1796272225812": {
+        "paid": false,
+        "amount": 550
+      },
+      "1796272235625": {
+        "paid": false,
+        "amount": 550
+      },
+      "1796272258958": {
+        "paid": false,
+        "amount": 1000
+      },
+      "1796272291428": {
+        "paid": false,
+        "amount": 6000
+      },
+      "1796272302214": {
+        "paid": false,
+        "amount": 6000
+      }
+    }
+  },
+  "otherPayments": [
+    {
+      "id": 1796272395333,
+      "title": "Ahmet Kredi",
+      "amount": 3750,
+      "totalMonths": 2,
+      "startYear": 2027,
+      "startMonth": 0
+    },
+    {
+      "id": 1796272529109,
+      "title": "Televizyon Hadi",
+      "amount": 2566.58,
+      "totalMonths": 10,
+      "startYear": 2027,
+      "startMonth": 0
+    },
+    {
+      "id": 1796272552933,
+      "title": "Kurutma Hadi",
+      "amount": 1771.66,
+      "totalMonths": 12,
+      "startYear": 2027,
+      "startMonth": 0
+    },
+    {
+      "id": 1796273236398,
+      "title": "Ayak Albaraka",
+      "amount": 7000,
+      "totalMonths": 5,
+      "startYear": 2027,
+      "startMonth": 0
+    }
+  ]
+};
 
     const BASE_HTML_TEMPLATE = (() => {
       try {
@@ -3210,6 +3679,14 @@ window.print = function() { AndroidAPI.printPage(); };
         return '';
       }
     })();
+
+    function clearFocusedButton() {
+      try {
+        if (document.activeElement && typeof document.activeElement.blur === 'function') {
+          document.activeElement.blur();
+        }
+      } catch (_) {}
+    }
 
     function extractDataSnapshotForCode() {
       return {
@@ -4409,6 +4886,33 @@ window.print = function() { AndroidAPI.printPage(); };
       return (targetY - startY) * 12 + (targetM - startM);
     }
 
+    /* TAKSİT SIRALAMA VE SON TAKSİT YARDIMCILARI */
+    function sortInstallmentsAsc(list, origIndexMap) {
+      return list.sort((a, b) => {
+        const remA = typeof a.remainingMonths === 'number' ? a.remainingMonths : Number.MAX_SAFE_INTEGER;
+        const remB = typeof b.remainingMonths === 'number' ? b.remainingMonths : Number.MAX_SAFE_INTEGER;
+        if (remA !== remB) return remA - remB;
+
+        const totA = typeof a.totalMonths === 'number' ? a.totalMonths : Number.MAX_SAFE_INTEGER;
+        const totB = typeof b.totalMonths === 'number' ? b.totalMonths : Number.MAX_SAFE_INTEGER;
+        if (totA !== totB) return totA - totB;
+
+        const idxA = origIndexMap.get(a.id) ?? 0;
+        const idxB = origIndexMap.get(b.id) ?? 0;
+        return idxA - idxB;
+      });
+    }
+
+    function isLastInstallmentItem(item) {
+      return Boolean(
+        item &&
+        typeof item.totalMonths === 'number' &&
+        item.totalMonths > 0 &&
+        typeof item.currentStep === 'number' &&
+        item.currentStep === item.totalMonths
+      );
+    }
+
     function formatMoney(num) {
       const val = Number(num) || 0;
       return val.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₺';
@@ -4513,8 +5017,14 @@ window.print = function() { AndroidAPI.printPage(); };
     }
 
     function deletePersonInstallment(colorKey, id) {
+      const listKey = colorKey === 'red' ? 'redInstallments' : 'blueInstallments';
+      const target = (state[listKey] || []).find(x => x.id === id);
+      const label = target ? `"${target.title}" taksitini` : 'Bu taksiti';
+      const confirmed = confirm(`${label} silmek istiyor musunuz?`);
+      clearFocusedButton();
+      if (!confirmed) return;
+
       runMutatingAction(() => {
-        const listKey = colorKey === 'red' ? 'redInstallments' : 'blueInstallments';
         state[listKey] = state[listKey].filter(x => x.id !== id);
         saveState();
       });
@@ -4523,14 +5033,21 @@ window.print = function() { AndroidAPI.printPage(); };
 
     function getActivePersonInstallments(colorKey) {
       const listKey = colorKey === 'red' ? 'redInstallments' : 'blueInstallments';
+      const rawList = state[listKey] || [];
+      const origIndexMap = new Map();
       const list = [];
-      (state[listKey] || []).forEach(inst => {
+
+      rawList.forEach((inst, idx) => {
+        origIndexMap.set(inst.id, idx);
         const diff = getMonthDiff(inst.startYear, inst.startMonth, currentYear, currentMonthIdx);
         if (diff >= 0 && diff < inst.totalMonths) {
-          list.push({ ...inst, currentStep: diff + 1 });
+          const currentStep = diff + 1;
+          const remainingMonths = inst.totalMonths - currentStep + 1;
+          list.push({ ...inst, currentStep, remainingMonths });
         }
       });
-      return list;
+
+      return sortInstallmentsAsc(list, origIndexMap);
     }
 
     function changeMonth(delta) {
@@ -4585,6 +5102,12 @@ window.print = function() { AndroidAPI.printPage(); };
     }
 
     function deleteIncome(id) {
+      const target = state.incomes.find(i => i.id === id);
+      const label = target ? `"${target.title}" gelirini` : 'Bu geliri';
+      const confirmed = confirm(`${label} silmek istiyor musunuz?`);
+      clearFocusedButton();
+      if (!confirmed) return;
+
       runMutatingAction(() => {
         state.incomes = state.incomes.filter(i => i.id !== id);
         saveState();
@@ -4630,6 +5153,12 @@ window.print = function() { AndroidAPI.printPage(); };
     }
 
     function deleteCardInstallment(id) {
+      const target = state.cardInstallments.find(x => x.id === id);
+      const label = target ? `"${target.title}" kart taksitini` : 'Bu kredi kartı taksitini';
+      const confirmed = confirm(`${label} silmek istiyor musunuz?`);
+      clearFocusedButton();
+      if (!confirmed) return;
+
       runMutatingAction(() => {
         state.cardInstallments = state.cardInstallments.filter(x => x.id !== id);
         saveState();
@@ -4638,14 +5167,18 @@ window.print = function() { AndroidAPI.printPage(); };
     }
 
     function getActiveCardInstallments() {
+      const origIndexMap = new Map();
       const list = [];
-      state.cardInstallments.forEach(inst => {
+      state.cardInstallments.forEach((inst, idx) => {
+        origIndexMap.set(inst.id, idx);
         const diff = getMonthDiff(inst.startYear, inst.startMonth, currentYear, currentMonthIdx);
         if (diff >= 0 && diff < inst.totalMonths) {
-          list.push({ ...inst, currentStep: diff + 1 });
+          const currentStep = diff + 1;
+          const remainingMonths = inst.totalMonths - currentStep + 1;
+          list.push({ ...inst, currentStep, remainingMonths });
         }
       });
-      return list;
+      return sortInstallmentsAsc(list, origIndexMap);
     }
 
     function isDailyRowFilled(row) {
@@ -4846,13 +5379,23 @@ window.print = function() { AndroidAPI.printPage(); };
     }
 
     function clearDailyRow(index) {
+      const rows = ensureDailyRows();
+      const row = rows[index];
+      const hadData = isDailyRowFilled(row);
+      if (hadData) {
+        const label = String(row.desc || '').trim() ? `"${String(row.desc).trim()}" harcamasını` : `${index + 1}. satırdaki harcamayı`;
+        const confirmed = confirm(`${label} silmek istiyor musunuz?`);
+        clearFocusedButton();
+        if (!confirmed) return;
+      } else {
+        clearFocusedButton();
+      }
+
       activeFieldEditSnapshot = null;
       runMutatingAction(() => {
-        const rows = ensureDailyRows();
-        if (!rows[index]) return false;
-        const hadData = isDailyRowFilled(rows[index]);
-        if (!hadData) return false;
-        rows[index] = { desc: '', amount: '' };
+        const currentRows = ensureDailyRows();
+        if (!currentRows[index] || !isDailyRowFilled(currentRows[index])) return false;
+        currentRows[index] = { desc: '', amount: '' };
         saveState();
       });
       renderAll();
@@ -4892,7 +5435,11 @@ window.print = function() { AndroidAPI.printPage(); };
     }
 
     function deleteBill(id) {
-      if (!confirm('Bu faturayı tüm aylardan silmek istiyor musunuz?')) return;
+      const target = state.bills.find(b => b.id === id);
+      const label = target ? `"${target.title}" faturasını` : 'Bu faturayı';
+      const confirmed = confirm(`${label} tüm aylardan silmek istiyor musunuz?`);
+      clearFocusedButton();
+      if (!confirmed) return;
       runMutatingAction(() => {
         state.bills = state.bills.filter(b => b.id !== id);
         saveState();
@@ -4966,6 +5513,12 @@ window.print = function() { AndroidAPI.printPage(); };
     }
 
     function deleteOtherPayment(id) {
+      const target = state.otherPayments.find(o => o.id === id);
+      const label = target ? `"${target.title}" ödemesini` : 'Bu ödemeyi';
+      const confirmed = confirm(`${label} silmek istiyor musunuz?`);
+      clearFocusedButton();
+      if (!confirmed) return;
+
       runMutatingAction(() => {
         state.otherPayments = state.otherPayments.filter(o => o.id !== id);
         saveState();
@@ -4974,16 +5527,22 @@ window.print = function() { AndroidAPI.printPage(); };
     }
 
     function getActiveOtherPayments() {
+      const origIndexMap = new Map();
       const list = [];
-      state.otherPayments.forEach(item => {
+      state.otherPayments.forEach((item, idx) => {
+        origIndexMap.set(item.id, idx);
         const diff = getMonthDiff(item.startYear, item.startMonth, currentYear, currentMonthIdx);
         if (item.totalMonths === 0) {
-          if (diff >= 0) list.push({ ...item, currentStep: null });
+          if (diff >= 0) {
+            list.push({ ...item, currentStep: null, remainingMonths: Number.MAX_SAFE_INTEGER });
+          }
         } else if (diff >= 0 && diff < item.totalMonths) {
-          list.push({ ...item, currentStep: diff + 1 });
+          const currentStep = diff + 1;
+          const remainingMonths = item.totalMonths - currentStep + 1;
+          list.push({ ...item, currentStep, remainingMonths });
         }
       });
-      return list;
+      return sortInstallmentsAsc(list, origIndexMap);
     }
 
     function updateTotalsOnly() {
@@ -5111,21 +5670,25 @@ window.print = function() { AndroidAPI.printPage(); };
       const badgeClass = colorKey === 'red' ? 'badge-red' : 'badge-blue';
       const amountColor = colorKey === 'red' ? '#dc2626' : '#2563eb';
 
-      el.innerHTML = list.map(inst => `
-        <div class="list-item ${itemClass}">
-          <div class="item-info">
-            <div class="item-title">
-              <span class="${badgeClass}">${inst.currentStep}/${inst.totalMonths} Taksit</span>
-              ${escapeHtml(inst.title)}
+      el.innerHTML = list.map(inst => {
+        const isLast = isLastInstallmentItem(inst);
+        return `
+          <div class="list-item ${itemClass} ${isLast ? 'last-installment-row' : ''}">
+            <div class="item-info">
+              <div class="item-title">
+                ${isLast ? `<span class="badge-last-inst">SON TAKSİT</span>` : ''}
+                <span class="${badgeClass}">${inst.currentStep}/${inst.totalMonths} Taksit</span>
+                ${escapeHtml(inst.title)}
+              </div>
+              <div class="item-meta">${escapeHtml(inst.debtType || 'Taksit')} • Toplam: ${formatMoney(inst.amount * inst.totalMonths)}</div>
             </div>
-            <div class="item-meta">${escapeHtml(inst.debtType || 'Taksit')} • Toplam: ${formatMoney(inst.amount * inst.totalMonths)}</div>
+            <div class="item-right">
+              <span class="item-amount" style="color:${amountColor};">${formatMoney(inst.amount)}</span>
+              <button type="button" class="btn-icon del" onclick="deletePersonInstallment('${colorKey}', ${inst.id})">✕</button>
+            </div>
           </div>
-          <div class="item-right">
-            <span class="item-amount" style="color:${amountColor};">${formatMoney(inst.amount)}</span>
-            <button type="button" class="btn-icon del" onclick="deletePersonInstallment('${colorKey}', ${inst.id})">✕</button>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function renderAll() {
@@ -5195,52 +5758,55 @@ window.print = function() { AndroidAPI.printPage(); };
       if (activeInst.length === 0) {
         ccInstEl.innerHTML = `<div class="empty-msg">Bu ay aktif kredi kartı taksiti yok.</div>`;
       } else {
-        ccInstEl.innerHTML = activeInst.map(inst => `
-          <div class="list-item installment-highlight">
-            <div class="item-info">
-              <div class="item-title">
-                <span class="badge-inst">${inst.currentStep}/${inst.totalMonths} Taksit</span>
-                ${escapeHtml(inst.title)}
+        ccInstEl.innerHTML = activeInst.map(inst => {
+          const isLast = isLastInstallmentItem(inst);
+          return `
+            <div class="list-item installment-highlight ${isLast ? 'last-installment-row' : ''}">
+              <div class="item-info">
+                <div class="item-title">
+                  ${isLast ? `<span class="badge-last-inst">SON TAKSİT</span>` : ''}
+                  <span class="badge-inst">${inst.currentStep}/${inst.totalMonths} Taksit</span>
+                  ${escapeHtml(inst.title)}
+                </div>
+                <div class="item-meta">Toplam: ${formatMoney(inst.amount * inst.totalMonths)}</div>
               </div>
-              <div class="item-meta">Toplam: ${formatMoney(inst.amount * inst.totalMonths)}</div>
+              <div class="item-right">
+                <span class="item-amount text-amber">${formatMoney(inst.amount)}</span>
+                <button type="button" class="btn-icon del" onclick="deleteCardInstallment(${inst.id})">✕</button>
+              </div>
             </div>
-            <div class="item-right">
-              <span class="item-amount text-amber">${formatMoney(inst.amount)}</span>
-              <button type="button" class="btn-icon del" onclick="deleteCardInstallment(${inst.id})">✕</button>
-            </div>
-          </div>
-        `).join('');
+          `;
+        }).join('');
       }
 
       const incEl = document.getElementById('incomeList');
-      const activeIncomes = getActiveIncomes();
+      const activeInc = getActiveIncomes();
       const accountMoney = getAccountBalance();
-      const accountItemHtml = accountMoney > 0 ? `
-        <div class="list-item" style="border-left: 4px solid var(--primary);">
-          <div class="item-info">
-            <div class="item-title">
-              <span class="badge-std">Hesapta</span>
-              Hesabımdaki Para
-            </div>
-            <div class="item-meta">${MONTHS_TR[currentMonthIdx]} ayı toplam gelirine dahil</div>
-          </div>
-          <div class="item-right">
-            <span class="item-amount text-green">${formatMoney(accountMoney)}</span>
-          </div>
-        </div>
-      ` : '';
+      let incHtml = '';
 
-      if (activeIncomes.length === 0 && accountMoney <= 0) {
-        incEl.innerHTML = `<div class="empty-msg">Bu ay için kayıtlı gelir bulunmuyor.</div>`;
-      } else {
-        incEl.innerHTML = accountItemHtml + activeIncomes.map(inc => `
+      if (accountMoney > 0) {
+        incHtml += `
+          <div class="list-item">
+            <div class="item-info">
+              <div class="item-title"><span class="badge-std">Hesap</span>Hesabımdaki Para</div>
+              <div class="item-meta">${MONTHS_TR[currentMonthIdx]} ${currentYear} mevcut bakiye</div>
+            </div>
+            <div class="item-right">
+              <span class="item-amount text-green">${formatMoney(accountMoney)}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      if (activeInc.length > 0) {
+        incHtml += activeInc.map(inc => `
           <div class="list-item">
             <div class="item-info">
               <div class="item-title">
-                <span class="badge-std">${inc.type === 'standard' ? 'Standart' : 'Tek Sefer'}</span>
+                <span class="${inc.type === 'standard' ? 'badge-std' : 'badge-inst'}">${inc.type === 'standard' ? 'Her Ay' : 'Tek Sefer'}</span>
                 ${escapeHtml(inc.title)}
               </div>
-              <div class="item-meta">${inc.type === 'standard' ? 'Her ay otomatik eklenir' : 'Sadece bu aya özel'}</div>
+              <div class="item-meta">${inc.type === 'standard' ? 'Otomatik aylık gelir' : 'Sadece bu aya özel'}</div>
             </div>
             <div class="item-right">
               <span class="item-amount text-green">${formatMoney(inc.amount)}</span>
@@ -5250,9 +5816,11 @@ window.print = function() { AndroidAPI.printPage(); };
         `).join('');
       }
 
+      incEl.innerHTML = incHtml || `<div class="empty-msg">Bu ay için gelir girişi yapılmamış.</div>`;
+
       const billEl = document.getElementById('billList');
       if (state.bills.length === 0) {
-        billEl.innerHTML = `<div class="empty-msg">Henüz fatura eklemediniz.</div>`;
+        billEl.innerHTML = `<div class="empty-msg">Henüz fatura eklenmemiş.</div>`;
       } else {
         billEl.innerHTML = state.bills.map(b => {
           const d = getBillMonthData(b);
@@ -5260,11 +5828,10 @@ window.print = function() { AndroidAPI.printPage(); };
             <div class="list-item ${d.paid ? 'paid' : ''}">
               <div class="item-info">
                 <div class="item-title">${escapeHtml(b.title)}</div>
-                <div class="item-meta">${d.paid ? '✅ Ödendi' : '⏳ Ödeme bekliyor'}</div>
+                <div class="item-meta">${d.paid ? '✅ Ödendi' : '⏳ Ödenmedi'} • Tutara dokunup değiştirebilirsiniz</div>
               </div>
               <div class="item-right">
-                <span class="item-amount text-blue" style="cursor:pointer; text-decoration:underline;"
-                      onclick="editBillAmount(${b.id})" title="Tutarı Düzenle">${formatMoney(d.amount)}</span>
+                <span class="item-amount text-blue" style="cursor:pointer; text-decoration:underline;" onclick="editBillAmount(${b.id})">${formatMoney(d.amount)}</span>
                 <button type="button" class="btn-icon check ${d.paid ? 'active' : ''}" onclick="toggleBillPaid(${b.id})">✓</button>
                 <button type="button" class="btn-icon del" onclick="deleteBill(${b.id})">✕</button>
               </div>
@@ -5276,37 +5843,34 @@ window.print = function() { AndroidAPI.printPage(); };
       const othEl = document.getElementById('otherList');
       const activeOther = getActiveOtherPayments();
       if (activeOther.length === 0) {
-        othEl.innerHTML = `<div class="empty-msg">Bu ay için kart dışı ödeme yok.</div>`;
+        othEl.innerHTML = `<div class="empty-msg">Bu ay kart dışı başka ödeme bulunmuyor.</div>`;
       } else {
-        othEl.innerHTML = activeOther.map(o => `
-          <div class="list-item">
-            <div class="item-info">
-              <div class="item-title">
-                ${o.totalMonths > 0
-                  ? `<span class="badge-inst">${o.currentStep}/${o.totalMonths} Ay</span>`
-                  : `<span class="badge-std">Her Ay</span>`}
-                ${escapeHtml(o.title)}
+        othEl.innerHTML = activeOther.map(o => {
+          const isInst = o.totalMonths > 0;
+          const isLast = isInst && isLastInstallmentItem(o);
+          const badge = isInst
+            ? `<span class="badge-inst">${o.currentStep}/${o.totalMonths} Ay</span>`
+            : `<span class="badge-std">Sürekli</span>`;
+          return `
+            <div class="list-item ${isLast ? 'last-installment-row' : ''}">
+              <div class="item-info">
+                <div class="item-title">
+                  ${isLast ? `<span class="badge-last-inst">SON TAKSİT</span>` : ''}
+                  ${badge}${escapeHtml(o.title)}
+                </div>
+                <div class="item-meta">${isInst ? `Toplam: ${formatMoney(o.amount * o.totalMonths)}` : 'Her ay tekrarlayan ödeme'}</div>
               </div>
-              <div class="item-meta">${o.totalMonths > 0 ? 'Taksitli / Süreli ödeme' : 'Düzenli aylık ödeme'}</div>
+              <div class="item-right">
+                <span class="item-amount text-red">${formatMoney(o.amount)}</span>
+                <button type="button" class="btn-icon del" onclick="deleteOtherPayment(${o.id})">✕</button>
+              </div>
             </div>
-            <div class="item-right">
-              <span class="item-amount text-red">${formatMoney(o.amount)}</span>
-              <button type="button" class="btn-icon del" onclick="deleteOtherPayment(${o.id})">✕</button>
-            </div>
-          </div>
-        `).join('');
+          `;
+        }).join('');
       }
 
-      renderPersonInstallments('red', 'redInstallmentList', 'Bu ay için kayıtlı kredi veya kart taksiti bulunmuyor.');
-      renderPersonInstallments('blue', 'blueInstallmentList', 'Bu ay için kayıtlı kredi veya kart taksiti bulunmuyor.');
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/"/g, '&quot;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
+      renderPersonInstallments('red', 'redInstallmentList', `Bu ay ${escapeHtml(state.customTabNames.red || 'Abim')} için aktif taksit yok.`);
+      renderPersonInstallments('blue', 'blueInstallmentList', `Bu ay ${escapeHtml(state.customTabNames.blue || 'Babam')} için aktif taksit yok.`);
     }
 
     function openDataModal() {
@@ -5318,12 +5882,12 @@ window.print = function() { AndroidAPI.printPage(); };
     }
 
     function exportBackup() {
-      const dataStr = JSON.stringify(state, null, 2);
-      const blob = new Blob([dataStr], { type: 'application/json' });
+      syncBundledBackupCode();
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'cebim_yedek_2027.json';
+      a.download = `cebim-yedek-${getTodayDateKey()}.json`;
       a.click();
       URL.revokeObjectURL(url);
     }
@@ -5331,21 +5895,21 @@ window.print = function() { AndroidAPI.printPage(); };
     function importBackup(event) {
       const file = event.target.files[0];
       if (!file) return;
-      activeFieldEditSnapshot = null;
       const reader = new FileReader();
       reader.onload = function(e) {
         try {
           const imported = JSON.parse(e.target.result);
-          runMutatingAction(() => {
-            const prevMode = state.colorMode;
-            state = { ...state, ...imported, colorMode: imported.colorMode || prevMode || 'auto' };
-            normalizeState();
-            applyColorMode();
-            saveState();
-          });
-          renderAll();
-          closeDataModal();
-          alert('Yedek başarıyla yüklendi!');
+          if (imported && typeof imported === 'object') {
+            runMutatingAction(() => {
+              state = { ...state, ...imported };
+              normalizeState();
+              applyColorMode();
+              saveState();
+            });
+            renderAll();
+            closeDataModal();
+            alert('Yedek başarıyla geri yüklendi!');
+          }
         } catch (err) {
           alert('Geçersiz yedek dosyası.');
         }
@@ -5354,222 +5918,143 @@ window.print = function() { AndroidAPI.printPage(); };
     }
 
     function resetAllData() {
-      if (!confirm('Tüm kayıtlı veriler silinip sıfırdan tertemiz bir sayfa açılacak. Emin misiniz?')) return;
-      activeFieldEditSnapshot = null;
-      runMutatingAction(() => {
-        state = {
-          colorMode: state.colorMode || 'auto',
-          lastLocalSaveAt: new Date().toISOString(),
-          lastDriveBackupAt: state.lastDriveBackupAt || '',
-          customTabNames: { red: 'Abim', blue: 'Babam' },
-          personMonthlyPaid: {},
-          redInstallments: [],
-          blueInstallments: [],
-          accountBalance: {},
-          incomes: [],
-          cardInstallments: [],
-          cardDaily: {},
-          bills: [],
-          billMonthlyStatus: {},
-          otherPayments: []
-        };
-        saveState();
-      });
-      renderAll();
-      closeDataModal();
+      if (confirm('Tüm gelir, gider, fatura, taksit ve ayar verileri silinecek. Emin misiniz?')) {
+        runMutatingAction(() => {
+          state = {
+            colorMode: state.colorMode || 'auto',
+            lastLocalSaveAt: new Date().toISOString(),
+            lastDriveBackupAt: '',
+            customTabNames: { red: 'Abim', blue: 'Babam' },
+            personMonthlyPaid: {},
+            redInstallments: [],
+            blueInstallments: [],
+            accountBalance: {},
+            incomes: [],
+            cardInstallments: [],
+            cardDaily: {},
+            bills: [],
+            billMonthlyStatus: {},
+            otherPayments: []
+          };
+          saveState();
+        });
+        renderAll();
+        closeDataModal();
+      }
     }
 
-    /* MASAÜSTÜ PARA SAÇAN YEŞİL KALIN PUNTOLU ÇÖP ADAM SAHNESİ */
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
     (function initMoneyStickmanRunner() {
       const stage = document.getElementById('moneyStickmanStage');
       const runner = document.getElementById('stickmanRunner');
       if (!stage || !runner) return;
 
-      const coins = [];
-      const MAX_COINS = 24;
-      let x = 40;
-      let y = 0;
-      let dir = 1;
-      let lastTime = performance.now();
-      let coinSpawnTimer = 0;
+      const SYMBOLS = ['₺', '$', '€', '£'];
+      let x = 80;
+      let y = 140;
+      let vx = 135;
+      let vy = 95;
+      let stepPhase = 0;
+      let lastCoinTime = 0;
+      let lastFrameTime = performance.now();
 
-      function getBlockedRects() {
-        const rects = [];
-        const header = document.querySelector('header');
-        if (header) {
-          const r = header.getBoundingClientRect();
-          if (r.width > 0 && r.height > 0) rects.push(r);
-        }
-        const activePage = document.querySelector('.page.active');
-        if (activePage) {
-          const targets = activePage.querySelectorAll('.hero-card, .stat-card, .card, .ai-card');
-          targets.forEach(el => {
-            const r = el.getBoundingClientRect();
-            if (r.width > 0 && r.height > 0) {
-              rects.push({
-                left: r.left - 8,
-                right: r.right + 8,
-                top: r.top - 8,
-                bottom: r.bottom + 8
-              });
-            }
-          });
-        }
-        return rects;
-      }
+      function tick(now) {
+        const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+        lastFrameTime = now;
 
-      function isPointInBlockedRect(px, py, blockedRects) {
-        for (let i = 0; i < blockedRects.length; i++) {
-          const b = blockedRects[i];
-          if (px >= b.left && px <= b.right && py >= b.top && py <= b.bottom) {
-            return true;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const runnerW = 68;
+        const runnerH = 84;
+
+        if (w >= 768 && document.getElementById('appShell').classList.contains('unlocked')) {
+          x += vx * dt;
+          y += vy * dt;
+
+          const minY = 120;
+          const maxY = Math.max(minY + 40, h - runnerH - 24);
+          const maxX = Math.max(20, w - runnerW - 20);
+
+          if (x <= 16) {
+            x = 16;
+            vx = Math.abs(vx);
+          } else if (x >= maxX) {
+            x = maxX;
+            vx = -Math.abs(vx);
+          }
+
+          if (y <= minY) {
+            y = minY;
+            vy = Math.abs(vy);
+          } else if (y >= maxY) {
+            y = maxY;
+            vy = -Math.abs(vy);
+          }
+
+          stepPhase += dt * 11;
+          const hop = Math.abs(Math.sin(stepPhase)) * 7;
+          const tilt = Math.sin(stepPhase) * 7;
+          const flipX = vx < 0 ? -1 : 1;
+
+          runner.style.transform = `translate3d(${x.toFixed(1)}px, ${(y - hop).toFixed(1)}px, 0) scaleX(${flipX}) rotate(${tilt.toFixed(1)}deg)`;
+
+          if (now - lastCoinTime > 420) {
+            lastCoinTime = now;
+            spawnMoneyCoin(x + runnerW * 0.5, y + runnerH * 0.45);
           }
         }
-        return false;
+
+        requestAnimationFrame(tick);
       }
 
-      function computeFloorY() {
-        const vh = window.innerHeight;
-        const container = document.getElementById('mainContainer');
-        if (!container) return vh - 96;
-        const rect = container.getBoundingClientRect();
-        const contentBottom = rect.bottom + window.scrollY;
-        const viewportBottomDoc = window.scrollY + vh;
+      function spawnMoneyCoin(startX, startY) {
+        const coin = document.createElement('div');
+        coin.className = 'dropped-money-coin';
+        coin.textContent = SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)];
+        coin.style.left = `${startX}px`;
+        coin.style.top = `${startY}px`;
+        stage.appendChild(coin);
 
-        if (contentBottom > viewportBottomDoc - 110) {
-          return Math.max(140, Math.min(vh - 94, rect.bottom - 90));
-        }
-        return vh - 92;
-      }
+        const driftX = (Math.random() - 0.5) * 70;
+        const fallDist = 45 + Math.random() * 55;
+        const rot = (Math.random() - 0.5) * 45;
 
-      function spawnCoin(originX, originY, blockedRects) {
-        if (coins.length >= MAX_COINS) {
-          const oldest = coins.shift();
-          if (oldest && oldest.el.parentNode) oldest.el.parentNode.removeChild(oldest.el);
-        }
-        const el = document.createElement('div');
-        el.className = 'dropped-money-coin';
-        const symbols = ['₺', '$', '€', '₺'];
-        el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-
-        const startX = originX + (dir > 0 ? -12 : 42) + (Math.random() * 14 - 7);
-        const startY = originY + 18;
-        const vx = (dir > 0 ? -1 : 1) * (35 + Math.random() * 55);
-        const vy = -(75 + Math.random() * 55);
-        const rot = (Math.random() * 40 - 20);
-
-        el.style.left = '0px';
-        el.style.top = '0px';
-        el.style.transform = `translate3d(${startX}px, ${startY}px, 0) rotate(${rot}deg)`;
-        stage.appendChild(el);
-
-        coins.push({
-          el,
-          x: startX,
-          y: startY,
-          vx,
-          vy,
-          rot,
-          vRot: (Math.random() * 160 - 80),
-          settled: false,
-          age: 0,
-          maxAge: 3.4,
-          blockedRects
+        requestAnimationFrame(() => {
+          coin.style.transform = `translate3d(${driftX.toFixed(1)}px, ${fallDist.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg) scale(0.92)`;
+          coin.style.opacity = '0';
         });
+
+        setTimeout(() => {
+          if (coin.parentNode) coin.parentNode.removeChild(coin);
+        }, 620);
       }
 
-      function step(now) {
-        const dt = Math.min(0.05, (now - lastTime) / 1000);
-        lastTime = now;
-
-        if (window.innerWidth >= 768 && document.getElementById('appShell').classList.contains('unlocked')) {
-          const vw = window.innerWidth;
-          const vh = window.innerHeight;
-          const runnerW = 68;
-          const runnerH = 84;
-          const blockedRects = getBlockedRects();
-
-          const baseFloor = computeFloorY();
-          y = Math.min(vh - runnerH - 8, Math.max(95, baseFloor));
-
-          const speed = 115;
-          x += dir * speed * dt;
-
-          if (x <= 14) {
-            x = 14;
-            dir = 1;
-          } else if (x >= vw - runnerW - 14) {
-            x = vw - runnerW - 14;
-            dir = -1;
-          }
-
-          const bob = Math.sin(now * 0.012) * 4;
-          const flipScaleX = dir < 0 ? -1 : 1;
-          runner.style.transform = `translate3d(${x.toFixed(1)}px, ${(y + bob).toFixed(1)}px, 0) scaleX(${flipScaleX})`;
-
-          coinSpawnTimer += dt;
-          if (coinSpawnTimer >= 0.24) {
-            coinSpawnTimer = 0;
-            spawnCoin(x, y, blockedRects);
-          }
-
-          for (let i = coins.length - 1; i >= 0; i--) {
-            const c = coins[i];
-            c.age += dt;
-            if (c.age >= c.maxAge) {
-              if (c.el.parentNode) c.el.parentNode.removeChild(c.el);
-              coins.splice(i, 1);
-              continue;
-            }
-
-            if (!c.settled) {
-              c.vy += 320 * dt;
-              const nextX = c.x + c.vx * dt;
-              const nextY = c.y + c.vy * dt;
-
-              const hitBlocked = isPointInBlockedRect(nextX + 12, nextY + 12, blockedRects);
-              const hitBottom = nextY >= vh - 28;
-
-              if (hitBlocked || hitBottom) {
-                c.settled = true;
-                c.vx = 0;
-                c.vy = 0;
-                c.y = Math.min(nextY, vh - 28);
-              } else {
-                c.x = nextX;
-                c.y = nextY;
-                c.rot += c.vRot * dt;
-              }
-            }
-
-            const fadeOut = c.age > c.maxAge - 0.6 ? Math.max(0, (c.maxAge - c.age) / 0.6) : 1;
-            c.el.style.opacity = fadeOut.toFixed(2);
-            c.el.style.transform = `translate3d(${c.x.toFixed(1)}px, ${c.y.toFixed(1)}px, 0) rotate(${c.rot.toFixed(1)}deg)`;
-          }
-        }
-
-        requestAnimationFrame(step);
-      }
-
-      requestAnimationFrame(step);
+      requestAnimationFrame(tick);
     })();
 
     loadState();
+    const hasDailyAccess = isAuthorizedToday();
+    setUnlocked(hasDailyAccess);
     updateGoogleUi();
-    setUnlocked(false);
 
     window.addEventListener('load', () => {
-      syncHistoryRowWidth();
       initGoogleClient(false);
-      if (!isAuthorizedToday() && window.location.protocol !== 'file:') {
-        setTimeout(() => {
-          if (!googleAccessToken && tokenClient) {
-            try {
-              tokenClient.requestAccessToken({ prompt: 'select_account' });
-            } catch (e) {
-            }
-          }
-        }, 250);
+      syncHistoryRowWidth();
+      if (hasDailyAccess) {
+        startDrivePolling();
+        if (googleAccessToken) {
+          pullFromGoogleDrive(false);
+        }
       }
     });
-  </script></body></html>
+  </script>
+
+
+</body></html>
