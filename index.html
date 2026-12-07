@@ -185,10 +185,15 @@
     .auth-gate {
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 20px;
+      justify-content: space-between;
+      padding: 24px 20px 28px;
       background: var(--bg);
+    }
+
+    .auth-top-spacer {
+      flex: 0.4;
     }
 
     .auth-box {
@@ -201,6 +206,12 @@
       box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
       text-align: center;
       animation: fadeSlideUp 0.28s ease-out;
+    }
+
+    .auth-bottom-bar {
+      width: 100%;
+      max-width: 420px;
+      margin-top: 18px;
     }
 
     .auth-logo {
@@ -1403,8 +1414,12 @@
         display: none;
       }
 
-      .auth-box {
+      .auth-box,
+      .auth-bottom-bar {
         max-width: 460px;
+      }
+
+      .auth-box {
         padding: 32px 28px;
       }
 
@@ -1653,6 +1668,7 @@
 
   <!-- AÇILIŞ / DRIVE YÖNLENDİRME EKRANI -->
   <div class="auth-gate" id="authGate">
+    <div class="auth-top-spacer"></div>
     <div class="auth-box">
       <div class="auth-logo">
         <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="CEBİM Logosu">
@@ -1683,11 +1699,13 @@
         <button type="button" id="driveLoginPrimaryBtn" class="btn" style="background:#0284c7; padding:14px 16px; font-size:14px;" onclick="connectGoogleDrive()">
           🔐 Google Drive Oturumunu Aç ve Son Sürümü Yükle
         </button>
-        <button type="button" class="btn btn-secondary" style="padding:12px 16px; font-size:13px;" onclick="downloadApkPackage()">
-          📦 APK İndir
-        </button>
       </div>
       <div class="auth-error" id="authErrorBox"></div>
+    </div>
+    <div class="auth-bottom-bar">
+      <button type="button" id="copyAppCodeBtn" class="btn btn-secondary" style="padding:13px 16px; font-size:13px;" onclick="copyAppSourceCode(this)">
+        📋 Uygulama kodu kopyala
+      </button>
     </div>
   </div>
 
@@ -2204,7 +2222,6 @@
         Verileriniz cihazınızda saklanır; istediğinizde Google Drive yedeğinizle eşitleyebilirsiniz.
       </p>
       <div style="display:flex; flex-direction:column; gap:10px;">
-        <button type="button" class="btn" style="background:#0284c7;" onclick="downloadApkPackage()">📦 APK İndir</button>
         <button type="button" class="btn" onclick="syncDriveNow(true)">⬆️ Şimdi Google Drive'a Kaydet</button>
         <button type="button" class="btn btn-secondary" onclick="pullFromGoogleDrive(true)">⬇️ Google Drive'dan Şimdi Yükle</button>
         <button type="button" class="btn btn-secondary" onclick="exportBackup()">📥 Yedeği Dosya Olarak İndir (.json)</button>
@@ -2648,6 +2665,59 @@
       ]
     };
 
+    const EMBEDDED_APP_HTML = (() => {
+      try {
+        return '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      } catch (e) {
+        return '';
+      }
+    })();
+
+    async function copyAppSourceCode(btnEl) {
+      const code = EMBEDDED_APP_HTML || ('<!DOCTYPE html>\n' + document.documentElement.outerHTML);
+      let copied = false;
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(code);
+          copied = true;
+        }
+      } catch (e) {
+        copied = false;
+      }
+
+      if (!copied) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = code;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, ta.value.length);
+          copied = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (e) {
+          copied = false;
+        }
+      }
+
+      if (btnEl) {
+        const origHtml = btnEl.dataset.origHtml || btnEl.innerHTML;
+        btnEl.dataset.origHtml = origHtml;
+        if (copied) {
+          btnEl.innerHTML = '✅ Uygulama Kodu Kopyalandı!';
+          setTimeout(() => {
+            btnEl.innerHTML = btnEl.dataset.origHtml;
+          }, 2200);
+        } else {
+          alert('Tarayıcı/ortam otomatik panoya kopyalamaya izin vermedi.');
+        }
+      }
+    }
+
     let currentYear = 2027;
     let currentMonthIdx = 0;
     let pendingAiAction = null;
@@ -2985,21 +3055,6 @@
         checkForNewerDriveBackup();
       }
     });
-
-    function downloadApkPackage() {
-      if (deferredInstallPrompt) {
-        deferredInstallPrompt.prompt();
-        deferredInstallPrompt = null;
-      }
-      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-      const blob = new Blob([htmlContent], { type: 'application/vnd.android.package-archive' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'Cebim_2027.apk';
-      a.click();
-      URL.revokeObjectURL(url);
-    }
 
     function getTodayDateKey() {
       const now = new Date();
