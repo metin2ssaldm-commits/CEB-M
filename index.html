@@ -290,15 +290,17 @@
 
     .top-bar {
       display: flex;
-      align-items: flex-start;
-      gap: 10px;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 9px;
       margin-bottom: 10px;
+      min-height: 69px;
     }
 
     .brand-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 13px;
+      width: 69px;
+      height: 69px;
+      border-radius: 16px;
       background: #ffffff;
       border: 1px solid var(--border);
       display: flex;
@@ -313,54 +315,66 @@
       flex: 1;
       min-width: 0;
       display: flex;
-      flex-direction: column;
-    }
-
-    .brand-top-row {
-      display: flex;
+      align-items: stretch;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 6px;
-      width: 100%;
+      gap: 8px;
     }
 
     .brand-title {
       min-width: 0;
       flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1px 0;
     }
 
     .brand-title h1 {
       font-family: var(--font-display);
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 800;
-      letter-spacing: 0.1em;
-      line-height: 1.15;
+      letter-spacing: 0.08em;
+      line-height: 1.1;
       color: var(--text);
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .brand-owner-name {
       font-family: var(--font-display);
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--text-muted);
       font-weight: 700;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
+      line-height: 1.15;
       display: block;
-      margin-top: 2px;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .brand-last-update {
       font-family: var(--font-display);
-      font-size: 10px;
+      font-size: 10.5px;
       color: var(--text-muted);
-      font-weight: 600;
-      opacity: 0.88;
-      display: inline-flex;
+      font-weight: 700;
+      line-height: 1.15;
+      display: flex;
       align-items: center;
-      gap: 10px;
-      margin-top: 3px;
+      justify-content: space-between;
+      gap: 6px;
+      max-width: 112px;
       white-space: nowrap;
+    }
+
+    .header-actions-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: stretch;
+      gap: 5px;
+      flex-shrink: 0;
     }
 
     .header-actions {
@@ -368,6 +382,41 @@
       gap: 5px;
       flex-shrink: 0;
       align-items: center;
+    }
+
+    .history-actions-row {
+      display: flex;
+      gap: 5px;
+      align-items: stretch;
+      width: 100%;
+    }
+
+    .btn-history {
+      flex: 1;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      height: 32px;
+      padding: 0 7px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      white-space: nowrap;
+      transition: transform 0.14s ease, background-color 0.16s ease, opacity 0.16s ease;
+    }
+
+    .btn-history:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .btn-history:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
     }
 
     .btn-data {
@@ -1261,29 +1310,35 @@
 
       .top-bar {
         gap: 14px;
+        min-height: 81px;
       }
 
       .brand-icon {
-        width: 56px;
-        height: 56px;
-        border-radius: 15px;
+        width: 81px;
+        height: 81px;
+        border-radius: 18px;
       }
 
       .brand-title h1 {
-        font-size: 20px;
-        letter-spacing: 0.12em;
+        font-size: 21px;
+        letter-spacing: 0.1em;
       }
 
       .brand-owner-name {
-        font-size: 13px;
+        font-size: 14px;
       }
 
       .brand-last-update {
-        font-size: 11px;
-        gap: 12px;
+        font-size: 12px;
+        max-width: 138px;
+        gap: 10px;
       }
 
       .header-actions {
+        gap: 8px;
+      }
+
+      .history-actions-row {
         gap: 8px;
       }
 
@@ -1298,6 +1353,13 @@
         width: 38px;
         height: 38px;
         font-size: 17px;
+        border-radius: 12px;
+      }
+
+      .btn-history {
+        height: 38px;
+        padding: 0 10px;
+        font-size: 12px;
         border-radius: 12px;
       }
 
@@ -1548,23 +1610,27 @@
             </svg>
           </div>
           <div class="brand-content">
-            <div class="brand-top-row">
-              <div class="brand-title">
-                <h1>CEBİM</h1>
-                <span class="brand-owner-name" id="googleAccountSub">Metin ALSAÇ</span>
-              </div>
+            <div class="brand-title">
+              <h1>CEBİM</h1>
+              <span class="brand-owner-name" id="googleAccountSub">Metin ALSAÇ</span>
+              <div class="brand-last-update" id="headerLastUpdateSub">—</div>
+            </div>
+            <div class="header-actions-col">
               <div class="header-actions">
-                <button type="button" class="btn-ai-toggle" onclick="toggleAiBox()">
+                <button type="button" class="btn-ai-toggle" id="aiToggleBtn" onclick="toggleAiBox()">
                   <span class="ai-spark-badge">✦</span>
                   <span>AI</span>
                 </button>
                 <button type="button" class="btn-mode-toggle" id="modeToggleBtn" onclick="cycleColorMode()" title="Açık / Koyu Mod" aria-label="Açık / Koyu Mod">
                   <span id="modeToggleIcon">🌙</span>
                 </button>
-                <button type="button" class="btn-data" onclick="openDataModal()">⚙️ Yedek</button>
+                <button type="button" class="btn-data" id="backupModalBtn" onclick="openDataModal()">⚙️ Yedek</button>
+              </div>
+              <div class="history-actions-row">
+                <button type="button" class="btn-history" id="undoBtn" onclick="undoLastAction()" disabled title="Son 1 saat içindeki işlemi geri al (En fazla 10 işlem)">↶ Geri</button>
+                <button type="button" class="btn-history" id="redoBtn" onclick="redoLastAction()" disabled title="Son 1 saat içindeki geri alınan işlemi ileri al (En fazla 10 işlem)">↷ İleri</button>
               </div>
             </div>
-            <div class="brand-last-update" id="headerLastUpdateSub">—</div>
           </div>
         </div>
 
@@ -1724,7 +1790,7 @@
 
         <div class="card pending-bills-card">
           <div class="card-title">
-            <span>🔔 Bekleyen Faturalar</span>
+            <span>🔔 Aylık Faturalar (Özet)</span>
             <span style="font-size:12px; color:var(--primary); cursor:pointer;" onclick="switchTab('bills')">Tümünü Gör</span>
           </div>
           <div class="item-list" id="homePendingBills"></div>
@@ -2046,6 +2112,9 @@
     const DISPLAY_OWNER_NAME = 'Metin ALSAÇ';
     const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/userinfo.email';
     const DRIVE_FILE_NAME = 'cebim_yedek_2027.json';
+
+    const MAX_HISTORY_STEPS = 10;
+    const ONE_HOUR_MS = 60 * 60 * 1000;
 
     const MONTHS_TR = [
       'OCAK', 'ŞUBAT', 'MART', 'NİSAN', 'MAYIS', 'HAZİRAN',
@@ -2418,6 +2487,10 @@
     let autoSaveTimer = null;
     let drivePollTimer = null;
 
+    let undoStack = [];
+    let redoStack = [];
+    let isApplyingHistory = false;
+
     let state = {
       colorMode: 'auto',
       lastLocalSaveAt: '',
@@ -2433,6 +2506,144 @@
       billMonthlyStatus: {},
       otherPayments: []
     };
+
+    function syncHistoryRowWidth() {
+      const actionsRow = document.querySelector('.header-actions');
+      const historyRow = document.querySelector('.history-actions-row');
+      if (!actionsRow || !historyRow) return;
+      const w = actionsRow.offsetWidth;
+      if (w > 0) {
+        historyRow.style.width = `${w}px`;
+      }
+    }
+
+    function cloneStateSnapshot(src) {
+      return JSON.parse(JSON.stringify(src));
+    }
+
+    function isWithinLastOneHour(timestampMs) {
+      if (!timestampMs || typeof timestampMs !== 'number') return false;
+      return (Date.now() - timestampMs) <= ONE_HOUR_MS;
+    }
+
+    function pruneExpiredHistory() {
+      undoStack = undoStack.filter(entry => entry && isWithinLastOneHour(entry.timestamp)).slice(-MAX_HISTORY_STEPS);
+      redoStack = redoStack.filter(entry => entry && isWithinLastOneHour(entry.timestamp)).slice(-MAX_HISTORY_STEPS);
+    }
+
+    function updateHistoryButtonsUi() {
+      pruneExpiredHistory();
+      const undoBtn = document.getElementById('undoBtn');
+      const redoBtn = document.getElementById('redoBtn');
+      if (undoBtn) {
+        const canUndo = undoStack.length > 0 && isWithinLastOneHour(undoStack[undoStack.length - 1].timestamp);
+        undoBtn.disabled = !canUndo;
+      }
+      if (redoBtn) {
+        const canRedo = redoStack.length > 0 && isWithinLastOneHour(redoStack[redoStack.length - 1].timestamp);
+        redoBtn.disabled = !canRedo;
+      }
+      syncHistoryRowWidth();
+    }
+
+    function recordActionForHistory(beforeSnapshot, afterSnapshot) {
+      if (isInitialLoad || isApplyingHistory) return;
+      pruneExpiredHistory();
+      const entry = {
+        timestamp: Date.now(),
+        before: cloneStateSnapshot(beforeSnapshot),
+        after: cloneStateSnapshot(afterSnapshot)
+      };
+      undoStack.push(entry);
+      if (undoStack.length > MAX_HISTORY_STEPS) {
+        undoStack.shift();
+      }
+      redoStack = [];
+      updateHistoryButtonsUi();
+    }
+
+    function runMutatingAction(mutatorFn) {
+      const beforeSnap = cloneStateSnapshot(state);
+      const result = mutatorFn();
+      if (result === false) {
+        updateHistoryButtonsUi();
+        return false;
+      }
+      const afterSnap = cloneStateSnapshot(state);
+      recordActionForHistory(beforeSnap, afterSnap);
+      return result;
+    }
+
+    function undoLastAction() {
+      pruneExpiredHistory();
+      if (undoStack.length === 0) {
+        updateHistoryButtonsUi();
+        return;
+      }
+      const entry = undoStack[undoStack.length - 1];
+      if (!isWithinLastOneHour(entry.timestamp)) {
+        undoStack.pop();
+        updateHistoryButtonsUi();
+        return;
+      }
+      undoStack.pop();
+      redoStack.push(entry);
+      if (redoStack.length > MAX_HISTORY_STEPS) {
+        redoStack.shift();
+      }
+
+      isApplyingHistory = true;
+      try {
+        state = cloneStateSnapshot(entry.before);
+        normalizeState();
+        applyColorMode();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        hasUnsavedDriveChanges = true;
+        updateGoogleUi();
+        scheduleAutoDriveSync();
+        renderAll();
+      } finally {
+        isApplyingHistory = false;
+      }
+      updateHistoryButtonsUi();
+    }
+
+    function redoLastAction() {
+      pruneExpiredHistory();
+      if (redoStack.length === 0) {
+        updateHistoryButtonsUi();
+        return;
+      }
+      const entry = redoStack[redoStack.length - 1];
+      if (!isWithinLastOneHour(entry.timestamp)) {
+        redoStack.pop();
+        updateHistoryButtonsUi();
+        return;
+      }
+      redoStack.pop();
+      undoStack.push(entry);
+      if (undoStack.length > MAX_HISTORY_STEPS) {
+        undoStack.shift();
+      }
+
+      isApplyingHistory = true;
+      try {
+        state = cloneStateSnapshot(entry.after);
+        normalizeState();
+        applyColorMode();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        hasUnsavedDriveChanges = true;
+        updateGoogleUi();
+        scheduleAutoDriveSync();
+        renderAll();
+      } finally {
+        isApplyingHistory = false;
+      }
+      updateHistoryButtonsUi();
+    }
+
+    setInterval(updateHistoryButtonsUi, 30000);
+    window.addEventListener('resize', syncHistoryRowWidth);
 
     const systemDarkMedia = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
 
@@ -2484,10 +2695,12 @@
     }
 
     function cycleColorMode() {
-      const isDarkNow = resolveEffectiveDarkMode();
-      state.colorMode = isDarkNow ? 'light' : 'dark';
-      applyColorMode();
-      saveState();
+      runMutatingAction(() => {
+        const isDarkNow = resolveEffectiveDarkMode();
+        state.colorMode = isDarkNow ? 'light' : 'dark';
+        applyColorMode();
+        saveState();
+      });
     }
 
     if (systemDarkMedia) {
@@ -2665,6 +2878,7 @@
         gate.style.display = 'none';
         shell.classList.add('unlocked');
         renderAll();
+        requestAnimationFrame(syncHistoryRowWidth);
       } else {
         shell.classList.remove('unlocked');
         gate.style.display = 'flex';
@@ -2727,6 +2941,7 @@
       }
       updateTimestampsUi();
       updateNewDriveBackupBar();
+      updateHistoryButtonsUi();
     }
 
     function startDrivePolling() {
@@ -3019,6 +3234,7 @@
         applyColorMode();
       } finally {
         isInitialLoad = false;
+        updateHistoryButtonsUi();
       }
     }
 
@@ -3170,40 +3386,43 @@
       const { mode, target, debtType, title, amount, months, hasExplicitMonths } = pendingAiAction;
       const statusEl = document.getElementById('aiStatus');
 
-      if (mode === 'update') {
-        let updated = false;
-        if (target === 'red') {
-          const item = state.redInstallments.find(i => matchTitle(i.title, title));
-          if (item) { item.amount = amount; if (hasExplicitMonths) item.totalMonths = months; updated = true; }
-        } else if (target === 'blue') {
-          const item = state.blueInstallments.find(i => matchTitle(i.title, title));
-          if (item) { item.amount = amount; if (hasExplicitMonths) item.totalMonths = months; updated = true; }
-        } else if (target === 'card') {
-          const item = state.cardInstallments.find(i => matchTitle(i.title, title));
-          if (item) { item.amount = amount; if (hasExplicitMonths) item.totalMonths = months; updated = true; }
-        } else if (target === 'bills') {
-          const bill = state.bills.find(b => matchTitle(b.title, title));
-          if (bill) { bill.defaultAmount = amount; getBillMonthData(bill).amount = amount; updated = true; }
-        } else if (target === 'income') {
-          const inc = state.incomes.find(i => matchTitle(i.title, title));
-          if (inc) { inc.amount = amount; updated = true; }
-        } else {
-          const oth = state.otherPayments.find(o => matchTitle(o.title, title));
-          if (oth) { oth.amount = amount; if (hasExplicitMonths) oth.totalMonths = months; updated = true; }
-        }
+      runMutatingAction(() => {
+        if (mode === 'update') {
+          let updated = false;
+          if (target === 'red') {
+            const item = state.redInstallments.find(i => matchTitle(i.title, title));
+            if (item) { item.amount = amount; if (hasExplicitMonths) item.totalMonths = months; updated = true; }
+          } else if (target === 'blue') {
+            const item = state.blueInstallments.find(i => matchTitle(i.title, title));
+            if (item) { item.amount = amount; if (hasExplicitMonths) item.totalMonths = months; updated = true; }
+          } else if (target === 'card') {
+            const item = state.cardInstallments.find(i => matchTitle(i.title, title));
+            if (item) { item.amount = amount; if (hasExplicitMonths) item.totalMonths = months; updated = true; }
+          } else if (target === 'bills') {
+            const bill = state.bills.find(b => matchTitle(b.title, title));
+            if (bill) { bill.defaultAmount = amount; getBillMonthData(bill).amount = amount; updated = true; }
+          } else if (target === 'income') {
+            const inc = state.incomes.find(i => matchTitle(i.title, title));
+            if (inc) { inc.amount = amount; updated = true; }
+          } else {
+            const oth = state.otherPayments.find(o => matchTitle(o.title, title));
+            if (oth) { oth.amount = amount; if (hasExplicitMonths) oth.totalMonths = months; updated = true; }
+          }
 
-        if (!updated) {
-          statusEl.textContent = `"${title}" kaydı bulunamadı; yeni kayıt olarak eklendi.`;
+          if (!updated) {
+            statusEl.textContent = `"${title}" kaydı bulunamadı; yeni kayıt olarak eklendi.`;
+            applyAiParsedAsNew(target, debtType, title, amount, months);
+          } else {
+            statusEl.textContent = `"${title}" güncellendi.`;
+          }
+        } else {
           applyAiParsedAsNew(target, debtType, title, amount, months);
-        } else {
-          statusEl.textContent = `"${title}" güncellendi.`;
+          statusEl.textContent = `"${title}" eklendi.`;
         }
-      } else {
-        applyAiParsedAsNew(target, debtType, title, amount, months);
-        statusEl.textContent = `"${title}" eklendi.`;
-      }
 
-      saveState();
+        saveState();
+      });
+
       renderAll();
       document.getElementById('aiInput').value = '';
       document.getElementById('aiPreview').classList.remove('show');
@@ -3247,9 +3466,11 @@
     }
 
     function updateAccountBalance(value) {
-      const parsed = parseFloat(value);
-      state.accountBalance[getMonthKey()] = (!isNaN(parsed) && parsed >= 0) ? parsed : 0;
-      saveState();
+      runMutatingAction(() => {
+        const parsed = parseFloat(value);
+        state.accountBalance[getMonthKey()] = (!isNaN(parsed) && parsed >= 0) ? parsed : 0;
+        saveState();
+      });
       updateTotalsOnly();
     }
 
@@ -3280,28 +3501,32 @@
         return;
       }
 
-      const listKey = colorKey === 'red' ? 'redInstallments' : 'blueInstallments';
-      state[listKey].push({
-        id: Date.now(),
-        title,
-        debtType,
-        amount,
-        totalMonths,
-        startYear: currentYear,
-        startMonth: currentMonthIdx
+      runMutatingAction(() => {
+        const listKey = colorKey === 'red' ? 'redInstallments' : 'blueInstallments';
+        state[listKey].push({
+          id: Date.now(),
+          title,
+          debtType,
+          amount,
+          totalMonths,
+          startYear: currentYear,
+          startMonth: currentMonthIdx
+        });
+        saveState();
       });
 
       titleEl.value = '';
       amountEl.value = '';
       monthsEl.value = '';
-      saveState();
       renderAll();
     }
 
     function deletePersonInstallment(colorKey, id) {
-      const listKey = colorKey === 'red' ? 'redInstallments' : 'blueInstallments';
-      state[listKey] = state[listKey].filter(x => x.id !== id);
-      saveState();
+      runMutatingAction(() => {
+        const listKey = colorKey === 'red' ? 'redInstallments' : 'blueInstallments';
+        state[listKey] = state[listKey].filter(x => x.id !== id);
+        saveState();
+      });
       renderAll();
     }
 
@@ -3349,24 +3574,28 @@
         return;
       }
 
-      state.incomes.push({
-        id: Date.now(),
-        title,
-        amount,
-        type,
-        year: currentYear,
-        month: currentMonthIdx
+      runMutatingAction(() => {
+        state.incomes.push({
+          id: Date.now(),
+          title,
+          amount,
+          type,
+          year: currentYear,
+          month: currentMonthIdx
+        });
+        saveState();
       });
 
       document.getElementById('incTitle').value = '';
       document.getElementById('incAmount').value = '';
-      saveState();
       renderAll();
     }
 
     function deleteIncome(id) {
-      state.incomes = state.incomes.filter(i => i.id !== id);
-      saveState();
+      runMutatingAction(() => {
+        state.incomes = state.incomes.filter(i => i.id !== id);
+        saveState();
+      });
       renderAll();
     }
 
@@ -3389,25 +3618,29 @@
         return;
       }
 
-      state.cardInstallments.push({
-        id: Date.now(),
-        title,
-        amount,
-        totalMonths,
-        startYear: currentYear,
-        startMonth: currentMonthIdx
+      runMutatingAction(() => {
+        state.cardInstallments.push({
+          id: Date.now(),
+          title,
+          amount,
+          totalMonths,
+          startYear: currentYear,
+          startMonth: currentMonthIdx
+        });
+        saveState();
       });
 
       document.getElementById('ccInstTitle').value = '';
       document.getElementById('ccInstAmount').value = '';
       document.getElementById('ccInstMonths').value = '';
-      saveState();
       renderAll();
     }
 
     function deleteCardInstallment(id) {
-      state.cardInstallments = state.cardInstallments.filter(x => x.id !== id);
-      saveState();
+      runMutatingAction(() => {
+        state.cardInstallments = state.cardInstallments.filter(x => x.id !== id);
+        saveState();
+      });
       renderAll();
     }
 
@@ -3431,9 +3664,11 @@
     }
 
     function updateDailyRow(index, field, value) {
-      const rows = ensureDailyRows();
-      rows[index][field] = value;
-      saveState();
+      runMutatingAction(() => {
+        const rows = ensureDailyRows();
+        rows[index][field] = value;
+        saveState();
+      });
       updateTotalsOnly();
     }
 
@@ -3445,18 +3680,21 @@
       const amtNum = parseFloat(first.amount);
       if (isNaN(amtNum) || amtNum <= 0) return;
 
-      const newEntry = {
-        desc: descVal || 'Kart Harcaması',
-        amount: amtNum
-      };
+      runMutatingAction(() => {
+        const newEntry = {
+          desc: descVal || 'Kart Harcaması',
+          amount: amtNum
+        };
 
-      for (let i = rows.length - 1; i >= 2; i--) {
-        rows[i] = { ...rows[i - 1] };
-      }
-      rows[1] = newEntry;
-      rows[0] = { desc: '', amount: '' };
+        for (let i = rows.length - 1; i >= 2; i--) {
+          rows[i] = { ...rows[i - 1] };
+        }
+        rows[1] = newEntry;
+        rows[0] = { desc: '', amount: '' };
 
-      saveState();
+        saveState();
+      });
+
       renderAll();
 
       requestAnimationFrame(() => {
@@ -3473,9 +3711,11 @@
     }
 
     function clearDailyRow(index) {
-      const rows = ensureDailyRows();
-      rows[index] = { desc: '', amount: '' };
-      saveState();
+      runMutatingAction(() => {
+        const rows = ensureDailyRows();
+        rows[index] = { desc: '', amount: '' };
+        saveState();
+      });
       renderAll();
     }
 
@@ -3502,17 +3742,22 @@
         return;
       }
 
-      state.bills.push({ id: Date.now(), title, defaultAmount: amount });
+      runMutatingAction(() => {
+        state.bills.push({ id: Date.now(), title, defaultAmount: amount });
+        saveState();
+      });
+
       document.getElementById('billTitle').value = '';
       document.getElementById('billAmount').value = '';
-      saveState();
       renderAll();
     }
 
     function deleteBill(id) {
       if (!confirm('Bu faturayı tüm aylardan silmek istiyor musunuz?')) return;
-      state.bills = state.bills.filter(b => b.id !== id);
-      saveState();
+      runMutatingAction(() => {
+        state.bills = state.bills.filter(b => b.id !== id);
+        saveState();
+      });
       renderAll();
     }
 
@@ -3526,11 +3771,13 @@
     }
 
     function toggleBillPaid(billId) {
-      const bill = state.bills.find(b => b.id === billId);
-      if (!bill) return;
-      const data = getBillMonthData(bill);
-      data.paid = !data.paid;
-      saveState();
+      runMutatingAction(() => {
+        const bill = state.bills.find(b => b.id === billId);
+        if (!bill) return false;
+        const data = getBillMonthData(bill);
+        data.paid = !data.paid;
+        saveState();
+      });
       renderAll();
     }
 
@@ -3542,8 +3789,10 @@
       if (next !== null) {
         const parsed = parseFloat(next);
         if (!isNaN(parsed) && parsed >= 0) {
-          data.amount = parsed;
-          saveState();
+          runMutatingAction(() => {
+            data.amount = parsed;
+            saveState();
+          });
           renderAll();
         }
       }
@@ -3559,25 +3808,29 @@
         return;
       }
 
-      state.otherPayments.push({
-        id: Date.now(),
-        title,
-        amount,
-        totalMonths,
-        startYear: currentYear,
-        startMonth: currentMonthIdx
+      runMutatingAction(() => {
+        state.otherPayments.push({
+          id: Date.now(),
+          title,
+          amount,
+          totalMonths,
+          startYear: currentYear,
+          startMonth: currentMonthIdx
+        });
+        saveState();
       });
 
       document.getElementById('othTitle').value = '';
       document.getElementById('othAmount').value = '';
       document.getElementById('othMonths').value = '1';
-      saveState();
       renderAll();
     }
 
     function deleteOtherPayment(id) {
-      state.otherPayments = state.otherPayments.filter(o => o.id !== id);
-      saveState();
+      runMutatingAction(() => {
+        state.otherPayments = state.otherPayments.filter(o => o.id !== id);
+        saveState();
+      });
       renderAll();
     }
 
@@ -3719,6 +3972,7 @@
       updateTimestampsUi();
       updateNewDriveBackupBar();
       applyColorMode();
+      updateHistoryButtonsUi();
 
       const accInput = document.getElementById('accountBalanceInput');
       if (accInput && document.activeElement !== accInput) {
@@ -3727,21 +3981,20 @@
       }
 
       const homeBillsEl = document.getElementById('homePendingBills');
-      const pendingBills = state.bills.filter(b => !getBillMonthData(b).paid);
-      if (pendingBills.length === 0) {
-        homeBillsEl.innerHTML = `<div class="empty-msg">Bu ay bekleyen faturanız bulunmuyor. 🎉</div>`;
+      if (state.bills.length === 0) {
+        homeBillsEl.innerHTML = `<div class="empty-msg">Bu ay kayıtlı fatura bulunmuyor.</div>`;
       } else {
-        homeBillsEl.innerHTML = pendingBills.map(b => {
+        homeBillsEl.innerHTML = state.bills.map(b => {
           const d = getBillMonthData(b);
           return `
-            <div class="list-item">
+            <div class="list-item ${d.paid ? 'paid' : ''}">
               <div class="item-info">
                 <div class="item-title">${escapeHtml(b.title)}</div>
-                <div class="item-meta">Ödeme bekliyor</div>
+                <div class="item-meta">${d.paid ? '✅ Ödendi' : '⏳ Ödeme bekliyor'}</div>
               </div>
               <div class="item-right">
                 <span class="item-amount text-blue">${formatMoney(d.amount)}</span>
-                <button type="button" class="btn-icon check" onclick="toggleBillPaid(${b.id})" title="Ödendi İşaretle">✓</button>
+                <button type="button" class="btn-icon check ${d.paid ? 'active' : ''}" onclick="toggleBillPaid(${b.id})" title="${d.paid ? 'Ödenmedi İşaretle' : 'Ödendi İşaretle'}">✓</button>
               </div>
             </div>
           `;
@@ -3916,11 +4169,13 @@
       reader.onload = function(e) {
         try {
           const imported = JSON.parse(e.target.result);
-          const prevMode = state.colorMode;
-          state = { ...state, ...imported, colorMode: imported.colorMode || prevMode || 'auto' };
-          normalizeState();
-          applyColorMode();
-          saveState();
+          runMutatingAction(() => {
+            const prevMode = state.colorMode;
+            state = { ...state, ...imported, colorMode: imported.colorMode || prevMode || 'auto' };
+            normalizeState();
+            applyColorMode();
+            saveState();
+          });
           renderAll();
           closeDataModal();
           alert('Yedek başarıyla yüklendi!');
@@ -3933,27 +4188,29 @@
 
     function resetAllData() {
       if (!confirm('Tüm kayıtlı veriler silinip sıfırdan tertemiz bir sayfa açılacak. Emin misiniz?')) return;
-      state = {
-        colorMode: state.colorMode || 'auto',
-        lastLocalSaveAt: new Date().toISOString(),
-        lastDriveBackupAt: state.lastDriveBackupAt || '',
-        customTabNames: { red: 'Abim', blue: 'Babam' },
-        redInstallments: [],
-        blueInstallments: [],
-        accountBalance: {},
-        incomes: [],
-        cardInstallments: [],
-        cardDaily: {},
-        bills: [],
-        billMonthlyStatus: {},
-        otherPayments: []
-      };
-      saveState();
+      runMutatingAction(() => {
+        state = {
+          colorMode: state.colorMode || 'auto',
+          lastLocalSaveAt: new Date().toISOString(),
+          lastDriveBackupAt: state.lastDriveBackupAt || '',
+          customTabNames: { red: 'Abim', blue: 'Babam' },
+          redInstallments: [],
+          blueInstallments: [],
+          accountBalance: {},
+          incomes: [],
+          cardInstallments: [],
+          cardDaily: {},
+          bills: [],
+          billMonthlyStatus: {},
+          otherPayments: []
+        };
+        saveState();
+      });
       renderAll();
       closeDataModal();
     }
 
-    /* MASAÜSTÜ PARA SAÇAN YEŞİL ÇÖP ADAM MOTORU */
+    /* MASAÜSTÜ PARA SAÇAN YEŞİL KALIN PUNTOLU ÇÖP ADAM SAHNESİ */
     (function initMoneyStickmanRunner() {
       const stage = document.getElementById('moneyStickmanStage');
       const runner = document.getElementById('stickmanRunner');
@@ -4133,6 +4390,7 @@
     setUnlocked(false);
 
     window.addEventListener('load', () => {
+      syncHistoryRowWidth();
       initGoogleClient(false);
       if (!isAuthorizedToday() && window.location.protocol !== 'file:') {
         setTimeout(() => {
