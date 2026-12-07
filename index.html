@@ -2227,13 +2227,12 @@
     const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/userinfo.email';
     const DRIVE_FILE_NAME = 'cebim_yedek_2027.json';
 
-    // İsteğe bağlı APK gömme alanı: Base64 APK stringi veya harici URL tanımlanabilir.
-    const EMBEDDED_APK_BASE64 = '';
-    const EMBEDDED_APK_URL = '';
-
     const MAX_HISTORY_STEPS = 10;
     const ONE_HOUR_MS = 60 * 60 * 1000;
 
+    // Gönderilen görsellere göre uyarlanmış minik avatar SVG'leri:
+    // brother = 1. görsel (koyu gür saç, sakal-bıyık, kot ceket ve çizgili gömlek)
+    // father  = 2. görsel (kırçıllı gri-koyu saç, kırçıllı bıyık-sakal, bej gömlek)
     const MINI_FACE_SVG = {
       brother: `
         <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="Abim Avatarı">
@@ -2987,52 +2986,19 @@
       }
     });
 
-    function triggerBlobDownload(blob, fileName) {
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = fileName;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }
-
     function downloadApkPackage() {
       if (deferredInstallPrompt) {
         deferredInstallPrompt.prompt();
         deferredInstallPrompt = null;
       }
-
-      const cleanBase64 = String(EMBEDDED_APK_BASE64 || '').trim();
-      if (cleanBase64) {
-        const binaryStr = atob(cleanBase64);
-        const len = binaryStr.length;
-        const bytes = new Uint8Array(len);
-        for (let i = 0; i < len; i++) {
-          bytes[i] = binaryStr.charCodeAt(i);
-        }
-        const apkBlob = new Blob([bytes], { type: 'application/vnd.android.package-archive' });
-        triggerBlobDownload(apkBlob, 'Cebim_2027.apk');
-        return;
-      }
-
-      const cleanUrl = String(EMBEDDED_APK_URL || '').trim();
-      if (cleanUrl) {
-        const a = document.createElement('a');
-        a.href = cleanUrl;
-        a.download = 'Cebim_2027.apk';
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        return;
-      }
-
       const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-      const fallbackBlob = new Blob([htmlContent], { type: 'application/vnd.android.package-archive' });
-      triggerBlobDownload(fallbackBlob, 'Cebim_2027.apk');
+      const blob = new Blob([htmlContent], { type: 'application/vnd.android.package-archive' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Cebim_2027.apk';
+      a.click();
+      URL.revokeObjectURL(url);
     }
 
     function getTodayDateKey() {
@@ -4421,7 +4387,12 @@
     function exportBackup() {
       const dataStr = JSON.stringify(state, null, 2);
       const blob = new Blob([dataStr], { type: 'application/json' });
-      triggerBlobDownload(blob, 'cebim_yedek_2027.json');
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'cebim_yedek_2027.json';
+      a.click();
+      URL.revokeObjectURL(url);
     }
 
     function importBackup(event) {
