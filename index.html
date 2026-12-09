@@ -21,15 +21,15 @@
       --primary-dark: #047857;
       --primary-soft: #d1fae5;
       --hero-grad: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      --hero-shadow: 0 12px 26px rgba(16, 185, 129, 0.24);
+      --hero-shadow: 0 10px 22px rgba(16, 185, 129, 0.22);
       --danger: #e11d48;
       --danger-soft: #ffe4e6;
       --warning: #d97706;
       --warning-soft: #fef3c7;
       --info: #0284c7;
       --info-soft: #e0f2fe;
-      --nav-height: 70px;
-      --ad-safe-area: 26px;
+      --nav-height: 64px;
+      --ad-safe-area: 22px;
       --ad-bar-color: #ffffff;
       --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
@@ -45,7 +45,7 @@
       --primary-dark: #059669;
       --primary-soft: rgba(16, 185, 129, 0.18);
       --hero-grad: linear-gradient(135deg, #065f46 0%, #0f766e 100%);
-      --hero-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+      --hero-shadow: 0 12px 24px rgba(0, 0, 0, 0.42);
       --ad-bar-color: #131c2e;
     }
 
@@ -67,15 +67,17 @@
     body {
       background-color: var(--bg);
       color: var(--text);
-      padding-bottom: calc(var(--nav-height) + var(--ad-safe-area) + 20px);
+      padding-bottom: calc(var(--nav-height) + var(--ad-safe-area) + 16px);
       min-height: 100vh;
+      font-size: 14px;
+      line-height: 1.35;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     @keyframes fadeSlideUp {
       from {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(6px);
       }
       to {
         opacity: 1;
@@ -93,8 +95,8 @@
       width: calc(100% - 24px);
       max-width: 560px;
       z-index: 160;
-      border-radius: 14px;
-      padding: 10px 14px;
+      border-radius: 12px;
+      padding: 9px 12px;
       border: 1.5px solid var(--border);
       background: var(--surface);
       color: var(--text);
@@ -103,7 +105,7 @@
       justify-content: space-between;
       gap: 10px;
       pointer-events: none;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, visibility 0.22s ease;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, visibility 0.2s ease;
     }
 
     .top-toast-banner.visible {
@@ -144,7 +146,7 @@
       border: 1px solid currentColor;
       color: inherit;
       border-radius: 8px;
-      padding: 5px 9px;
+      padding: 4px 8px;
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
@@ -160,13 +162,13 @@
         background: #fee2e2;
         border-color: #ef4444;
         color: #991b1b;
-        box-shadow: 0 10px 24px rgba(220, 38, 38, 0.28);
+        box-shadow: 0 10px 24px rgba(220, 38, 38, 0.25);
       }
       50% {
         background: #fca5a5;
         border-color: #dc2626;
         color: #7f1d1d;
-        box-shadow: 0 12px 28px rgba(220, 38, 38, 0.42);
+        box-shadow: 0 12px 28px rgba(220, 38, 38, 0.38);
       }
     }
 
@@ -175,13 +177,13 @@
         background: #450a0a;
         border-color: #ef4444;
         color: #fecaca;
-        box-shadow: 0 10px 26px rgba(239, 68, 68, 0.35);
+        box-shadow: 0 10px 26px rgba(239, 68, 68, 0.32);
       }
       50% {
         background: #7f1d1d;
         border-color: #f87171;
         color: #ffffff;
-        box-shadow: 0 14px 30px rgba(239, 68, 68, 0.5);
+        box-shadow: 0 14px 30px rgba(239, 68, 68, 0.45);
       }
     }
 
@@ -190,13 +192,13 @@
         background: #d1fae5;
         border-color: #10b981;
         color: #065f46;
-        box-shadow: 0 10px 24px rgba(16, 185, 129, 0.26);
+        box-shadow: 0 10px 24px rgba(16, 185, 129, 0.24);
       }
       50% {
         background: #6ee7b7;
         border-color: #059669;
         color: #064e3b;
-        box-shadow: 0 12px 28px rgba(16, 185, 129, 0.42);
+        box-shadow: 0 12px 28px rgba(16, 185, 129, 0.38);
       }
     }
 
@@ -205,13 +207,13 @@
         background: #064e3b;
         border-color: #10b981;
         color: #a7f3d0;
-        box-shadow: 0 10px 26px rgba(16, 185, 129, 0.35);
+        box-shadow: 0 10px 26px rgba(16, 185, 129, 0.32);
       }
       50% {
         background: #047857;
         border-color: #34d399;
         color: #ffffff;
-        box-shadow: 0 14px 30px rgba(52, 211, 153, 0.5);
+        box-shadow: 0 14px 30px rgba(52, 211, 153, 0.45);
       }
     }
 
@@ -237,44 +239,42 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 24px 20px 28px;
+      padding: 20px 18px 24px;
       background: var(--bg);
     }
 
     .auth-top-spacer {
-      flex: 0.4;
+      flex: 0.35;
     }
 
     .auth-box {
       width: 100%;
-      max-width: 420px;
+      max-width: 400px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 24px 20px;
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+      border-radius: 20px;
+      padding: 22px 18px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
       text-align: center;
-      animation: fadeSlideUp 0.28s ease-out;
+      animation: fadeSlideUp 0.25s ease-out;
     }
 
     .auth-bottom-bar {
       width: 100%;
-      max-width: 420px;
-      margin-top: 18px;
+      max-width: 400px;
+      margin-top: 14px;
     }
 
     .auth-logo {
-      width: 72px;
-      height: 72px;
-      border-radius: 18px;
-      background: #ffffff;
-      border: 1px solid var(--border);
+      width: 64px;
+      height: 64px;
+      background: transparent;
+      border: none;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 12px;
+      margin: 0 auto 10px;
       overflow: hidden;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
     }
 
     .auth-logo svg,
@@ -286,37 +286,37 @@
 
     .auth-box h1 {
       font-family: var(--font-display);
-      font-size: 23px;
+      font-size: 21px;
       font-weight: 800;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       color: var(--text);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .auth-box p {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--text-muted);
-      line-height: 1.45;
-      margin-bottom: 16px;
+      line-height: 1.4;
+      margin-bottom: 14px;
     }
 
     .auth-buttons {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .auth-error {
       background: var(--danger-soft);
       border: 1px solid #fecdd3;
       color: #be123c;
-      border-radius: 12px;
-      padding: 10px 12px;
+      border-radius: 10px;
+      padding: 9px 11px;
       font-size: 12px;
       font-weight: 700;
-      margin-top: 12px;
+      margin-top: 10px;
       display: none;
-      line-height: 1.45;
+      line-height: 1.4;
       text-align: left;
     }
 
@@ -347,13 +347,13 @@
     }
 
     .period-close-btn {
-      width: 34px;
-      height: 34px;
-      background: rgba(15, 23, 42, 0.25);
+      width: 30px;
+      height: 30px;
+      background: rgba(15, 23, 42, 0.24);
       border: 1.5px solid rgba(255, 255, 255, 0.85);
       color: #ffffff;
-      border-radius: 11px;
-      font-size: 15px;
+      border-radius: 9px;
+      font-size: 13px;
       line-height: 1;
       cursor: pointer;
       display: inline-flex;
@@ -362,7 +362,6 @@
       flex-shrink: 0;
       opacity: 1 !important;
       filter: none !important;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
       transition: transform 0.14s ease, background-color 0.16s ease;
     }
 
@@ -389,11 +388,11 @@
       background: rgba(254, 243, 199, 0.95);
       color: #92400e;
       border: 1px solid #f59e0b;
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 11.5px;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 11px;
       font-weight: 800;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       opacity: 1 !important;
       filter: none !important;
     }
@@ -405,47 +404,45 @@
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 11px 12px;
+      padding: 9px 12px;
       position: sticky;
       top: 0;
       z-index: 50;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
       transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .header-inner {
-      max-width: 600px;
+      max-width: 640px;
       margin: 0 auto;
     }
 
     .top-bar {
       display: flex;
-      align-items: stretch;
+      align-items: center;
       justify-content: space-between;
       gap: 9px;
-      margin-bottom: 10px;
-      min-height: 69px;
+      margin-bottom: 8px;
+      min-height: 54px;
     }
 
     .brand-icon {
-      width: 69px;
-      height: 69px;
-      border-radius: 16px;
-      background: #ffffff;
-      border: 1px solid var(--border);
+      width: 54px;
+      height: 54px;
+      background: transparent;
+      border: none;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
     }
 
     .brand-content {
       flex: 1;
       min-width: 0;
       display: flex;
-      align-items: stretch;
+      align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
@@ -455,15 +452,15 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: 1px 0;
+      justify-content: center;
+      gap: 2px;
     }
 
     .brand-title h1 {
       font-family: var(--font-display);
-      font-size: 16.5px;
+      font-size: 15.5px;
       font-weight: 800;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       line-height: 1.1;
       color: var(--text);
       white-space: nowrap;
@@ -473,12 +470,10 @@
 
     .brand-owner-name {
       font-family: var(--font-display);
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-muted);
       font-weight: 700;
-      letter-spacing: 0.01em;
       line-height: 1.15;
-      display: block;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -486,37 +481,35 @@
 
     .brand-last-update {
       font-family: var(--font-display);
-      font-size: 10.5px;
+      font-size: 10px;
       color: var(--text-muted);
-      font-weight: 700;
+      font-weight: 600;
       line-height: 1.15;
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 6px;
-      max-width: 112px;
       white-space: nowrap;
     }
 
     .header-actions-col {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: center;
       align-items: stretch;
-      gap: 5px;
+      gap: 4px;
       flex-shrink: 0;
     }
 
     .header-actions {
       display: flex;
-      gap: 5px;
+      gap: 4px;
       flex-shrink: 0;
       align-items: center;
     }
 
     .history-actions-row {
       display: flex;
-      gap: 5px;
+      gap: 4px;
       align-items: stretch;
       width: 100%;
     }
@@ -526,10 +519,10 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
-      height: 32px;
-      padding: 0 7px;
-      border-radius: 9px;
-      font-size: 11px;
+      height: 26px;
+      padding: 0 6px;
+      border-radius: 8px;
+      font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -553,10 +546,10 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 0 9px;
-      height: 32px;
-      border-radius: 9px;
-      font-size: 11px;
+      padding: 0 8px;
+      height: 28px;
+      border-radius: 8px;
+      font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -574,11 +567,11 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
-      width: 32px;
-      height: 32px;
+      width: 28px;
+      height: 28px;
       padding: 0;
-      border-radius: 9px;
-      font-size: 15px;
+      border-radius: 8px;
+      font-size: 13.5px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -595,16 +588,16 @@
       background: linear-gradient(135deg, #0f172a, #1e293b);
       border: 1px solid #334155;
       color: #ffffff;
-      padding: 0 9px;
-      height: 32px;
-      border-radius: 9px;
-      font-size: 11px;
+      padding: 0 8px;
+      height: 28px;
+      border-radius: 8px;
+      font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 3px;
       white-space: nowrap;
       transition: transform 0.14s ease;
     }
@@ -617,14 +610,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 16px;
-      height: 16px;
-      border-radius: 5px;
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
       background: linear-gradient(135deg, #6366f1 0%, #06b6d4 100%);
       color: #ffffff;
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 800;
-      box-shadow: 0 2px 6px rgba(99, 102, 241, 0.35);
       flex-shrink: 0;
     }
 
@@ -635,25 +627,24 @@
       gap: 6px;
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 6px 8px;
+      border-radius: 11px;
+      padding: 4px 6px;
     }
 
     .month-btn {
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      font-size: 19px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 17px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
       transition: transform 0.14s ease, background-color 0.16s ease;
     }
 
@@ -670,13 +661,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      padding: 1px 4px;
+      gap: 8px;
     }
 
     .month-side-art {
-      width: 44px;
-      height: 36px;
+      width: 34px;
+      height: 28px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -687,30 +677,25 @@
       width: 100%;
       height: 100%;
       display: block;
-      overflow: visible;
     }
 
     .month-display .month-name {
       font-family: var(--font-display);
-      font-size: 21px;
-      font-weight: 900;
+      font-size: 17px;
+      font-weight: 800;
       letter-spacing: 0.04em;
-      line-height: 1.05;
-      color: #162032;
+      line-height: 1.1;
+      color: var(--text);
       text-transform: uppercase;
       text-align: center;
       white-space: nowrap;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85), 0 2px 4px rgba(15, 23, 42, 0.14);
-    }
-
-    body[data-mode="dark"] .month-display .month-name {
-      color: #f8fafc;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .container {
-      padding: 16px;
-      max-width: 600px;
+      padding: 12px;
+      max-width: 640px;
       margin: 0 auto;
       position: relative;
       z-index: 2;
@@ -722,59 +707,58 @@
 
     .page.active {
       display: block;
-      animation: fadeSlideUp 0.22s ease-out;
+      animation: fadeSlideUp 0.2s ease-out;
     }
 
     .ai-card {
       background: var(--surface);
       border: 1.5px solid var(--border);
-      border-radius: 18px;
-      padding: 14px;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
       display: none;
     }
 
     .ai-card.open {
       display: block;
-      animation: fadeSlideUp 0.2s ease-out;
+      animation: fadeSlideUp 0.18s ease-out;
     }
 
     .ai-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .ai-title {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
       color: var(--text);
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
     }
 
     .ai-hint {
       font-size: 11px;
       color: var(--text-muted);
-      margin-bottom: 8px;
-      line-height: 1.4;
+      margin-bottom: 7px;
+      line-height: 1.35;
     }
 
     .ai-textarea {
       width: 100%;
-      min-height: 62px;
+      min-height: 54px;
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 13px;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12.5px;
       color: var(--text);
       resize: vertical;
       outline: none;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
 
     .ai-textarea:focus {
@@ -789,7 +773,7 @@
 
     .ai-actions .btn {
       flex: 1;
-      min-width: 120px;
+      min-width: 110px;
     }
 
     .ai-status {
@@ -797,17 +781,16 @@
       font-weight: 700;
       color: var(--text-muted);
       margin-top: 6px;
-      min-height: 15px;
-      line-height: 1.4;
+      min-height: 14px;
     }
 
     .ai-preview {
-      margin-top: 8px;
+      margin-top: 7px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 12px;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 11.5px;
       display: none;
     }
 
@@ -818,106 +801,99 @@
     .ai-preview-row {
       display: flex;
       justify-content: space-between;
-      margin-bottom: 4px;
+      gap: 8px;
+      margin-bottom: 3px;
     }
 
     .hero-card {
       background: var(--hero-grad);
-      border-radius: 22px;
-      padding: 18px 20px;
-      margin-bottom: 16px;
+      border-radius: 16px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
       box-shadow: var(--hero-shadow);
       color: #ffffff;
       transition: transform 0.2s ease, box-shadow 0.25s ease;
     }
 
-    @media (hover: hover) and (pointer: fine) {
-      .hero-card:hover {
-        transform: translateY(-2px);
-      }
-    }
-
     .hero-card.negative {
       background: linear-gradient(135deg, #f43f5e 0%, #be123c 100%);
-      box-shadow: 0 12px 26px rgba(244, 63, 94, 0.26);
+      box-shadow: 0 10px 22px rgba(244, 63, 94, 0.24);
     }
 
     .hero-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 8px;
+      margin-bottom: 4px;
     }
 
     .hero-title-group {
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 5px;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
       min-width: 0;
       flex: 1;
     }
 
     .hero-label {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.5px;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.92);
+      color: rgba(255, 255, 255, 0.94);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 100%;
     }
 
     .hero-badge {
       background: rgba(255, 255, 255, 0.2);
       border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 3px 9px;
+      padding: 2px 7px;
       border-radius: 999px;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       color: #ffffff;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       white-space: nowrap;
     }
 
     .hero-amount {
       font-family: var(--font-display);
-      font-size: 34px;
+      font-size: 26px;
       font-weight: 800;
-      letter-spacing: -0.6px;
-      line-height: 1.12;
-      margin: 4px 0 14px;
+      letter-spacing: -0.4px;
+      line-height: 1.15;
+      margin: 2px 0 9px;
       color: #ffffff;
     }
 
     .hero-footer {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 14px;
-      background: rgba(15, 23, 42, 0.14);
-      font-size: 12.5px;
-      font-weight: 600;
-    }
-
-    .hero-footer > span:last-child {
-      text-align: right;
-    }
-
-    .hero-account-row {
-      margin-top: 10px;
-      padding: 9px 12px 2px;
-      border-top: 1px solid rgba(255, 255, 255, 0.22);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 12px;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.14);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .hero-account-row {
+      margin-top: 6px;
+      padding: 6px 4px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
       color: rgba(255, 255, 255, 0.95);
       font-weight: 600;
     }
@@ -925,24 +901,25 @@
     .summary-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
     .stat-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
+      border-radius: 12px;
+      padding: 9px 11px;
       cursor: pointer;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-      transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      min-width: 0;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+      transition: transform 0.14s ease, box-shadow 0.18s ease, opacity 0.2s ease;
     }
 
     @media (hover: hover) and (pointer: fine) {
       .stat-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+        transform: translateY(-1px);
+        box-shadow: 0 5px 12px rgba(15, 23, 42, 0.06);
       }
     }
 
@@ -951,11 +928,11 @@
     }
 
     .stat-card.stat-red {
-      border-left: 4px solid #dc2626;
+      border-left: 3px solid #dc2626;
     }
 
     .stat-card.stat-blue {
-      border-left: 4px solid #2563eb;
+      border-left: 3px solid #2563eb;
     }
 
     .stat-card.person-paid {
@@ -968,18 +945,19 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
-      font-size: 13px;
+      gap: 4px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--text-muted);
-      margin-bottom: 8px;
+      margin-bottom: 3px;
     }
 
     .stat-title-group {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       min-width: 0;
+      flex: 1;
     }
 
     .stat-title-group span {
@@ -992,8 +970,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 20px;
-      height: 20px;
+      width: 17px;
+      height: 17px;
       border-radius: 50%;
       background: #ffffff;
       border: 1px solid var(--border);
@@ -1011,8 +989,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 20px;
-      height: 20px;
+      width: 17px;
+      height: 17px;
       border-radius: 50%;
       background: #ffffff;
       border: 1px solid var(--border);
@@ -1027,13 +1005,13 @@
     }
 
     .paid-tick-btn {
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
       border: 1.5px solid var(--border);
       background: var(--surface-2);
       color: var(--text-muted);
-      font-size: 13px;
+      font-size: 11px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
@@ -1041,13 +1019,6 @@
       cursor: pointer;
       flex-shrink: 0;
       transition: transform 0.14s ease, background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .paid-tick-btn:hover {
-        border-color: var(--primary);
-        color: var(--primary);
-      }
     }
 
     .paid-tick-btn:active {
@@ -1058,31 +1029,43 @@
       background: var(--primary);
       border-color: var(--primary);
       color: #ffffff;
-      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.3);
     }
 
     .stat-value {
       font-family: var(--font-display);
-      font-size: 19px;
+      font-size: 15.5px;
       font-weight: 800;
-      margin-bottom: 4px;
+      line-height: 1.2;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .stat-sub {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-muted);
       font-weight: 500;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .stat-account-line {
-      margin-top: 6px;
-      padding-top: 6px;
+      margin-top: 4px;
+      padding-top: 4px;
       border-top: 1px solid var(--border);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       color: var(--primary);
       display: flex;
       justify-content: space-between;
+      gap: 4px;
+    }
+
+    .stat-account-line span:last-child {
+      white-space: nowrap;
     }
 
     .text-green { color: var(--primary); }
@@ -1093,42 +1076,71 @@
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 16px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 11px;
+      min-width: 0;
+      box-shadow: 0 1px 6px rgba(15, 23, 42, 0.03);
       transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .card.red-accent {
-      border-top: 4px solid #ef4444;
+      border-top: 3px solid #ef4444;
     }
 
     .card.blue-accent {
-      border-top: 4px solid #2563eb;
+      border-top: 3px solid #2563eb;
     }
 
     .card-title {
-      font-size: 15px;
+      font-size: 13.5px;
       font-weight: 800;
-      margin-bottom: 12px;
+      margin-bottom: 9px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       color: var(--text);
+    }
+
+    .card-title > span:first-child {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .card-title > span:last-child {
+      flex-shrink: 0;
+      white-space: nowrap;
     }
 
     .form-row {
       display: flex;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
+      align-items: flex-end;
+      flex-wrap: wrap;
     }
 
     .form-group {
-      flex: 1;
+      flex: 1 1 140px;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       gap: 4px;
+    }
+
+    .form-group-compact {
+      flex: 0 0 120px;
+      min-width: 105px;
+    }
+
+    @media (max-width: 480px) {
+      .form-group-compact {
+        flex: 1 1 100%;
+        min-width: 0;
+      }
     }
 
     label {
@@ -1142,9 +1154,9 @@
       background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 11px 12px;
-      border-radius: 11px;
-      font-size: 14px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 13px;
       font-weight: 500;
       outline: none;
       transition: border-color 0.16s ease, background-color 0.16s ease;
@@ -1159,12 +1171,12 @@
       background: var(--primary);
       color: #ffffff;
       border: none;
-      padding: 11px 14px;
-      border-radius: 11px;
-      font-size: 13px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
       transition: transform 0.14s ease, background-color 0.18s ease;
     }
 
@@ -1215,55 +1227,49 @@
     .item-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .list-item {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 12px;
+      border-radius: 10px;
+      padding: 8px 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      transition: transform 0.15s ease, box-shadow 0.18s ease;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .list-item:hover {
-        transform: translateX(2px);
-        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
-      }
+      gap: 8px;
+      min-width: 0;
+      transition: transform 0.14s ease, box-shadow 0.16s ease;
     }
 
     .list-item.installment-highlight {
-      border-left: 4px solid var(--warning);
+      border-left: 3px solid var(--warning);
     }
 
     .list-item.red-item {
-      border-left: 4px solid #ef4444;
+      border-left: 3px solid #ef4444;
     }
 
     .list-item.blue-item {
-      border-left: 4px solid #2563eb;
+      border-left: 3px solid #2563eb;
     }
 
     .list-item.paid {
-      opacity: 0.72;
-      border-left: 4px solid var(--primary);
+      opacity: 0.78;
+      border-left: 3px solid var(--primary);
     }
 
     .list-item.last-installment-row {
       background: #ecfdf5;
       border-color: #34d399;
-      border-left: 4px solid #059669;
+      border-left: 3px solid #059669;
     }
 
     body[data-mode="dark"] .list-item.last-installment-row {
       background: rgba(16, 185, 129, 0.16);
       border-color: rgba(52, 211, 153, 0.55);
-      border-left: 4px solid #10b981;
+      border-left: 3px solid #10b981;
     }
 
     .badge-last-inst {
@@ -1271,11 +1277,10 @@
       background: #059669;
       color: #ffffff;
       font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 6px;
-      font-size: 10px;
-      margin-right: 5px;
-      letter-spacing: 0.03em;
+      padding: 1.5px 5px;
+      border-radius: 5px;
+      font-size: 9.5px;
+      margin-right: 4px;
       vertical-align: middle;
       flex-shrink: 0;
     }
@@ -1291,19 +1296,35 @@
     }
 
     .item-title {
-      font-size: 14px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--text);
+      line-height: 1.25;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    #page-bills .item-title,
+    #homePendingBills .item-title {
+      font-size: 12px;
+    }
+
+    #page-bills .item-meta,
+    #homePendingBills .item-meta {
+      font-size: 10.5px;
+    }
+
+    #page-bills .item-amount,
+    #homePendingBills .item-amount {
+      font-size: 12.5px;
     }
 
     .list-item.installment-row {
       display: flex;
       flex-direction: column;
       align-items: stretch;
-      gap: 6px;
+      gap: 4px;
     }
 
     .list-item.installment-row .item-info {
@@ -1313,7 +1334,7 @@
     .list-item.installment-row .item-title {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: clip;
@@ -1331,8 +1352,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-top: 4px;
+      gap: 8px;
+      margin-top: 2px;
     }
 
     .list-item.installment-row .item-meta {
@@ -1346,13 +1367,14 @@
 
     .list-item.installment-row .item-right {
       flex-shrink: 0;
-      gap: 8px;
+      gap: 6px;
     }
 
     .item-meta {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--text-muted);
-      margin-top: 3px;
+      margin-top: 2px;
+      line-height: 1.25;
     }
 
     .badge-inst {
@@ -1360,10 +1382,10 @@
       background: var(--warning-soft);
       color: var(--warning);
       font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 6px;
-      font-size: 11px;
-      margin-right: 5px;
+      padding: 1.5px 6px;
+      border-radius: 5px;
+      font-size: 10px;
+      margin-right: 4px;
       vertical-align: middle;
       flex-shrink: 0;
     }
@@ -1373,10 +1395,10 @@
       background: var(--primary-soft);
       color: var(--primary);
       font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 6px;
-      font-size: 11px;
-      margin-right: 5px;
+      padding: 1.5px 6px;
+      border-radius: 5px;
+      font-size: 10px;
+      margin-right: 4px;
       vertical-align: middle;
       flex-shrink: 0;
     }
@@ -1386,10 +1408,10 @@
       background: #fee2e2;
       color: #dc2626;
       font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 6px;
-      font-size: 11px;
-      margin-right: 5px;
+      padding: 1.5px 6px;
+      border-radius: 5px;
+      font-size: 10px;
+      margin-right: 4px;
       vertical-align: middle;
       flex-shrink: 0;
     }
@@ -1399,10 +1421,10 @@
       background: #dbeafe;
       color: #1d4ed8;
       font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 6px;
-      font-size: 11px;
-      margin-right: 5px;
+      padding: 1.5px 6px;
+      border-radius: 5px;
+      font-size: 10px;
+      margin-right: 4px;
       vertical-align: middle;
       flex-shrink: 0;
     }
@@ -1410,12 +1432,13 @@
     .item-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .item-amount {
       font-family: var(--font-display);
-      font-size: 15px;
+      font-size: 13px;
       font-weight: 800;
       white-space: nowrap;
     }
@@ -1424,15 +1447,16 @@
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text-muted);
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
+      width: 27px;
+      height: 27px;
+      border-radius: 7px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 14px;
+      font-size: 12.5px;
       font-weight: 700;
+      flex-shrink: 0;
       transition: transform 0.14s ease, background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
     }
 
@@ -1469,8 +1493,8 @@
     .daily-rows {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      max-height: 440px;
+      gap: 6px;
+      max-height: 400px;
       overflow-y: auto;
       padding-right: 2px;
       position: relative;
@@ -1478,8 +1502,8 @@
 
     .daily-row {
       display: grid;
-      grid-template-columns: 42px 1fr 115px 34px;
-      gap: 6px;
+      grid-template-columns: 38px 1fr 105px 28px;
+      gap: 5px;
       align-items: center;
     }
 
@@ -1489,27 +1513,27 @@
       z-index: 15;
       background: #d1fae5;
       border: 1px solid var(--primary);
-      border-radius: 12px;
-      padding: 6px 6px;
-      box-shadow: 0 4px 10px rgba(5, 150, 105, 0.14);
+      border-radius: 10px;
+      padding: 5px;
+      box-shadow: 0 3px 8px rgba(5, 150, 105, 0.12);
     }
 
     body[data-mode="dark"] .daily-row.first-entry-row {
       background: #10322b;
       border-color: var(--primary);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.42);
     }
 
     .row-num {
-      font-size: 11px;
+      font-size: 10px;
       color: var(--text-muted);
       text-align: center;
       font-weight: 700;
     }
 
     .daily-row input {
-      padding: 9px 10px;
-      font-size: 13px;
+      padding: 7px 8px;
+      font-size: 12.5px;
     }
 
     nav.bottom-nav {
@@ -1524,9 +1548,10 @@
       justify-content: space-around;
       align-items: center;
       z-index: 100;
-      padding: 3px 3px;
-      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+      padding: 3px 6px;
+      box-shadow: 0 -3px 12px rgba(15, 23, 42, 0.05);
       gap: 2px;
+      overflow: visible;
     }
 
     .ad-spacer {
@@ -1541,6 +1566,9 @@
     }
 
     .nav-btn {
+      --nav-shift-x: 0px;
+      --nav-scale: 1;
+      --nav-shift-y: 0px;
       flex: 1;
       height: 100%;
       background: transparent;
@@ -1550,34 +1578,77 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 2px;
       cursor: pointer;
       border-radius: 10px;
-      padding: 4px 1px;
+      padding: 3px 2px;
       min-width: 0;
-      transition: all 0.16s ease;
+      position: relative;
+      z-index: 1;
+      transform: translate3d(var(--nav-shift-x), var(--nav-shift-y), 0) scale(var(--nav-scale));
+      transform-origin: center bottom;
+      transition:
+        transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 0.22s ease,
+        color 0.22s ease,
+        box-shadow 0.25s ease,
+        border-color 0.22s ease,
+        opacity 0.22s ease;
     }
 
     .nav-btn .nav-ico {
-      font-size: 19px;
+      font-size: 16px;
       line-height: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .nav-btn .nav-lbl {
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       max-width: 100%;
+      transition: font-weight 0.2s ease, letter-spacing 0.22s ease;
+    }
+
+    .nav-btn.nav-pushed-left {
+      --nav-shift-x: -7px;
+      --nav-scale: 0.92;
+      --nav-shift-y: 1px;
+      opacity: 0.84;
+      z-index: 2;
+    }
+
+    .nav-btn.nav-pushed-right {
+      --nav-shift-x: 7px;
+      --nav-scale: 0.92;
+      --nav-shift-y: 1px;
+      opacity: 0.84;
+      z-index: 2;
     }
 
     .nav-btn.active {
+      --nav-shift-x: 0px;
+      --nav-scale: 1.16;
+      --nav-shift-y: -5px;
       color: var(--primary);
       background: var(--primary-soft);
+      box-shadow: 0 8px 18px rgba(5, 150, 105, 0.26), 0 0 0 1.5px rgba(5, 150, 105, 0.28);
+      z-index: 10;
+      opacity: 1;
+    }
+
+    .nav-btn.active .nav-ico {
+      transform: scale(1.1);
+    }
+
+    .nav-btn.active .nav-lbl {
+      font-weight: 800;
+      letter-spacing: 0.01em;
     }
 
     .nav-btn.tab-person-red {
@@ -1596,6 +1667,7 @@
       color: #ffffff;
       background: #dc2626;
       border-color: #dc2626;
+      box-shadow: 0 8px 18px rgba(220, 38, 38, 0.32);
     }
 
     .nav-btn.tab-person-blue {
@@ -1614,12 +1686,13 @@
       color: #ffffff;
       background: #2563eb;
       border-color: #2563eb;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.32);
     }
 
     @media (min-width: 768px) {
       body {
-        padding-bottom: 40px;
-        font-size: 15px;
+        padding-bottom: 32px;
+        font-size: 14px;
       }
 
       .ad-spacer {
@@ -1628,15 +1701,11 @@
 
       .auth-box,
       .auth-bottom-bar {
-        max-width: 460px;
-      }
-
-      .auth-box {
-        padding: 32px 28px;
+        max-width: 430px;
       }
 
       header {
-        padding: 14px 24px 16px;
+        padding: 11px 20px 12px;
       }
 
       .header-inner {
@@ -1644,78 +1713,74 @@
       }
 
       .top-bar {
-        gap: 14px;
-        min-height: 81px;
+        gap: 12px;
+        min-height: 60px;
       }
 
       .brand-icon {
-        width: 81px;
-        height: 81px;
-        border-radius: 18px;
+        width: 60px;
+        height: 60px;
       }
 
       .brand-title h1 {
-        font-size: 21px;
-        letter-spacing: 0.1em;
+        font-size: 18px;
       }
 
       .brand-owner-name {
-        font-size: 14px;
+        font-size: 12.5px;
       }
 
       .brand-last-update {
-        font-size: 12px;
-        max-width: 138px;
-        gap: 10px;
+        font-size: 11px;
       }
 
       .header-actions {
-        gap: 8px;
+        gap: 6px;
       }
 
       .history-actions-row {
-        gap: 8px;
+        gap: 6px;
       }
 
       .btn-data, .btn-ai-toggle {
-        padding: 0 14px;
-        height: 38px;
-        font-size: 13px;
-        border-radius: 12px;
+        padding: 0 11px;
+        height: 32px;
+        font-size: 11.5px;
+        border-radius: 9px;
       }
 
       .btn-mode-toggle {
-        width: 38px;
-        height: 38px;
-        font-size: 17px;
-        border-radius: 12px;
+        width: 32px;
+        height: 32px;
+        font-size: 15px;
+        border-radius: 9px;
       }
 
       .btn-history {
-        height: 38px;
-        padding: 0 10px;
-        font-size: 12px;
-        border-radius: 12px;
+        height: 30px;
+        padding: 0 9px;
+        font-size: 11px;
+        border-radius: 9px;
       }
 
       .month-selector {
-        padding: 8px 14px;
-        margin-bottom: 12px;
+        padding: 6px 12px;
+        margin-bottom: 10px;
       }
 
       .month-btn {
-        width: 42px;
-        height: 42px;
-        font-size: 21px;
+        width: 36px;
+        height: 36px;
+        font-size: 19px;
       }
 
       .month-side-art {
-        width: 54px;
-        height: 42px;
+        width: 42px;
+        height: 32px;
       }
 
       .month-display .month-name {
-        font-size: 24px;
+        font-size: 20px;
       }
 
       nav.bottom-nav {
@@ -1723,102 +1788,110 @@
         height: auto;
         border-top: none;
         border-bottom: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 6px;
-        gap: 8px;
+        border-radius: 11px;
+        padding: 4px 8px;
+        gap: 6px;
         box-shadow: none;
         background: var(--bg);
       }
 
       .nav-btn {
         flex-direction: row;
-        gap: 7px;
-        padding: 11px 14px;
-        border-radius: 10px;
-        min-height: 44px;
+        gap: 6px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        min-height: 38px;
+        transform-origin: center center;
+      }
+
+      .nav-btn.nav-pushed-left {
+        --nav-shift-x: -9px;
+        --nav-scale: 0.94;
+        --nav-shift-y: 0px;
+      }
+
+      .nav-btn.nav-pushed-right {
+        --nav-shift-x: 9px;
+        --nav-scale: 0.94;
+        --nav-shift-y: 0px;
+      }
+
+      .nav-btn.active {
+        --nav-shift-x: 0px;
+        --nav-scale: 1.1;
+        --nav-shift-y: -2px;
       }
 
       .nav-btn .nav-ico {
-        font-size: 17px;
+        font-size: 15px;
       }
 
       .nav-btn .nav-lbl {
-        font-size: 13px;
-        font-weight: 800;
+        font-size: 12px;
+        font-weight: 700;
       }
 
       .container {
         max-width: 1120px;
-        padding: 24px;
+        padding: 18px 20px;
       }
 
       .hero-card {
-        padding: 24px 28px;
-        border-radius: 24px;
-      }
-
-      .hero-title-group {
-        flex-direction: row;
-        align-items: center;
-        gap: 10px;
+        padding: 16px 20px;
+        border-radius: 18px;
       }
 
       .hero-amount {
-        font-size: 42px;
+        font-size: 32px;
       }
 
       .summary-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
       }
 
       .stat-card {
-        padding: 18px;
-        border-radius: 20px;
-      }
-
-      .stat-header {
-        font-size: 14px;
+        padding: 11px 13px;
+        border-radius: 13px;
       }
 
       .stat-value {
-        font-size: 23px;
-      }
-
-      .card {
-        padding: 22px;
-        border-radius: 20px;
-      }
-
-      .card-title {
         font-size: 17px;
       }
 
+      .card {
+        padding: 15px 16px;
+        border-radius: 15px;
+      }
+
+      .card-title {
+        font-size: 14.5px;
+      }
+
       .btn {
-        padding: 13px 18px;
-        font-size: 14px;
-        border-radius: 12px;
+        padding: 10px 14px;
+        font-size: 13px;
       }
 
       .btn-icon {
-        width: 36px;
-        height: 36px;
-        font-size: 15px;
+        width: 30px;
+        height: 30px;
+        font-size: 13px;
       }
 
       .daily-rows {
-        max-height: 520px;
+        max-height: 460px;
       }
 
       .daily-row {
-        grid-template-columns: 46px 1fr 160px 40px;
-        gap: 10px;
+        grid-template-columns: 42px 1fr 140px 32px;
+        gap: 8px;
       }
 
       #page-home.active {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px;
+        gap: 14px;
         align-items: start;
       }
 
@@ -1832,7 +1905,7 @@
       #page-home.active #homePendingBills {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
+        gap: 8px;
       }
 
       #page-income.active,
@@ -1842,7 +1915,7 @@
       #page-blue.active {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px;
+        gap: 14px;
         align-items: start;
       }
 
@@ -1870,19 +1943,19 @@
     .modal-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
+      border-radius: 16px;
+      padding: 16px;
       width: 100%;
-      max-width: 420px;
-      box-shadow: 0 20px 35px rgba(15, 23, 42, 0.18);
-      animation: fadeSlideUp 0.2s ease-out;
+      max-width: 400px;
+      box-shadow: 0 18px 32px rgba(15, 23, 42, 0.18);
+      animation: fadeSlideUp 0.18s ease-out;
     }
 
     .empty-msg {
       text-align: center;
       color: var(--text-muted);
-      font-size: 13px;
-      padding: 16px 8px;
+      font-size: 12px;
+      padding: 12px 8px;
       grid-column: 1 / -1;
     }
   </style>
@@ -1903,52 +1976,52 @@
       <div class="auth-logo">
         <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="CEBİM Logosu">
           <defs>
-            <linearGradient id="cRibbonOuterAuth" x1="12%" y1="15%" x2="88%" y2="90%">
-              <stop offset="0%" stop-color="#4ade80"></stop>
-              <stop offset="35%" stop-color="#16a34a"></stop>
-              <stop offset="72%" stop-color="#0f766e"></stop>
+            <linearGradient id="cOuterAuth" x1="10%" y1="12%" x2="90%" y2="92%">
+              <stop offset="0%" stop-color="#34d399"></stop>
+              <stop offset="38%" stop-color="#15803d"></stop>
+              <stop offset="76%" stop-color="#0f766e"></stop>
               <stop offset="100%" stop-color="#064e3b"></stop>
             </linearGradient>
-            <linearGradient id="cRibbonInnerAuth" x1="85%" y1="12%" x2="20%" y2="88%">
+            <linearGradient id="cRibbonFoldAuth" x1="88%" y1="14%" x2="18%" y2="86%">
               <stop offset="0%" stop-color="#6ee7b7"></stop>
-              <stop offset="50%" stop-color="#10b981"></stop>
+              <stop offset="52%" stop-color="#10b981"></stop>
               <stop offset="100%" stop-color="#047857"></stop>
             </linearGradient>
-            <linearGradient id="starFacetLightAuth" x1="0%" y1="0%" x2="100%" y2="100%">
+            <linearGradient id="starLitAuth" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#a7f3d0"></stop>
-              <stop offset="55%" stop-color="#34d399"></stop>
-              <stop offset="100%" stop-color="#059669"></stop>
+              <stop offset="55%" stop-color="#22c55e"></stop>
+              <stop offset="100%" stop-color="#047857"></stop>
             </linearGradient>
-            <linearGradient id="starFacetDarkAuth" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#10b981"></stop>
-              <stop offset="100%" stop-color="#065f46"></stop>
+            <linearGradient id="starShadeAuth" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#059669"></stop>
+              <stop offset="100%" stop-color="#064e3b"></stop>
             </linearGradient>
-            <radialGradient id="starCoreAuth" cx="50%" cy="50%" r="50%">
+            <radialGradient id="starGlowAuth" cx="50%" cy="50%" r="50%">
               <stop offset="0%" stop-color="#ffffff"></stop>
-              <stop offset="32%" stop-color="#ecfdf5"></stop>
-              <stop offset="68%" stop-color="#34d399" stop-opacity="0.7"></stop>
+              <stop offset="28%" stop-color="#ecfdf5"></stop>
+              <stop offset="62%" stop-color="#34d399" stop-opacity="0.72"></stop>
               <stop offset="100%" stop-color="#10b981" stop-opacity="0"></stop>
             </radialGradient>
           </defs>
-          <path d="M 94 27 C 77 10, 44 10, 26 29 C 8 48, 8 76, 26 95 C 44 113, 77 113, 94 95 C 99 90, 93 83, 87 87 C 73 98, 49 97, 36 83 C 23 69, 23 49, 36 35 C 49 22, 73 21, 87 32 C 93 36, 99 31, 94 27 Z" fill="url(#cRibbonOuterAuth)"></path>
-          <path d="M 88 22 C 70 11, 43 13, 27 30 C 12 47, 12 74, 27 91 C 32 96, 38 92, 34 86 C 22 72, 22 49, 34 35 C 47 21, 71 20, 85 30 C 90 33, 94 26, 88 22 Z" fill="url(#cRibbonInnerAuth)" opacity="0.75"></path>
-          <path d="M 28 33 L 19 42 L 19 64 L 26 71 M 22 52 L 15 57 M 83 89 L 91 81 L 91 66" fill="none" stroke="#a7f3d0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"></path>
+          <path d="M 94 27 C 77 10, 44 10, 26 29 C 8 48, 8 76, 26 95 C 44 113, 77 113, 94 95 C 99 90, 93 83, 87 87 C 73 98, 49 97, 36 83 C 23 69, 23 49, 36 35 C 49 22, 73 21, 87 32 C 93 36, 99 31, 94 27 Z" fill="url(#cOuterAuth)"></path>
+          <path d="M 88 22 C 70 11, 43 13, 27 30 C 12 47, 12 74, 27 91 C 32 96, 38 92, 34 86 C 22 72, 22 49, 34 35 C 47 21, 71 20, 85 30 C 90 33, 94 26, 88 22 Z" fill="url(#cRibbonFoldAuth)" opacity="0.76"></path>
+          <path d="M 28 33 L 19 42 L 19 64 L 26 71 M 22 52 L 15 57 M 83 89 L 91 81 L 91 66" fill="none" stroke="#a7f3d0" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"></path>
           <g transform="translate(60,60)">
-            <polygon points="0,-24 6,-13 17,-17 13,-6 24,0 13,6 17,17 6,13 0,24 -6,13 -17,17 -13,6 -24,0 -13,-6 -17,-17 -6,-13" fill="url(#starFacetDarkAuth)"></polygon>
-            <polygon points="0,-24 6,-13 0,0" fill="url(#starFacetLightAuth)"></polygon>
-            <polygon points="17,-17 13,-6 0,0" fill="url(#starFacetLightAuth)"></polygon>
-            <polygon points="24,0 13,6 0,0" fill="url(#starFacetLightAuth)"></polygon>
-            <polygon points="17,17 6,13 0,0" fill="url(#starFacetLightAuth)"></polygon>
-            <polygon points="0,24 -6,13 0,0" fill="url(#starFacetLightAuth)"></polygon>
-            <polygon points="-17,17 -13,6 0,0" fill="url(#starFacetLightAuth)"></polygon>
-            <polygon points="-24,0 -13,-6 0,0" fill="url(#starFacetLightAuth)"></polygon>
-            <polygon points="-17,-17 -6,-13 0,0" fill="url(#starFacetLightAuth)"></polygon>
-            <line x1="-22" y1="0" x2="22" y2="0" stroke="#ffffff" stroke-width="1.3" opacity="0.85"></line>
-            <line x1="0" y1="-22" x2="0" y2="22" stroke="#ffffff" stroke-width="1.3" opacity="0.85"></line>
+            <polygon points="0,-24 6,-13 17,-17 13,-6 24,0 13,6 17,17 6,13 0,24 -6,13 -17,17 -13,6 -24,0 -13,-6 -17,-17 -6,-13" fill="url(#starShadeAuth)"></polygon>
+            <polygon points="0,-24 6,-13 0,0" fill="url(#starLitAuth)"></polygon>
+            <polygon points="17,-17 13,-6 0,0" fill="url(#starLitAuth)"></polygon>
+            <polygon points="24,0 13,6 0,0" fill="url(#starLitAuth)"></polygon>
+            <polygon points="17,17 6,13 0,0" fill="url(#starLitAuth)"></polygon>
+            <polygon points="0,24 -6,13 0,0" fill="url(#starLitAuth)"></polygon>
+            <polygon points="-17,17 -13,6 0,0" fill="url(#starLitAuth)"></polygon>
+            <polygon points="-24,0 -13,-6 0,0" fill="url(#starLitAuth)"></polygon>
+            <polygon points="-17,-17 -6,-13 0,0" fill="url(#starLitAuth)"></polygon>
+            <line x1="-22" y1="0" x2="22" y2="0" stroke="#ffffff" stroke-width="1.25" opacity="0.85"></line>
+            <line x1="0" y1="-22" x2="0" y2="22" stroke="#ffffff" stroke-width="1.25" opacity="0.85"></line>
             <line x1="-15" y1="-15" x2="15" y2="15" stroke="#d1fae5" stroke-width="1" opacity="0.7"></line>
             <line x1="15" y1="-15" x2="-15" y2="15" stroke="#d1fae5" stroke-width="1" opacity="0.7"></line>
-            <circle cx="0" cy="0" r="11" fill="url(#starCoreAuth)"></circle>
-            <circle cx="0" cy="0" r="3.4" fill="#ffffff"></circle>
+            <circle cx="0" cy="0" r="11" fill="url(#starGlowAuth)"></circle>
+            <circle cx="0" cy="0" r="3.2" fill="#ffffff"></circle>
           </g>
         </svg>
       </div>
@@ -1957,14 +2030,14 @@
         Güncel verileri almak için önce Google Drive oturumunu açın; giriş sonrası son sürüm otomatik yüklenir.
       </p>
       <div class="auth-buttons">
-        <button type="button" id="driveLoginPrimaryBtn" class="btn" style="background:#0284c7; padding:14px 16px; font-size:14px;" onclick="connectGoogleDrive()">
+        <button type="button" id="driveLoginPrimaryBtn" class="btn" style="background:#0284c7; padding:12px 14px; font-size:13px;" onclick="connectGoogleDrive()">
           🔐 Google Drive Oturumunu Aç ve Son Sürümü Yükle
         </button>
       </div>
       <div class="auth-error" id="authErrorBox"></div>
     </div>
     <div class="auth-bottom-bar">
-      <button type="button" id="copyAppCodeBtn" class="btn btn-secondary" style="padding:13px 16px; font-size:13px;" onclick="copyAppSourceCode(this)">
+      <button type="button" id="copyAppCodeBtn" class="btn btn-secondary" style="padding:11px 14px; font-size:12.5px;" onclick="copyAppSourceCode(this)">
         📋 Uygulama kodu kopyala
       </button>
     </div>
@@ -1977,52 +2050,52 @@
           <div class="brand-icon">
             <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="CEBİM Logosu">
               <defs>
-                <linearGradient id="cRibbonOuterHdr" x1="12%" y1="15%" x2="88%" y2="90%">
-                  <stop offset="0%" stop-color="#4ade80"></stop>
-                  <stop offset="35%" stop-color="#16a34a"></stop>
-                  <stop offset="72%" stop-color="#0f766e"></stop>
+                <linearGradient id="cOuterHdr" x1="10%" y1="12%" x2="90%" y2="92%">
+                  <stop offset="0%" stop-color="#34d399"></stop>
+                  <stop offset="38%" stop-color="#15803d"></stop>
+                  <stop offset="76%" stop-color="#0f766e"></stop>
                   <stop offset="100%" stop-color="#064e3b"></stop>
                 </linearGradient>
-                <linearGradient id="cRibbonInnerHdr" x1="85%" y1="12%" x2="20%" y2="88%">
+                <linearGradient id="cRibbonFoldHdr" x1="88%" y1="14%" x2="18%" y2="86%">
                   <stop offset="0%" stop-color="#6ee7b7"></stop>
-                  <stop offset="50%" stop-color="#10b981"></stop>
+                  <stop offset="52%" stop-color="#10b981"></stop>
                   <stop offset="100%" stop-color="#047857"></stop>
                 </linearGradient>
-                <linearGradient id="starFacetLightHdr" x1="0%" y1="0%" x2="100%" y2="100%">
+                <linearGradient id="starLitHdr" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#a7f3d0"></stop>
-                  <stop offset="55%" stop-color="#34d399"></stop>
-                  <stop offset="100%" stop-color="#059669"></stop>
+                  <stop offset="55%" stop-color="#22c55e"></stop>
+                  <stop offset="100%" stop-color="#047857"></stop>
                 </linearGradient>
-                <linearGradient id="starFacetDarkHdr" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#10b981"></stop>
-                  <stop offset="100%" stop-color="#065f46"></stop>
+                <linearGradient id="starShadeHdr" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#059669"></stop>
+                  <stop offset="100%" stop-color="#064e3b"></stop>
                 </linearGradient>
-                <radialGradient id="starCoreHdr" cx="50%" cy="50%" r="50%">
+                <radialGradient id="starGlowHdr" cx="50%" cy="50%" r="50%">
                   <stop offset="0%" stop-color="#ffffff"></stop>
-                  <stop offset="32%" stop-color="#ecfdf5"></stop>
-                  <stop offset="68%" stop-color="#34d399" stop-opacity="0.7"></stop>
+                  <stop offset="28%" stop-color="#ecfdf5"></stop>
+                  <stop offset="62%" stop-color="#34d399" stop-opacity="0.72"></stop>
                   <stop offset="100%" stop-color="#10b981" stop-opacity="0"></stop>
                 </radialGradient>
               </defs>
-              <path d="M 94 27 C 77 10, 44 10, 26 29 C 8 48, 8 76, 26 95 C 44 113, 77 113, 94 95 C 99 90, 93 83, 87 87 C 73 98, 49 97, 36 83 C 23 69, 23 49, 36 35 C 49 22, 73 21, 87 32 C 93 36, 99 31, 94 27 Z" fill="url(#cRibbonOuterHdr)"></path>
-              <path d="M 88 22 C 70 11, 43 13, 27 30 C 12 47, 12 74, 27 91 C 32 96, 38 92, 34 86 C 22 72, 22 49, 34 35 C 47 21, 71 20, 85 30 C 90 33, 94 26, 88 22 Z" fill="url(#cRibbonInnerHdr)" opacity="0.75"></path>
-              <path d="M 28 33 L 19 42 L 19 64 L 26 71 M 22 52 L 15 57 M 83 89 L 91 81 L 91 66" fill="none" stroke="#a7f3d0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"></path>
+              <path d="M 94 27 C 77 10, 44 10, 26 29 C 8 48, 8 76, 26 95 C 44 113, 77 113, 94 95 C 99 90, 93 83, 87 87 C 73 98, 49 97, 36 83 C 23 69, 23 49, 36 35 C 49 22, 73 21, 87 32 C 93 36, 99 31, 94 27 Z" fill="url(#cOuterHdr)"></path>
+              <path d="M 88 22 C 70 11, 43 13, 27 30 C 12 47, 12 74, 27 91 C 32 96, 38 92, 34 86 C 22 72, 22 49, 34 35 C 47 21, 71 20, 85 30 C 90 33, 94 26, 88 22 Z" fill="url(#cRibbonFoldHdr)" opacity="0.76"></path>
+              <path d="M 28 33 L 19 42 L 19 64 L 26 71 M 22 52 L 15 57 M 83 89 L 91 81 L 91 66" fill="none" stroke="#a7f3d0" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"></path>
               <g transform="translate(60,60)">
-                <polygon points="0,-24 6,-13 17,-17 13,-6 24,0 13,6 17,17 6,13 0,24 -6,13 -17,17 -13,6 -24,0 -13,-6 -17,-17 -6,-13" fill="url(#starFacetDarkHdr)"></polygon>
-                <polygon points="0,-24 6,-13 0,0" fill="url(#starFacetLightHdr)"></polygon>
-                <polygon points="17,-17 13,-6 0,0" fill="url(#starFacetLightHdr)"></polygon>
-                <polygon points="24,0 13,6 0,0" fill="url(#starFacetLightHdr)"></polygon>
-                <polygon points="17,17 6,13 0,0" fill="url(#starFacetLightHdr)"></polygon>
-                <polygon points="0,24 -6,13 0,0" fill="url(#starFacetLightHdr)"></polygon>
-                <polygon points="-17,17 -13,6 0,0" fill="url(#starFacetLightHdr)"></polygon>
-                <polygon points="-24,0 -13,-6 0,0" fill="url(#starFacetLightHdr)"></polygon>
-                <polygon points="-17,-17 -6,-13 0,0" fill="url(#starFacetLightHdr)"></polygon>
-                <line x1="-22" y1="0" x2="22" y2="0" stroke="#ffffff" stroke-width="1.3" opacity="0.85"></line>
-                <line x1="0" y1="-22" x2="0" y2="22" stroke="#ffffff" stroke-width="1.3" opacity="0.85"></line>
+                <polygon points="0,-24 6,-13 17,-17 13,-6 24,0 13,6 17,17 6,13 0,24 -6,13 -17,17 -13,6 -24,0 -13,-6 -17,-17 -6,-13" fill="url(#starShadeHdr)"></polygon>
+                <polygon points="0,-24 6,-13 0,0" fill="url(#starLitHdr)"></polygon>
+                <polygon points="17,-17 13,-6 0,0" fill="url(#starLitHdr)"></polygon>
+                <polygon points="24,0 13,6 0,0" fill="url(#starLitHdr)"></polygon>
+                <polygon points="17,17 6,13 0,0" fill="url(#starLitHdr)"></polygon>
+                <polygon points="0,24 -6,13 0,0" fill="url(#starLitHdr)"></polygon>
+                <polygon points="-17,17 -13,6 0,0" fill="url(#starLitHdr)"></polygon>
+                <polygon points="-24,0 -13,-6 0,0" fill="url(#starLitHdr)"></polygon>
+                <polygon points="-17,-17 -6,-13 0,0" fill="url(#starLitHdr)"></polygon>
+                <line x1="-22" y1="0" x2="22" y2="0" stroke="#ffffff" stroke-width="1.25" opacity="0.85"></line>
+                <line x1="0" y1="-22" x2="0" y2="22" stroke="#ffffff" stroke-width="1.25" opacity="0.85"></line>
                 <line x1="-15" y1="-15" x2="15" y2="15" stroke="#d1fae5" stroke-width="1" opacity="0.7"></line>
                 <line x1="15" y1="-15" x2="-15" y2="15" stroke="#d1fae5" stroke-width="1" opacity="0.7"></line>
-                <circle cx="0" cy="0" r="11" fill="url(#starCoreHdr)"></circle>
-                <circle cx="0" cy="0" r="3.4" fill="#ffffff"></circle>
+                <circle cx="0" cy="0" r="11" fill="url(#starGlowHdr)"></circle>
+                <circle cx="0" cy="0" r="3.2" fill="#ffffff"></circle>
               </g>
             </svg>
           </div>
@@ -2184,7 +2257,7 @@
                 <span class="mini-face-badge" id="homeFaceRed"></span>
                 <span id="homeRedTitle">Abim Taksit</span>
               </div>
-              <button type="button" class="paid-tick-btn" id="homeTickRed" onclick="event.stopPropagation(); togglePersonMonthPaid('red')" title="Kalan paradan düşmek için işaretleyin">✓</button>
+              <button type="button" class="paid-tick-btn" id="homeTickRed" onclick="event.stopPropagation(); togglePersonMonthPaid('red')" title="Tiklendiğinde hesaptaki paraya eklenir, aylık kalan para sabit kalır">✓</button>
             </div>
             <div class="stat-value" style="color:#dc2626;" id="sumRed">0,00 ₺</div>
             <div class="stat-sub" id="sumRedCount">Bu ay 0 taksit</div>
@@ -2196,7 +2269,7 @@
                 <span class="mini-face-badge" id="homeFaceBlue"></span>
                 <span id="homeBlueTitle">Babam Taksit</span>
               </div>
-              <button type="button" class="paid-tick-btn" id="homeTickBlue" onclick="event.stopPropagation(); togglePersonMonthPaid('blue')" title="Kalan paradan düşmek için işaretleyin">✓</button>
+              <button type="button" class="paid-tick-btn" id="homeTickBlue" onclick="event.stopPropagation(); togglePersonMonthPaid('blue')" title="Tiklendiğinde hesaptaki paraya eklenir, aylık kalan para sabit kalır">✓</button>
             </div>
             <div class="stat-value" style="color:#2563eb;" id="sumBlue">0,00 ₺</div>
             <div class="stat-sub" id="sumBlueCount">Bu ay 0 taksit</div>
@@ -2206,7 +2279,7 @@
         <div class="card pending-bills-card">
           <div class="card-title">
             <span>🔔 Aylık Faturalar (Özet)</span>
-            <span style="font-size:12px; color:var(--primary); cursor:pointer;" onclick="switchTab('bills')">Tümünü Gör</span>
+            <span style="font-size:11.5px; color:var(--primary); cursor:pointer;" onclick="switchTab('bills')">Tümünü Gör</span>
           </div>
           <div class="item-list" id="homePendingBills"></div>
         </div>
@@ -2218,7 +2291,7 @@
             <span>🛒 Günlük Kart Harcamaları</span>
             <span class="text-amber" id="ccDailyTotal">0,00 ₺</span>
           </div>
-          <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+          <p style="font-size:11px; color:var(--text-muted); margin-bottom:8px;">
             10 satırla başlar; açıklamada <strong>İleri</strong> ile tutara geçer, tutarda <strong>İleri</strong> veya sağdaki <strong>✓</strong> ile satırı aşağı aktarır.
           </p>
           <div class="daily-rows" id="ccDailyRows"></div>
@@ -2239,7 +2312,7 @@
               <label>Aylık Taksit Tutarı (₺)</label>
               <input type="number" id="ccInstAmount" placeholder="1250" step="0.01">
             </div>
-            <div class="form-group">
+            <div class="form-group form-group-compact">
               <label>Taksit Sayısı (Ay)</label>
               <input type="number" id="ccInstMonths" placeholder="3" min="1" max="36">
             </div>
@@ -2262,7 +2335,7 @@
             <span>🏦 Hesabımdaki Para</span>
             <span class="text-green" id="accSectionTotal">0,00 ₺</span>
           </div>
-          <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+          <p style="font-size:11px; color:var(--text-muted); margin-bottom:8px;">
             Seçili ay için hesabınızda bulunan parayı girin; özet ekranında toplam gelire eklensin ve altında ayrıca görünsün.
           </p>
           <div class="form-row">
@@ -2314,7 +2387,7 @@
               <label>Fatura Adı</label>
               <input type="text" id="billTitle" placeholder="Elektrik, Doğalgaz, Su, İnternet...">
             </div>
-            <div class="form-group" style="max-width:130px;">
+            <div class="form-group form-group-compact">
               <label>Tutar (₺)</label>
               <input type="number" id="billAmount" placeholder="850" step="0.01">
             </div>
@@ -2327,8 +2400,8 @@
             <span>🧾 Aylık Faturalar (Ödeme Takibi)</span>
             <span class="text-blue" id="billListTotal">0,00 ₺</span>
           </div>
-          <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
-            Tutara dokunarak o aya özel fatura tutarını güncelleyebilir, onay kutusuyla ödendi işaretleyebilirsiniz. Ödendi işaretlenen faturalar kalan paradan düşülmez.
+          <p style="font-size:11px; color:var(--text-muted); margin-bottom:8px;">
+            Tutara dokunarak o aya özel fatura tutarını güncelleyebilir, onay kutusuyla ödendi işaretleyebilirsiniz.
           </p>
           <div class="item-list" id="billList"></div>
         </div>
@@ -2348,8 +2421,8 @@
               <label>Aylık Tutar (₺)</label>
               <input type="number" id="othAmount" placeholder="5000" step="0.01">
             </div>
-            <div class="form-group">
-              <label>Kaç Ay Sürecek? (0 = Sürekli)</label>
+            <div class="form-group form-group-compact">
+              <label>Taksit Sayısı (0 = Sürekli)</label>
               <input type="number" id="othMonths" placeholder="1" min="0" max="60" value="1">
             </div>
           </div>
@@ -2366,7 +2439,7 @@
       </section>
 
       <section id="page-red" class="page">
-        <div class="hero-card" style="background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); box-shadow: 0 12px 26px rgba(220, 38, 38, 0.25);">
+        <div class="hero-card" style="background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); box-shadow: 0 10px 22px rgba(220, 38, 38, 0.22);">
           <div class="hero-top">
             <div class="hero-title-group">
               <span class="hero-label" id="redHeroLabel">OCAK ABİM TAKSİT TOPLAMI</span>
@@ -2376,7 +2449,7 @@
           <div class="hero-amount" id="redHeroAmount">0,00 ₺</div>
           <div class="hero-footer">
             <span>Bu Ayki Taksit: <strong id="redHeroCount">0 adet</strong></span>
-            <span id="redHeroEffectNote">Özet Tikle Düşülür</span>
+            <span id="redHeroEffectNote">Özet Tikle Hesaba Eklenir</span>
           </div>
         </div>
 
@@ -2389,7 +2462,7 @@
               <label>Açıklama</label>
               <input type="text" id="redInstTitle" placeholder="Kredi / Kart taksit açıklaması...">
             </div>
-            <div class="form-group" style="max-width:140px;">
+            <div class="form-group form-group-compact">
               <label>Taksit Türü</label>
               <select id="redInstType">
                 <option value="Kredi Kartı Taksiti">Kredi Kartı Taksiti</option>
@@ -2402,7 +2475,7 @@
               <label>Aylık Taksit Tutarı (₺)</label>
               <input type="number" id="redInstAmount" placeholder="2500" step="0.01">
             </div>
-            <div class="form-group">
+            <div class="form-group form-group-compact">
               <label>Taksit Sayısı (Ay)</label>
               <input type="number" id="redInstMonths" placeholder="6" min="1" max="60">
             </div>
@@ -2420,7 +2493,7 @@
       </section>
 
       <section id="page-blue" class="page">
-        <div class="hero-card" style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); box-shadow: 0 12px 26px rgba(37, 99, 235, 0.25);">
+        <div class="hero-card" style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); box-shadow: 0 10px 22px rgba(37, 99, 235, 0.22);">
           <div class="hero-top">
             <div class="hero-title-group">
               <span class="hero-label" id="blueHeroLabel">OCAK BABAM TAKSİT TOPLAMI</span>
@@ -2430,7 +2503,7 @@
           <div class="hero-amount" id="blueHeroAmount">0,00 ₺</div>
           <div class="hero-footer">
             <span>Bu Ayki Taksit: <strong id="blueHeroCount">0 adet</strong></span>
-            <span id="blueHeroEffectNote">Özet Tikle Düşülür</span>
+            <span id="blueHeroEffectNote">Özet Tikle Hesaba Eklenir</span>
           </div>
         </div>
 
@@ -2443,7 +2516,7 @@
               <label>Açıklama</label>
               <input type="text" id="blueInstTitle" placeholder="Kredi / Kart taksit açıklaması...">
             </div>
-            <div class="form-group" style="max-width:140px;">
+            <div class="form-group form-group-compact">
               <label>Taksit Türü</label>
               <select id="blueInstType">
                 <option value="Kredi Kartı Taksiti">Kredi Kartı Taksiti</option>
@@ -2456,7 +2529,7 @@
               <label>Aylık Taksit Tutarı (₺)</label>
               <input type="number" id="blueInstAmount" placeholder="2500" step="0.01">
             </div>
-            <div class="form-group">
+            <div class="form-group form-group-compact">
               <label>Taksit Sayısı (Ay)</label>
               <input type="number" id="blueInstMonths" placeholder="6" min="1" max="60">
             </div>
@@ -2483,10 +2556,10 @@
         <span>⚙️ Veri Yönetimi ve Yedekleme</span>
         <button type="button" class="btn-icon" onclick="closeDataModal()">✕</button>
       </div>
-      <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px; line-height:1.4;">
+      <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px; line-height:1.4;">
         Verileriniz cihazınızda saklanır; istediğinizde Google Drive yedeğinizle eşitleyebilirsiniz.
       </p>
-      <div style="display:flex; flex-direction:column; gap:10px;">
+      <div style="display:flex; flex-direction:column; gap:8px;">
         <button type="button" class="btn" onclick="syncDriveNow(true)">⬆️ Şimdi Google Drive'a Kaydet</button>
         <button type="button" class="btn btn-secondary" onclick="pullFromGoogleDrive(true)">⬇️ Google Drive'dan Şimdi Yükle</button>
         <button type="button" class="btn btn-secondary" onclick="exportBackup()">📥 Yedeği Dosya Olarak İndir (.json)</button>
@@ -2601,7 +2674,6 @@
           <circle cx="14" cy="19" r="4.5" fill="#f472b6"/><circle cx="21" cy="21" r="5.5" fill="#fde047"/>
           <circle cx="19.3" cy="20.2" r="1" fill="#0f172a"/><circle cx="22.7" cy="20.2" r="1" fill="#0f172a"/>
           <path d="M19.5 22.8 Q21 24 22.5 22.8" fill="none" stroke="#0f172a" stroke-width="1.2" stroke-linecap="round"/>
-
           <path d="M43 29 L43 48" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round"/>
           <path d="M43 39 Q50 36 49 42 Q46 43 43 39 Z" fill="#22c55e"/>
           <circle cx="43" cy="15" r="4.5" fill="#60a5fa"/><circle cx="50" cy="20" r="4.5" fill="#60a5fa"/>
@@ -2767,342 +2839,64 @@
       "closedPeriods": {},
       "closedPeriodTransfers": {},
       "redInstallments": [
-        {
-          "id": 1796293805481,
-          "title": "İMM",
-          "debtType": "Kredi Kartı Taksiti",
-          "amount": 1016.5,
-          "totalMonths": 1,
-          "startYear": 2027,
-          "startMonth": 0
-        },
-        {
-          "id": 1796293874632,
-          "title": "Sigorta",
-          "debtType": "Kredi Kartı Taksiti",
-          "amount": 893.97,
-          "totalMonths": 4,
-          "startYear": 2027,
-          "startMonth": 0
-        },
-        {
-          "id": 1796664948807,
-          "title": "Eşofman",
-          "debtType": "Kredi Kartı Taksiti",
-          "amount": 379,
-          "totalMonths": 1,
-          "startYear": 2027,
-          "startMonth": 0
-        },
-        {
-          "id": 1796787936665,
-          "title": "Kasko sig.",
-          "debtType": "Kredi Kartı Taksiti",
-          "amount": 1910.47,
-          "totalMonths": 1,
-          "startYear": 2026,
-          "startMonth": 11
-        }
+        { "id": 1796293805481, "title": "İMM", "debtType": "Kredi Kartı Taksiti", "amount": 1016.5, "totalMonths": 1, "startYear": 2027, "startMonth": 0 },
+        { "id": 1796293874632, "title": "Sigorta", "debtType": "Kredi Kartı Taksiti", "amount": 893.97, "totalMonths": 4, "startYear": 2027, "startMonth": 0 },
+        { "id": 1796664948807, "title": "Eşofman", "debtType": "Kredi Kartı Taksiti", "amount": 379, "totalMonths": 1, "startYear": 2027, "startMonth": 0 },
+        { "id": 1796787936665, "title": "Kasko sig.", "debtType": "Kredi Kartı Taksiti", "amount": 1910.47, "totalMonths": 1, "startYear": 2026, "startMonth": 11 }
       ],
       "blueInstallments": [
-        {
-          "id": 1796293551419,
-          "title": "Kurutma Makinesi",
-          "debtType": "Kredi Kartı Taksiti",
-          "amount": 1708.25,
-          "totalMonths": 10,
-          "startYear": 2027,
-          "startMonth": 0
-        },
-        {
-          "id": 1796293725085,
-          "title": "Buzdolabi",
-          "debtType": "Kredi Kartı Taksiti",
-          "amount": 7949.85,
-          "totalMonths": 4,
-          "startYear": 2027,
-          "startMonth": 0
-        },
-        {
-          "id": 1796787967327,
-          "title": "Ödeme",
-          "debtType": "Kredi Taksiti",
-          "amount": 9658.1,
-          "totalMonths": 1,
-          "startYear": 2026,
-          "startMonth": 11
-        }
+        { "id": 1796293551419, "title": "Kurutma Makinesi", "debtType": "Kredi Kartı Taksiti", "amount": 1708.25, "totalMonths": 10, "startYear": 2027, "startMonth": 0 },
+        { "id": 1796293725085, "title": "Buzdolabi", "debtType": "Kredi Kartı Taksiti", "amount": 7949.85, "totalMonths": 4, "startYear": 2027, "startMonth": 0 },
+        { "id": 1796787967327, "title": "Ödeme", "debtType": "Kredi Taksiti", "amount": 9658.1, "totalMonths": 1, "startYear": 2026, "startMonth": 11 }
       ],
       "accountBalance": {
         "2026-11": 413.97
       },
       "incomes": [
-        {
-          "id": 1796271560970,
-          "title": "MAAŞ",
-          "amount": 112500,
-          "type": "standard",
-          "year": 2027,
-          "month": 0
-        },
-        {
-          "id": 1796664906146,
-          "title": "Abim Eşofman",
-          "amount": 379,
-          "type": "once",
-          "year": 2027,
-          "month": 0
-        },
-        {
-          "id": 1796786588232,
-          "title": "Maaş",
-          "amount": 105000,
-          "type": "once",
-          "year": 2026,
-          "month": 11
-        },
-        {
-          "id": 1796786608913,
-          "title": "Yolluk",
-          "amount": 18000,
-          "type": "once",
-          "year": 2026,
-          "month": 11
-        },
-        {
-          "id": 1796787201843,
-          "title": "Yılmaz",
-          "amount": 720,
-          "type": "once",
-          "year": 2026,
-          "month": 11
-        }
+        { "id": 1796271560970, "title": "MAAŞ", "amount": 112500, "type": "standard", "year": 2027, "month": 0 },
+        { "id": 1796664906146, "title": "Abim Eşofman", "amount": 379, "type": "once", "year": 2027, "month": 0 },
+        { "id": 1796786588232, "title": "Maaş", "amount": 105000, "type": "once", "year": 2026, "month": 11 },
+        { "id": 1796786608913, "title": "Yolluk", "amount": 18000, "type": "once", "year": 2026, "month": 11 },
+        { "id": 1796787201843, "title": "Yılmaz", "amount": 720, "type": "once", "year": 2026, "month": 11 }
       ],
       "cardInstallments": [
-        {
-          "id": 1796271609451,
-          "title": "Doğum",
-          "amount": 2954.55,
-          "totalMonths": 2,
-          "startYear": 2027,
-          "startMonth": 0
-        },
-        {
-          "id": 1796271697105,
-          "title": "Bisiklet",
-          "amount": 5222.22,
-          "totalMonths": 3,
-          "startYear": 2027,
-          "startMonth": 0
-        },
-        {
-          "id": 1796271751277,
-          "title": "Bisiklet Parça",
-          "amount": 1019.9,
-          "totalMonths": 1,
-          "startYear": 2027,
-          "startMonth": 0
-        },
-        {
-          "id": 1796271784246,
-          "title": "Kasko",
-          "amount": 1635.95,
-          "totalMonths": 5,
-          "startYear": 2027,
-          "startMonth": 0
-        },
-        {
-          "id": 1796271873314,
-          "title": "Çorap",
-          "amount": 783.31,
-          "totalMonths": 1,
-          "startYear": 2027,
-          "startMonth": 0
-        },
-        {
-          "id": 1796271919904,
-          "title": "Ebebek1",
-          "amount": 1012.71,
-          "totalMonths": 3,
-          "startYear": 2027,
-          "startMonth": 0
-        },
-        {
-          "id": 1796271972462,
-          "title": "Bilezik",
-          "amount": 7333.33,
-          "totalMonths": 2,
-          "startYear": 2027,
-          "startMonth": 0
-        },
-        {
-          "id": 1796272016023,
-          "title": "Ebebek2",
-          "amount": 1265.3,
-          "totalMonths": 3,
-          "startYear": 2027,
-          "startMonth": 0
-        },
-        {
-          "id": 1796272082689,
-          "title": "Silecek",
-          "amount": 400,
-          "totalMonths": 2,
-          "startYear": 2027,
-          "startMonth": 0
-        },
-        {
-          "id": 1796272443076,
-          "title": "Diş",
-          "amount": 3500,
-          "totalMonths": 1,
-          "startYear": 2027,
-          "startMonth": 0
-        },
-        {
-          "id": 1796272665220,
-          "title": "Kamera Araç",
-          "amount": 2200,
-          "totalMonths": 3,
-          "startYear": 2027,
-          "startMonth": 0
-        },
-        {
-          "id": 1796626053562,
-          "title": "Kurutma p.",
-          "amount": 478.7,
-          "totalMonths": 1,
-          "startYear": 2027,
-          "startMonth": 0
-        },
-        {
-          "id": 1796787337591,
-          "title": "Kasko",
-          "amount": 1635.95,
-          "totalMonths": 1,
-          "startYear": 2026,
-          "startMonth": 11
-        },
-        {
-          "id": 1796787418802,
-          "title": "Kamera",
-          "amount": 2200,
-          "totalMonths": 1,
-          "startYear": 2026,
-          "startMonth": 11
-        },
-        {
-          "id": 1796787456784,
-          "title": "Ebebek2",
-          "amount": 1265.3,
-          "totalMonths": 1,
-          "startYear": 2026,
-          "startMonth": 11
-        },
-        {
-          "id": 1796787472888,
-          "title": "Ebebek",
-          "amount": 1012.71,
-          "totalMonths": 1,
-          "startYear": 2026,
-          "startMonth": 11
-        },
-        {
-          "id": 1796787497316,
-          "title": "Bisiklet",
-          "amount": 5222.22,
-          "totalMonths": 1,
-          "startYear": 2026,
-          "startMonth": 11
-        },
-        {
-          "id": 1796787521467,
-          "title": "Silecek",
-          "amount": 400,
-          "totalMonths": 1,
-          "startYear": 2026,
-          "startMonth": 11
-        },
-        {
-          "id": 1796787546679,
-          "title": "Bilezik",
-          "amount": 7333.33,
-          "totalMonths": 1,
-          "startYear": 2026,
-          "startMonth": 11
-        },
-        {
-          "id": 1796787571449,
-          "title": "Doğum",
-          "amount": 2954.55,
-          "totalMonths": 1,
-          "startYear": 2026,
-          "startMonth": 11
-        },
-        {
-          "id": 1796787668708,
-          "title": "Bisiklet ek",
-          "amount": 1019.9,
-          "totalMonths": 1,
-          "startYear": 2026,
-          "startMonth": 11
-        },
-        {
-          "id": 1796787694124,
-          "title": "Ebebek",
-          "amount": 1000,
-          "totalMonths": 1,
-          "startYear": 2026,
-          "startMonth": 11
-        },
-        {
-          "id": 1796787719629,
-          "title": "Diş",
-          "amount": 3500,
-          "totalMonths": 1,
-          "startYear": 2026,
-          "startMonth": 11
-        },
-        {
-          "id": 1796787838527,
-          "title": "Kurutma parça",
-          "amount": 478.7,
-          "totalMonths": 1,
-          "startYear": 2026,
-          "startMonth": 11
-        },
-        {
-          "id": 1796787862663,
-          "title": "Çorap",
-          "amount": 783.31,
-          "totalMonths": 1,
-          "startYear": 2026,
-          "startMonth": 11
-        }
+        { "id": 1796271609451, "title": "Doğum", "amount": 2954.55, "totalMonths": 2, "startYear": 2027, "startMonth": 0 },
+        { "id": 1796271697105, "title": "Bisiklet", "amount": 5222.22, "totalMonths": 3, "startYear": 2027, "startMonth": 0 },
+        { "id": 1796271751277, "title": "Bisiklet Parça", "amount": 1019.9, "totalMonths": 1, "startYear": 2027, "startMonth": 0 },
+        { "id": 1796271784246, "title": "Kasko", "amount": 1635.95, "totalMonths": 5, "startYear": 2027, "startMonth": 0 },
+        { "id": 1796271873314, "title": "Çorap", "amount": 783.31, "totalMonths": 1, "startYear": 2027, "startMonth": 0 },
+        { "id": 1796271919904, "title": "Ebebek1", "amount": 1012.71, "totalMonths": 3, "startYear": 2027, "startMonth": 0 },
+        { "id": 1796271972462, "title": "Bilezik", "amount": 7333.33, "totalMonths": 2, "startYear": 2027, "startMonth": 0 },
+        { "id": 1796272016023, "title": "Ebebek2", "amount": 1265.3, "totalMonths": 3, "startYear": 2027, "startMonth": 0 },
+        { "id": 1796272082689, "title": "Silecek", "amount": 400, "totalMonths": 2, "startYear": 2027, "startMonth": 0 },
+        { "id": 1796272443076, "title": "Diş", "amount": 3500, "totalMonths": 1, "startYear": 2027, "startMonth": 0 },
+        { "id": 1796272665220, "title": "Kamera Araç", "amount": 2200, "totalMonths": 3, "startYear": 2027, "startMonth": 0 },
+        { "id": 1796626053562, "title": "Kurutma p.", "amount": 478.7, "totalMonths": 1, "startYear": 2027, "startMonth": 0 },
+        { "id": 1796787337591, "title": "Kasko", "amount": 1635.95, "totalMonths": 1, "startYear": 2026, "startMonth": 11 },
+        { "id": 1796787418802, "title": "Kamera", "amount": 2200, "totalMonths": 1, "startYear": 2026, "startMonth": 11 },
+        { "id": 1796787456784, "title": "Ebebek2", "amount": 1265.3, "totalMonths": 1, "startYear": 2026, "startMonth": 11 },
+        { "id": 1796787472888, "title": "Ebebek", "amount": 1012.71, "totalMonths": 1, "startYear": 2026, "startMonth": 11 },
+        { "id": 1796787497316, "title": "Bisiklet", "amount": 5222.22, "totalMonths": 1, "startYear": 2026, "startMonth": 11 },
+        { "id": 1796787521467, "title": "Silecek", "amount": 400, "totalMonths": 1, "startYear": 2026, "startMonth": 11 },
+        { "id": 1796787546679, "title": "Bilezik", "amount": 7333.33, "totalMonths": 1, "startYear": 2026, "startMonth": 11 },
+        { "id": 1796787571449, "title": "Doğum", "amount": 2954.55, "totalMonths": 1, "startYear": 2026, "startMonth": 11 },
+        { "id": 1796787668708, "title": "Bisiklet ek", "amount": 1019.9, "totalMonths": 1, "startYear": 2026, "startMonth": 11 },
+        { "id": 1796787694124, "title": "Ebebek", "amount": 1000, "totalMonths": 1, "startYear": 2026, "startMonth": 11 },
+        { "id": 1796787719629, "title": "Diş", "amount": 3500, "totalMonths": 1, "startYear": 2026, "startMonth": 11 },
+        { "id": 1796787838527, "title": "Kurutma parça", "amount": 478.7, "totalMonths": 1, "startYear": 2026, "startMonth": 11 },
+        { "id": 1796787862663, "title": "Çorap", "amount": 783.31, "totalMonths": 1, "startYear": 2026, "startMonth": 11 }
       ],
       "cardDaily": {
         "2027-0": [
-          { "desc": "", "amount": "" },
-          { "desc": "", "amount": "" },
-          { "desc": "", "amount": "" },
-          { "desc": "", "amount": "" },
-          { "desc": "", "amount": "" },
-          { "desc": "", "amount": "" },
-          { "desc": "", "amount": "" },
-          { "desc": "", "amount": "" },
-          { "desc": "", "amount": "" },
+          { "desc": "", "amount": "" }, { "desc": "", "amount": "" }, { "desc": "", "amount": "" },
+          { "desc": "", "amount": "" }, { "desc": "", "amount": "" }, { "desc": "", "amount": "" },
+          { "desc": "", "amount": "" }, { "desc": "", "amount": "" }, { "desc": "", "amount": "" },
           { "desc": "", "amount": "" }
         ],
         "2026-11": [
-          { "desc": "", "amount": "" },
-          { "desc": "Toplam", "amount": 33525.04 },
-          { "desc": "", "amount": "" },
-          { "desc": "", "amount": "" },
-          { "desc": "", "amount": "" },
-          { "desc": "", "amount": "" },
-          { "desc": "", "amount": "" },
-          { "desc": "", "amount": "" },
-          { "desc": "", "amount": "" },
+          { "desc": "", "amount": "" }, { "desc": "Toplam", "amount": 33525.04 }, { "desc": "", "amount": "" },
+          { "desc": "", "amount": "" }, { "desc": "", "amount": "" }, { "desc": "", "amount": "" },
+          { "desc": "", "amount": "" }, { "desc": "", "amount": "" }, { "desc": "", "amount": "" },
           { "desc": "", "amount": "" }
         ]
       },
@@ -3127,128 +2921,8 @@
           "1796272291428": { "paid": false, "amount": 6000 },
           "1796272302214": { "paid": false, "amount": 6000 }
         },
-        "2027-1": {
-          "1796272161102": { "paid": false, "amount": 4000 },
-          "1796272182392": { "paid": false, "amount": 1500 },
-          "1796272204926": { "paid": false, "amount": 1000 },
-          "1796272225812": { "paid": false, "amount": 550 },
-          "1796272235625": { "paid": false, "amount": 550 },
-          "1796272258958": { "paid": false, "amount": 1000 },
-          "1796272291428": { "paid": false, "amount": 6000 },
-          "1796272302214": { "paid": false, "amount": 6000 }
-        },
-        "2027-2": {
-          "1796272161102": { "paid": false, "amount": 4000 },
-          "1796272182392": { "paid": false, "amount": 1500 },
-          "1796272204926": { "paid": false, "amount": 1000 },
-          "1796272225812": { "paid": false, "amount": 550 },
-          "1796272235625": { "paid": false, "amount": 550 },
-          "1796272258958": { "paid": false, "amount": 1000 },
-          "1796272291428": { "paid": false, "amount": 6000 },
-          "1796272302214": { "paid": false, "amount": 6000 }
-        },
-        "2027-3": {
-          "1796272161102": { "paid": false, "amount": 3000 },
-          "1796272182392": { "paid": false, "amount": 1500 },
-          "1796272204926": { "paid": false, "amount": 1000 },
-          "1796272225812": { "paid": false, "amount": 550 },
-          "1796272235625": { "paid": false, "amount": 550 },
-          "1796272258958": { "paid": false, "amount": 1000 },
-          "1796272291428": { "paid": false, "amount": 6000 },
-          "1796272302214": { "paid": false, "amount": 6000 }
-        },
-        "2027-4": {
-          "1796272161102": { "paid": false, "amount": 2000 },
-          "1796272182392": { "paid": false, "amount": 1500 },
-          "1796272204926": { "paid": false, "amount": 1000 },
-          "1796272225812": { "paid": false, "amount": 550 },
-          "1796272235625": { "paid": false, "amount": 550 },
-          "1796272258958": { "paid": false, "amount": 1000 },
-          "1796272291428": { "paid": false, "amount": 6000 },
-          "1796272302214": { "paid": false, "amount": 6000 }
-        },
-        "2027-5": {
-          "1796272161102": { "paid": false, "amount": 1000 },
-          "1796272182392": { "paid": false, "amount": 1500 },
-          "1796272204926": { "paid": false, "amount": 1000 },
-          "1796272225812": { "paid": false, "amount": 550 },
-          "1796272235625": { "paid": false, "amount": 550 },
-          "1796272258958": { "paid": false, "amount": 1000 },
-          "1796272291428": { "paid": false, "amount": 6000 },
-          "1796272302214": { "paid": false, "amount": 6000 }
-        },
-        "2027-6": {
-          "1796272161102": { "paid": false, "amount": 500 },
-          "1796272182392": { "paid": false, "amount": 1500 },
-          "1796272204926": { "paid": false, "amount": 1000 },
-          "1796272225812": { "paid": false, "amount": 550 },
-          "1796272235625": { "paid": false, "amount": 550 },
-          "1796272258958": { "paid": false, "amount": 1000 },
-          "1796272291428": { "paid": false, "amount": 6000 },
-          "1796272302214": { "paid": false, "amount": 6000 }
-        },
-        "2027-7": {
-          "1796272161102": { "paid": false, "amount": 500 },
-          "1796272182392": { "paid": false, "amount": 1500 },
-          "1796272204926": { "paid": false, "amount": 1000 },
-          "1796272225812": { "paid": false, "amount": 550 },
-          "1796272235625": { "paid": false, "amount": 550 },
-          "1796272258958": { "paid": false, "amount": 1000 },
-          "1796272291428": { "paid": false, "amount": 6000 },
-          "1796272302214": { "paid": false, "amount": 6000 }
-        },
-        "2027-8": {
-          "1796272161102": { "paid": false, "amount": 500 },
-          "1796272182392": { "paid": false, "amount": 1500 },
-          "1796272204926": { "paid": false, "amount": 1000 },
-          "1796272225812": { "paid": false, "amount": 550 },
-          "1796272235625": { "paid": false, "amount": 550 },
-          "1796272258958": { "paid": false, "amount": 1000 },
-          "1796272291428": { "paid": false, "amount": 6000 },
-          "1796272302214": { "paid": false, "amount": 6000 }
-        },
-        "2027-9": {
-          "1796272161102": { "paid": false, "amount": 1500 },
-          "1796272182392": { "paid": false, "amount": 1500 },
-          "1796272204926": { "paid": false, "amount": 1000 },
-          "1796272225812": { "paid": false, "amount": 550 },
-          "1796272235625": { "paid": false, "amount": 550 },
-          "1796272258958": { "paid": false, "amount": 1000 },
-          "1796272291428": { "paid": false, "amount": 6000 },
-          "1796272302214": { "paid": false, "amount": 6000 }
-        },
-        "2027-10": {
-          "1796272161102": { "paid": false, "amount": 2500 },
-          "1796272182392": { "paid": false, "amount": 1500 },
-          "1796272204926": { "paid": false, "amount": 1000 },
-          "1796272225812": { "paid": false, "amount": 550 },
-          "1796272235625": { "paid": false, "amount": 550 },
-          "1796272258958": { "paid": false, "amount": 1000 },
-          "1796272291428": { "paid": false, "amount": 6000 },
-          "1796272302214": { "paid": false, "amount": 6000 }
-        },
-        "2027-11": {
-          "1796272161102": { "paid": false, "amount": 4000 },
-          "1796272182392": { "paid": false, "amount": 1500 },
-          "1796272204926": { "paid": false, "amount": 1000 },
-          "1796272225812": { "paid": false, "amount": 550 },
-          "1796272235625": { "paid": false, "amount": 550 },
-          "1796272258958": { "paid": false, "amount": 1000 },
-          "1796272291428": { "paid": false, "amount": 6000 },
-          "1796272302214": { "paid": false, "amount": 6000 }
-        },
         "2026-11": {
           "1796272161102": { "paid": false, "amount": 2950 },
-          "1796272182392": { "paid": false, "amount": 1500 },
-          "1796272204926": { "paid": false, "amount": 1000 },
-          "1796272225812": { "paid": false, "amount": 550 },
-          "1796272235625": { "paid": false, "amount": 550 },
-          "1796272258958": { "paid": false, "amount": 1000 },
-          "1796272291428": { "paid": false, "amount": 6000 },
-          "1796272302214": { "paid": false, "amount": 6000 }
-        },
-        "2026-10": {
-          "1796272161102": { "paid": false, "amount": 4000 },
           "1796272182392": { "paid": false, "amount": 1500 },
           "1796272204926": { "paid": false, "amount": 1000 },
           "1796272225812": { "paid": false, "amount": 550 },
@@ -3259,70 +2933,14 @@
         }
       },
       "otherPayments": [
-        {
-          "id": 1796272395333,
-          "title": "Ahmet Kredi",
-          "amount": 3750,
-          "totalMonths": 2,
-          "startYear": 2027,
-          "startMonth": 0
-        },
-        {
-          "id": 1796272529109,
-          "title": "Televizyon Hadi",
-          "amount": 2566.58,
-          "totalMonths": 10,
-          "startYear": 2027,
-          "startMonth": 0
-        },
-        {
-          "id": 1796272552933,
-          "title": "Kurutma Hadi",
-          "amount": 1771.66,
-          "totalMonths": 12,
-          "startYear": 2027,
-          "startMonth": 0
-        },
-        {
-          "id": 1796273236398,
-          "title": "Ayak Albaraka",
-          "amount": 7000,
-          "totalMonths": 5,
-          "startYear": 2027,
-          "startMonth": 0
-        },
-        {
-          "id": 1796787632093,
-          "title": "Ahmet",
-          "amount": 3750,
-          "totalMonths": 1,
-          "startYear": 2026,
-          "startMonth": 11
-        },
-        {
-          "id": 1796787763325,
-          "title": "Televizyon hadi",
-          "amount": 2566.58,
-          "totalMonths": 1,
-          "startYear": 2026,
-          "startMonth": 11
-        },
-        {
-          "id": 1796787793068,
-          "title": "Kurutma Hadi",
-          "amount": 1771.66,
-          "totalMonths": 1,
-          "startYear": 2026,
-          "startMonth": 11
-        },
-        {
-          "id": 1796787886019,
-          "title": "Ayak alb.",
-          "amount": 7000,
-          "totalMonths": 1,
-          "startYear": 2026,
-          "startMonth": 11
-        }
+        { "id": 1796272395333, "title": "Ahmet Kredi", "amount": 3750, "totalMonths": 2, "startYear": 2027, "startMonth": 0 },
+        { "id": 1796272529109, "title": "Televizyon Hadi", "amount": 2566.58, "totalMonths": 10, "startYear": 2027, "startMonth": 0 },
+        { "id": 1796272552933, "title": "Kurutma Hadi", "amount": 1771.66, "totalMonths": 12, "startYear": 2027, "startMonth": 0 },
+        { "id": 1796273236398, "title": "Ayak Albaraka", "amount": 7000, "totalMonths": 5, "startYear": 2027, "startMonth": 0 },
+        { "id": 1796787632093, "title": "Ahmet", "amount": 3750, "totalMonths": 1, "startYear": 2026, "startMonth": 11 },
+        { "id": 1796787763325, "title": "Televizyon hadi", "amount": 2566.58, "totalMonths": 1, "startYear": 2026, "startMonth": 11 },
+        { "id": 1796787793068, "title": "Kurutma Hadi", "amount": 1771.66, "totalMonths": 1, "startYear": 2026, "startMonth": 11 },
+        { "id": 1796787886019, "title": "Ayak alb.", "amount": 7000, "totalMonths": 1, "startYear": 2026, "startMonth": 11 }
       ],
       "colorMode": "light",
       "lastLocalSaveAt": "2026-12-09T03:48:48.818Z",
@@ -4394,7 +4012,7 @@
       state.selectedMonth = (!isNaN(m) && m >= 0 && m <= 11) ? m : 0;
 
       if (!['auto', 'light', 'dark'].includes(state.colorMode)) state.colorMode = 'auto';
-      if (!state.accountBalance) state.accountBalance = {};
+      if (!state.accountBalance || typeof state.accountBalance !== 'object') state.accountBalance = {};
       if (!state.closedPeriods || typeof state.closedPeriods !== 'object') state.closedPeriods = {};
       if (!state.closedPeriodTransfers || typeof state.closedPeriodTransfers !== 'object') state.closedPeriodTransfers = {};
       if (!state.customTabNames) state.customTabNames = { red: 'Abim', blue: 'Babam' };
@@ -4404,7 +4022,7 @@
       if (!Array.isArray(state.redInstallments)) state.redInstallments = [];
       if (!Array.isArray(state.blueInstallments)) state.blueInstallments = [];
       if (!Array.isArray(state.bills)) state.bills = [];
-      if (!state.billMonthlyStatus) state.billMonthlyStatus = {};
+      if (!state.billMonthlyStatus || typeof state.billMonthlyStatus !== 'object') state.billMonthlyStatus = {};
       if (!Array.isArray(state.incomes)) state.incomes = [];
       if (!Array.isArray(state.cardInstallments)) state.cardInstallments = [];
       if (!state.cardDaily || typeof state.cardDaily !== 'object') state.cardDaily = {};
@@ -4633,7 +4251,12 @@
             if (item) { item.amount = amount; if (hasExplicitMonths) item.totalMonths = months; updated = true; }
           } else if (target === 'bills') {
             const bill = state.bills.find(b => matchTitle(b.title, title));
-            if (bill) { bill.defaultAmount = amount; getBillMonthData(bill).amount = amount; updated = true; }
+            if (bill) {
+              const data = getBillMonthData(bill);
+              bill.defaultAmount = amount;
+              data.amount = amount;
+              updated = true;
+            }
           } else if (target === 'income') {
             const inc = state.incomes.find(i => matchTitle(i.title, title));
             if (inc) { inc.amount = amount; updated = true; }
@@ -4715,9 +4338,21 @@
       return val.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₺';
     }
 
-    function getAccountBalance() {
-      const val = parseFloat(state.accountBalance[getMonthKey()]);
+    function getAccountBalance(monthKey = getMonthKey()) {
+      const val = parseFloat(state.accountBalance[monthKey]);
       return isNaN(val) ? 0 : val;
+    }
+
+    function setAccountBalanceForMonth(monthKey, amount) {
+      if (!state.accountBalance || typeof state.accountBalance !== 'object') {
+        state.accountBalance = {};
+      }
+      const rounded = Number((Number(amount) || 0).toFixed(2));
+      if (Math.abs(rounded) < 0.005) {
+        delete state.accountBalance[monthKey];
+      } else {
+        state.accountBalance[monthKey] = rounded;
+      }
     }
 
     function updateAccountBalanceDraft(value) {
@@ -4726,7 +4361,7 @@
         activeFieldEditSnapshot = cloneStateSnapshot(state);
       }
       const parsed = parseFloat(value);
-      state.accountBalance[getMonthKey()] = (!isNaN(parsed) && parsed >= 0) ? parsed : 0;
+      setAccountBalanceForMonth(getMonthKey(), (!isNaN(parsed) && parsed >= 0) ? parsed : 0);
       saveState();
       updateTotalsOnly();
     }
@@ -4748,7 +4383,18 @@
       runMutatingAction(() => {
         const key = getMonthKey();
         if (!state.personMonthlyPaid[key]) state.personMonthlyPaid[key] = {};
-        state.personMonthlyPaid[key][colorKey] = !state.personMonthlyPaid[key][colorKey];
+        const personTotal = getActivePersonInstallments(colorKey).reduce((s, x) => s + (Number(x.amount) || 0), 0);
+        const currentAcc = getAccountBalance(key);
+        const nextPaid = !state.personMonthlyPaid[key][colorKey];
+
+        state.personMonthlyPaid[key][colorKey] = nextPaid;
+
+        if (nextPaid) {
+          setAccountBalanceForMonth(key, Number((currentAcc + personTotal).toFixed(2)));
+        } else {
+          setAccountBalanceForMonth(key, Number((currentAcc - personTotal).toFixed(2)));
+        }
+
         saveState();
       });
       renderAll();
@@ -4871,6 +4517,31 @@
       renderAll();
     }
 
+    function updateNavDockAnimation(activeTabId) {
+      const navButtons = Array.from(document.querySelectorAll('#mainNav .nav-btn'));
+      if (navButtons.length === 0) return;
+
+      let activeIdx = navButtons.findIndex(btn => btn.dataset.tab === activeTabId);
+      if (activeIdx === -1) activeIdx = 0;
+
+      navButtons.forEach((btn, idx) => {
+        const isCurrent = idx === activeIdx;
+        btn.classList.toggle('active', isCurrent);
+        btn.classList.remove('nav-pushed-left', 'nav-pushed-right');
+
+        if (!isCurrent) {
+          const distance = Math.abs(idx - activeIdx);
+          if (distance <= 2) {
+            if (idx < activeIdx) {
+              btn.classList.add('nav-pushed-left');
+            } else {
+              btn.classList.add('nav-pushed-right');
+            }
+          }
+        }
+      });
+    }
+
     function switchTab(tabId, options = {}) {
       const { smoothScroll = true } = options;
       activeFieldEditSnapshot = null;
@@ -4878,9 +4549,8 @@
       const targetPage = document.getElementById('page-' + tabId);
       if (targetPage) targetPage.classList.add('active');
 
-      document.querySelectorAll('.nav-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.tab === tabId);
-      });
+      updateNavDockAnimation(tabId);
+
       if (smoothScroll) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
@@ -5277,13 +4947,12 @@
       renderAll();
     }
 
-    function getBillMonthData(bill) {
-      const key = getMonthKey();
-      if (!state.billMonthlyStatus[key]) state.billMonthlyStatus[key] = {};
-      if (!state.billMonthlyStatus[key][bill.id]) {
-        state.billMonthlyStatus[key][bill.id] = { paid: false, amount: bill.defaultAmount };
+    function getBillMonthData(bill, monthKey = getMonthKey()) {
+      if (!state.billMonthlyStatus[monthKey]) state.billMonthlyStatus[monthKey] = {};
+      if (!state.billMonthlyStatus[monthKey][bill.id]) {
+        state.billMonthlyStatus[monthKey][bill.id] = { paid: false, amount: bill.defaultAmount };
       }
-      return state.billMonthlyStatus[key][bill.id];
+      return state.billMonthlyStatus[monthKey][bill.id];
     }
 
     function toggleBillPaid(billId) {
@@ -5291,8 +4960,18 @@
       runMutatingAction(() => {
         const bill = state.bills.find(b => b.id === billId);
         if (!bill) return false;
-        const data = getBillMonthData(bill);
-        data.paid = !data.paid;
+        const monthKey = getMonthKey();
+        const data = getBillMonthData(bill, monthKey);
+        const billAmt = Number(data.amount) || 0;
+        const currentAcc = getAccountBalance(monthKey);
+
+        if (!data.paid) {
+          data.paid = true;
+          setAccountBalanceForMonth(monthKey, Number((currentAcc - billAmt).toFixed(2)));
+        } else {
+          data.paid = false;
+          setAccountBalanceForMonth(monthKey, Number((currentAcc + billAmt).toFixed(2)));
+        }
         saveState();
       });
       renderAll();
@@ -5303,7 +4982,9 @@
       const bill = state.bills.find(b => b.id === billId);
       if (!bill) return;
       const data = getBillMonthData(bill);
-      const next = prompt(`${bill.title} (${MONTHS_TR[currentMonthIdx]}) tutarı (₺):`, data.amount);
+      const oldAmt = Number(data.amount) || 0;
+
+      const next = prompt(`${bill.title} (${MONTHS_TR[currentMonthIdx]}) tutarı (₺):`, oldAmt);
       if (next !== null) {
         const parsed = parseFloat(next);
         if (!isNaN(parsed) && parsed >= 0) {
@@ -5392,14 +5073,16 @@
       const totalCard = instTotal + daily.total;
 
       let totalBills = 0;
-      let unpaidBillsExpense = 0;
+      let paidBillsTotal = 0;
       let unpaidBillsCount = 0;
+
       state.bills.forEach(b => {
         const d = getBillMonthData(b);
         const amt = Number(d.amount) || 0;
         totalBills += amt;
-        if (!d.paid) {
-          unpaidBillsExpense += amt;
+        if (d.paid) {
+          paidBillsTotal += amt;
+        } else {
           unpaidBillsCount++;
         }
       });
@@ -5415,8 +5098,8 @@
       const blueTotal = activeBlue.reduce((s, x) => s + x.amount, 0);
       const bluePaid = isPersonMonthPaid('blue');
 
-      const tickedPersonExpense = (redPaid ? redTotal : 0) + (bluePaid ? blueTotal : 0);
-      const totalExpense = totalCard + unpaidBillsExpense + totalOther + tickedPersonExpense;
+      const tickedPersonBalance = (redPaid ? redTotal : 0) + (bluePaid ? blueTotal : 0);
+      const totalExpense = totalCard + totalBills + totalOther + tickedPersonBalance - paidBillsTotal;
       const remaining = totalIncome - totalExpense;
 
       return {
@@ -5428,11 +5111,11 @@
         daily,
         totalCard,
         totalBills,
-        unpaidBillsExpense,
+        paidBillsTotal,
         unpaidBillsCount,
         activeOther,
         totalOther,
-        tickedPersonExpense,
+        tickedPersonBalance,
         totalExpense,
         remaining,
         activeRed,
@@ -5480,53 +5163,46 @@
       document.getElementById('sumCardCount').textContent = `${snap.activeInst.length} taksit + ${snap.daily.count} harcama`;
 
       document.getElementById('sumBills').textContent = formatMoney(snap.totalBills);
-      document.getElementById('sumBillsCount').textContent = snap.unpaidBillsCount > 0 ? `${snap.unpaidBillsCount} fatura bekliyor` : 'Tüm faturalar ödendi';
+      document.getElementById('sumBillsCount').textContent = snap.unpaidBillsCount > 0 ? `${snap.unpaidBillsCount} ödenmemiş fatura` : 'Tümü ödendi';
 
       document.getElementById('sumOther').textContent = formatMoney(snap.totalOther);
       document.getElementById('sumOtherCount').textContent = `${snap.activeOther.length} ödeme kalemi`;
 
       document.getElementById('sumRed').textContent = formatMoney(snap.redTotal);
       document.getElementById('sumRedCount').textContent = snap.redPaid
-        ? `✅ Kalan paradan düşüldü (${snap.activeRed.length} taksit)`
-        : `Bu ay ${snap.activeRed.length} taksit`;
+        ? `${redName} — Hesaba eklendi (${snap.activeRed.length} taksit)`
+        : `${redName} — Bu ay ${snap.activeRed.length} taksit`;
 
       document.getElementById('sumBlue').textContent = formatMoney(snap.blueTotal);
       document.getElementById('sumBlueCount').textContent = snap.bluePaid
-        ? `✅ Kalan paradan düşüldü (${snap.activeBlue.length} taksit)`
-        : `Bu ay ${snap.activeBlue.length} taksit`;
+        ? `${blueName} — Hesaba eklendi (${snap.activeBlue.length} taksit)`
+        : `${blueName} — Bu ay ${snap.activeBlue.length} taksit`;
 
-      const homeCardRed = document.getElementById('homeCardRed');
-      const homeCardBlue = document.getElementById('homeCardBlue');
-      const homeTickRed = document.getElementById('homeTickRed');
-      const homeTickBlue = document.getElementById('homeTickBlue');
-
-      if (homeCardRed) homeCardRed.classList.toggle('person-paid', snap.redPaid);
-      if (homeCardBlue) homeCardBlue.classList.toggle('person-paid', snap.bluePaid);
-
-      if (homeTickRed) {
-        homeTickRed.classList.toggle('active', snap.redPaid);
-        homeTickRed.title = snap.redPaid ? `${redName} tutarı kalan paradan düşüldü (Geri almak için tıklayın)` : `${redName} tutarını kalan paradan düşmek için tıklayın`;
-      }
-      if (homeTickBlue) {
-        homeTickBlue.classList.toggle('active', snap.bluePaid);
-        homeTickBlue.title = snap.bluePaid ? `${blueName} tutarı kalan paradan düşüldü (Geri almak için tıklayın)` : `${blueName} tutarını kalan paradan düşmek için tıklayın`;
+      const tickRed = document.getElementById('homeTickRed');
+      const cardRed = document.getElementById('homeCardRed');
+      if (tickRed && cardRed) {
+        tickRed.classList.toggle('active', snap.redPaid);
+        cardRed.classList.toggle('person-paid', snap.redPaid);
       }
 
-      document.getElementById('redHeroLabel').textContent = `${MONTHS_TR[currentMonthIdx]} ${redName.toUpperCase()} TAKSİT TOPLAMI`;
+      const tickBlue = document.getElementById('homeTickBlue');
+      const cardBlue = document.getElementById('homeCardBlue');
+      if (tickBlue && cardBlue) {
+        tickBlue.classList.toggle('active', snap.bluePaid);
+        cardBlue.classList.toggle('person-paid', snap.bluePaid);
+      }
+
+      document.getElementById('redHeroLabel').textContent = `${MONTHS_TR[currentMonthIdx]} ${redName.toLocaleUpperCase('tr')} TAKSİT TOPLAMI`;
       document.getElementById('redHeroAmount').textContent = formatMoney(snap.redTotal);
       document.getElementById('redHeroCount').textContent = `${snap.activeRed.length} adet`;
-      const redEffectEl = document.getElementById('redHeroEffectNote');
-      if (redEffectEl) {
-        redEffectEl.textContent = snap.redPaid ? '✅ Kalan Paradan Düşüldü' : 'Özet Tikle Düşülür';
-      }
+      document.getElementById('redHeroEffectNote').textContent = snap.redPaid ? '✓ Özet Tikle Hesaba Eklendi' : 'Özet Tikle Hesaba Eklenir';
+      document.getElementById('redInstTotal').textContent = formatMoney(snap.redTotal);
 
-      document.getElementById('blueHeroLabel').textContent = `${MONTHS_TR[currentMonthIdx]} ${blueName.toUpperCase()} TAKSİT TOPLAMI`;
+      document.getElementById('blueHeroLabel').textContent = `${MONTHS_TR[currentMonthIdx]} ${blueName.toLocaleUpperCase('tr')} TAKSİT TOPLAMI`;
       document.getElementById('blueHeroAmount').textContent = formatMoney(snap.blueTotal);
       document.getElementById('blueHeroCount').textContent = `${snap.activeBlue.length} adet`;
-      const blueEffectEl = document.getElementById('blueHeroEffectNote');
-      if (blueEffectEl) {
-        blueEffectEl.textContent = snap.bluePaid ? '✅ Kalan Paradan Düşüldü' : 'Özet Tikle Düşülür';
-      }
+      document.getElementById('blueHeroEffectNote').textContent = snap.bluePaid ? '✓ Özet Tikle Hesaba Eklendi' : 'Özet Tikle Hesaba Eklenir';
+      document.getElementById('blueInstTotal').textContent = formatMoney(snap.blueTotal);
 
       document.getElementById('ccDailyTotal').textContent = formatMoney(snap.daily.total);
       document.getElementById('ccInstTotal').textContent = formatMoney(snap.instTotal);
@@ -5534,8 +5210,8 @@
       document.getElementById('incListTotal').textContent = formatMoney(snap.totalIncome);
       document.getElementById('billListTotal').textContent = formatMoney(snap.totalBills);
       document.getElementById('othListTotal').textContent = formatMoney(snap.totalOther);
-      document.getElementById('redInstTotal').textContent = formatMoney(snap.redTotal);
-      document.getElementById('blueInstTotal').textContent = formatMoney(snap.blueTotal);
+
+      updateTimestampsUi();
     }
 
     function renderAll() {
@@ -5543,22 +5219,75 @@
       updateTotalsOnly();
 
       const snap = getBudgetSnapshot();
-      const pendingEl = document.getElementById('homePendingBills');
 
+      const homeBillsEl = document.getElementById('homePendingBills');
       if (state.bills.length === 0) {
-        pendingEl.innerHTML = `<div class="empty-msg">Henüz fatura tanımlanmamış.</div>`;
+        homeBillsEl.innerHTML = '<div class="empty-msg">Henüz aylık fatura eklenmemiş.</div>';
       } else {
-        pendingEl.innerHTML = state.bills.map(b => {
+        homeBillsEl.innerHTML = state.bills.map(b => {
           const d = getBillMonthData(b);
           return `
             <div class="list-item ${d.paid ? 'paid' : ''}">
               <div class="item-info">
                 <div class="item-title">${escapeHtml(b.title)}</div>
-                <div class="item-meta">${d.paid ? '✅ Ödendi (Kalan paradan düşülmedi)' : '⏳ Ödenmedi'}</div>
+                <div class="item-meta">${d.paid ? '✅ Ödendi' : '⏳ Ödenmedi'}</div>
               </div>
               <div class="item-right">
-                <span class="item-amount ${d.paid ? 'text-green' : 'text-blue'}">${formatMoney(d.amount)}</span>
-                <button type="button" class="btn-icon check ${d.paid ? 'active' : ''}" onclick="toggleBillPaid(${b.id})" title="Ödendi işaretle">✓</button>
+                <span class="item-amount">${formatMoney(d.amount)}</span>
+                <button type="button" class="btn-icon check ${d.paid ? 'active' : ''}" onclick="toggleBillPaid(${b.id})">✓</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const rows = ensureDailyRows();
+      const dailyContainer = document.getElementById('ccDailyRows');
+      dailyContainer.innerHTML = rows.map((r, idx) => {
+        const isFirst = idx === 0;
+        const descAttrs = isFirst
+          ? `id="dailyDescInput_${idx}" placeholder="Açıklama (İleri → Tutar)" enterkeyhint="next" onbeforeinput="handleFirstDescBeforeInput(event)" oninput="updateDailyRowDraft(${idx}, 'desc', this.value, this)" onchange="updateDailyRowDraft(${idx}, 'desc', this.value, this)" onblur="commitDailyRowFieldEdit(${idx}, 'desc')" onkeydown="handleDailyInputKeydown(event, ${idx}, 'desc')"`
+          : `id="dailyDescInput_${idx}" placeholder="Açıklama..." enterkeyhint="next" oninput="updateDailyRowDraft(${idx}, 'desc', this.value, this)" onblur="commitDailyRowFieldEdit(${idx}, 'desc')" onkeydown="handleDailyInputKeydown(event, ${idx}, 'desc')"`;
+
+        const amtAttrs = isFirst
+          ? `id="dailyAmountInput_${idx}" placeholder="Tutar (İleri → ↓)" enterkeyhint="done" oninput="updateDailyRowDraft(${idx}, 'amount', this.value, this)" onblur="commitDailyRowFieldEdit(${idx}, 'amount')" onkeydown="handleDailyInputKeydown(event, ${idx}, 'amount')"`
+          : `id="dailyAmountInput_${idx}" placeholder="Tutar ₺" enterkeyhint="done" oninput="updateDailyRowDraft(${idx}, 'amount', this.value, this)" onblur="commitDailyRowFieldEdit(${idx}, 'amount')" onkeydown="handleDailyInputKeydown(event, ${idx}, 'amount')"`;
+
+        const actionBtnHtml = isFirst
+          ? `<button type="button" class="btn-icon check" onclick="commitFirstRowToSecond()" title="Bu satırı aşağı aktar ve yeni giriş aç">✓</button>`
+          : `<button type="button" class="btn-icon del" onclick="clearDailyRow(${idx})" title="Satırı temizle">✕</button>`;
+
+        return `
+          <div class="daily-row ${isFirst ? 'first-entry-row' : ''}">
+            <span class="row-num">${isFirst ? 'YENİ' : '#' + idx}</span>
+            <input type="text" value="${escapeAttr(r.desc || '')}" ${descAttrs}>
+            <input type="number" step="0.01" value="${escapeAttr(r.amount)}" ${amtAttrs}>
+            ${actionBtnHtml}
+          </div>
+        `;
+      }).join('');
+
+      const ccInstListEl = document.getElementById('ccInstallmentList');
+      if (snap.activeInst.length === 0) {
+        ccInstListEl.innerHTML = '<div class="empty-msg">Bu ay aktif kredi kartı taksiti yok.</div>';
+      } else {
+        ccInstListEl.innerHTML = snap.activeInst.map(inst => {
+          const isLast = isLastInstallmentItem(inst);
+          return `
+            <div class="list-item installment-row installment-highlight ${isLast ? 'last-installment-row' : ''}">
+              <div class="item-info">
+                <div class="item-title">
+                  <span class="badge-inst">${inst.currentStep}/${inst.totalMonths}. Taksit</span>
+                  ${isLast ? '<span class="badge-last-inst">SON TAKSİT</span>' : ''}
+                  <span class="inst-title-text">${escapeHtml(inst.title)}</span>
+                </div>
+              </div>
+              <div class="item-footer-line">
+                <div class="item-meta">Kalan: ${inst.remainingMonths} ay</div>
+                <div class="item-right">
+                  <span class="item-amount text-amber">${formatMoney(inst.amount)}</span>
+                  <button type="button" class="btn-icon del" onclick="deleteCardInstallment(${inst.id})">✕</button>
+                </div>
               </div>
             </div>
           `;
@@ -5570,11 +5299,11 @@
         accInput.value = snap.accountMoney > 0 ? snap.accountMoney : '';
       }
 
-      const incEl = document.getElementById('incomeList');
+      const incListEl = document.getElementById('incomeList');
       const accountRowHtml = snap.accountMoney > 0 ? `
-        <div class="list-item">
+        <div class="list-item" style="border-left:3px solid var(--primary);">
           <div class="item-info">
-            <div class="item-title"><span class="badge-std">HESABIMDAKİ</span>Hesabımdaki Para</div>
+            <div class="item-title"><span class="badge-std">Hesap</span>Hesabımdaki Para</div>
             <div class="item-meta">${MONTHS_TR[currentMonthIdx]} ${currentYear} hesap bakiyesi</div>
           </div>
           <div class="item-right">
@@ -5584,140 +5313,75 @@
       ` : '';
 
       if (snap.activeIncomes.length === 0 && !accountRowHtml) {
-        incEl.innerHTML = `<div class="empty-msg">Bu ay için gelir kaydı yok.</div>`;
+        incListEl.innerHTML = '<div class="empty-msg">Bu ay için tanımlı gelir yok.</div>';
       } else {
-        incEl.innerHTML = accountRowHtml + snap.activeIncomes.map(inc => `
+        incListEl.innerHTML = accountRowHtml + snap.activeIncomes.map(inc => `
           <div class="list-item">
             <div class="item-info">
               <div class="item-title">
-                <span class="badge-std">${inc.type === 'standard' ? 'STANDART' : 'TEK SEFER'}</span>
+                <span class="badge-std">${inc.type === 'standard' ? 'Her Ay' : 'Tek Sefer'}</span>
                 ${escapeHtml(inc.title)}
               </div>
-              <div class="item-meta">${inc.type === 'standard' ? 'Her ay otomatik tekrarlar' : 'Sadece bu ay geçerli'}</div>
+              <div class="item-meta">${inc.type === 'standard' ? 'Otomatik aylık gelir' : MONTHS_TR[inc.month] + ' ' + inc.year}</div>
             </div>
             <div class="item-right">
               <span class="item-amount text-green">${formatMoney(inc.amount)}</span>
-              <button type="button" class="btn-icon del" onclick="deleteIncome(${inc.id})" title="Sil">✕</button>
+              <button type="button" class="btn-icon del" onclick="deleteIncome(${inc.id})">✕</button>
             </div>
           </div>
         `).join('');
       }
 
-      const dailyRows = ensureDailyRows();
-      const ccDailyEl = document.getElementById('ccDailyRows');
-      const activeDescEl = document.activeElement;
-      const isEditingDaily = activeDescEl && activeDescEl.dataset && activeDescEl.dataset.dailyRow !== undefined;
-
-      if (!isEditingDaily) {
-        ccDailyEl.innerHTML = dailyRows.map((row, idx) => {
-          const isFirst = idx === 0;
-          const descEscaped = String(row.desc || '').replace(/"/g, '&quot;');
-          const amtVal = row.amount !== '' && row.amount !== undefined ? row.amount : '';
-          const firstRowClass = isFirst ? 'first-entry-row' : '';
-          const descLabel = isFirst ? 'Yeni harcama açıklaması...' : 'Harcama açıklaması...';
-          const amtLabel = isFirst ? 'Tutar (₺) → ✓' : 'Tutar (₺)';
-          const rightActionHtml = isFirst
-            ? `<button type="button" class="btn-icon check active" onclick="commitFirstRowToSecond()" title="Harcamayı listeye aktar">✓</button>`
-            : `<button type="button" class="btn-icon del" onclick="clearDailyRow(${idx})" title="Satırı temizle">✕</button>`;
-
-          return `
-            <div class="daily-row ${firstRowClass}">
-              <span class="row-num">${isFirst ? '➕' : '#' + idx}</span>
-              <input id="dailyDescInput_${idx}" type="text" data-daily-row="${idx}" value="${descEscaped}" placeholder="${descLabel}" enterkeyhint="next"
-                onbeforeinput="handleFirstDescBeforeInput(event)"
-                oninput="updateDailyRowDraft(${idx}, 'desc', this.value, this)"
-                onkeydown="handleDailyInputKeydown(event, ${idx}, 'desc')"
-                onblur="commitDailyRowFieldEdit(${idx}, 'desc')">
-              <input id="dailyAmountInput_${idx}" type="number" data-daily-row="${idx}" value="${amtVal}" placeholder="${amtLabel}" step="0.01" enterkeyhint="${isFirst ? 'done' : 'next'}"
-                oninput="updateDailyRowDraft(${idx}, 'amount', this.value, this)"
-                onkeydown="handleDailyInputKeydown(event, ${idx}, 'amount')"
-                onblur="commitDailyRowFieldEdit(${idx}, 'amount')">
-              ${rightActionHtml}
-            </div>
-          `;
-        }).join('');
-      }
-
-      const ccInstEl = document.getElementById('ccInstallmentList');
-      if (snap.activeInst.length === 0) {
-        ccInstEl.innerHTML = `<div class="empty-msg">Bu ay aktif kredi kartı taksiti yok.</div>`;
-      } else {
-        ccInstEl.innerHTML = snap.activeInst.map(inst => {
-          const isLast = isLastInstallmentItem(inst);
-          const badgeHtml = isLast
-            ? `<span class="badge-last-inst">SON TAKSİT</span><span class="badge-inst">${inst.currentStep}/${inst.totalMonths}</span>`
-            : `<span class="badge-inst">${inst.currentStep}/${inst.totalMonths}</span>`;
-          return `
-            <div class="list-item installment-row ${isLast ? 'last-installment-row' : 'installment-highlight'}">
-              <div class="item-info">
-                <div class="item-title">
-                  ${badgeHtml}
-                  <span class="inst-title-text">${escapeHtml(inst.title)}</span>
-                </div>
-              </div>
-              <div class="item-footer-line">
-                <div class="item-meta">Kalan: ${inst.remainingMonths} ay</div>
-                <div class="item-right">
-                  <span class="item-amount text-amber">${formatMoney(inst.amount)}</span>
-                  <button type="button" class="btn-icon del" onclick="deleteCardInstallment(${inst.id})" title="Taksiti sil">✕</button>
-                </div>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
-
-      const billEl = document.getElementById('billList');
+      const billListEl = document.getElementById('billList');
       if (state.bills.length === 0) {
-        billEl.innerHTML = `<div class="empty-msg">Henüz fatura eklenmemiş.</div>`;
+        billListEl.innerHTML = '<div class="empty-msg">Henüz fatura eklenmemiş.</div>';
       } else {
-        billEl.innerHTML = state.bills.map(b => {
+        billListEl.innerHTML = state.bills.map(b => {
           const d = getBillMonthData(b);
           return `
             <div class="list-item ${d.paid ? 'paid' : ''}">
               <div class="item-info">
                 <div class="item-title">${escapeHtml(b.title)}</div>
-                <div class="item-meta">${d.paid ? '✅ Ödendi (Kalan paradan düşülmedi)' : '⏳ Ödenmedi'} • Tutara dokunarak düzenleyin</div>
+                <div class="item-meta">${d.paid ? '✅ Ödendi' : 'Tutarı değiştirmek için fiyata dokunun'}</div>
               </div>
               <div class="item-right">
-                <span class="item-amount text-blue" style="cursor:pointer; text-decoration:underline dotted;" onclick="editBillAmount(${b.id})">${formatMoney(d.amount)}</span>
-                <button type="button" class="btn-icon check ${d.paid ? 'active' : ''}" onclick="toggleBillPaid(${b.id})" title="Ödendi işaretle">✓</button>
-                <button type="button" class="btn-icon del" onclick="deleteBill(${b.id})" title="Faturayı sil">✕</button>
+                <span class="item-amount text-blue" style="cursor:pointer; text-decoration:underline;" onclick="editBillAmount(${b.id})">${formatMoney(d.amount)}</span>
+                <button type="button" class="btn-icon check ${d.paid ? 'active' : ''}" onclick="toggleBillPaid(${b.id})">✓</button>
+                <button type="button" class="btn-icon del" onclick="deleteBill(${b.id})">✕</button>
               </div>
             </div>
           `;
         }).join('');
       }
 
-      const othEl = document.getElementById('otherList');
+      const otherListEl = document.getElementById('otherList');
       if (snap.activeOther.length === 0) {
-        othEl.innerHTML = `<div class="empty-msg">Bu ay kart dışı başka ödeme yok.</div>`;
+        otherListEl.innerHTML = '<div class="empty-msg">Bu ay için kart dışı ödeme yok.</div>';
       } else {
-        othEl.innerHTML = snap.activeOther.map(item => {
-          const isLast = isLastInstallmentItem(item);
-          const badgeHtml = item.totalMonths === 0
-            ? `<span class="badge-std">SÜREKLİ</span>`
-            : isLast
-              ? `<span class="badge-last-inst">SON TAKSİT</span><span class="badge-inst">${item.currentStep}/${item.totalMonths}</span>`
-              : `<span class="badge-inst">${item.currentStep}/${item.totalMonths}</span>`;
-          const metaText = item.totalMonths === 0 ? 'Her ay düzenli ödeme' : `Kalan: ${item.remainingMonths} ay`;
-          const rowClass = item.totalMonths > 0
-            ? (isLast ? 'installment-row last-installment-row' : 'installment-row installment-highlight')
-            : '';
+        otherListEl.innerHTML = snap.activeOther.map(item => {
+          const isEndless = item.totalMonths === 0;
+          const isLast = !isEndless && isLastInstallmentItem(item);
+          const badge = isEndless
+            ? '<span class="badge-std">Sürekli</span>'
+            : `<span class="badge-inst">${item.currentStep}/${item.totalMonths}. Ay</span>`;
+          const meta = isEndless
+            ? 'Her ay tekrarlanır'
+            : `Kalan: ${item.remainingMonths} ay`;
 
           return `
-            <div class="list-item ${rowClass}">
+            <div class="list-item installment-row ${isLast ? 'last-installment-row' : ''}">
               <div class="item-info">
                 <div class="item-title">
-                  ${badgeHtml}
+                  ${badge}
+                  ${isLast ? '<span class="badge-last-inst">SON TAKSİT</span>' : ''}
                   <span class="inst-title-text">${escapeHtml(item.title)}</span>
                 </div>
               </div>
               <div class="item-footer-line">
-                <div class="item-meta">${metaText}</div>
+                <div class="item-meta">${meta}</div>
                 <div class="item-right">
                   <span class="item-amount text-red">${formatMoney(item.amount)}</span>
-                  <button type="button" class="btn-icon del" onclick="deleteOtherPayment(${item.id})" title="Sil">✕</button>
+                  <button type="button" class="btn-icon del" onclick="deleteOtherPayment(${item.id})">✕</button>
                 </div>
               </div>
             </div>
@@ -5725,77 +5389,44 @@
         }).join('');
       }
 
-      const redEl = document.getElementById('redInstallmentList');
-      if (snap.activeRed.length === 0) {
-        redEl.innerHTML = `<div class="empty-msg">Bu ay aktif taksit kaydı bulunmuyor.</div>`;
-      } else {
-        redEl.innerHTML = snap.activeRed.map(inst => {
-          const isLast = isLastInstallmentItem(inst);
-          const typeLabel = inst.debtType || 'Kredi Kartı Taksiti';
-          const badgeHtml = isLast
-            ? `<span class="badge-last-inst">SON TAKSİT</span><span class="badge-red">${inst.currentStep}/${inst.totalMonths}</span>`
-            : `<span class="badge-red">${inst.currentStep}/${inst.totalMonths}</span>`;
-          return `
-            <div class="list-item installment-row ${isLast ? 'last-installment-row' : 'red-item'}">
-              <div class="item-info">
-                <div class="item-title">
-                  ${badgeHtml}
-                  <span class="inst-title-text">${escapeHtml(inst.title)}</span>
-                </div>
-              </div>
-              <div class="item-footer-line">
-                <div class="item-meta">${escapeHtml(typeLabel)} • Kalan: ${inst.remainingMonths} ay</div>
-                <div class="item-right">
-                  <span class="item-amount" style="color:#dc2626;">${formatMoney(inst.amount)}</span>
-                  <button type="button" class="btn-icon del" onclick="deletePersonInstallment('red', ${inst.id})" title="Taksiti sil">✕</button>
-                </div>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
-
-      const blueEl = document.getElementById('blueInstallmentList');
-      if (snap.activeBlue.length === 0) {
-        blueEl.innerHTML = `<div class="empty-msg">Bu ay aktif taksit kaydı bulunmuyor.</div>`;
-      } else {
-        blueEl.innerHTML = snap.activeBlue.map(inst => {
-          const isLast = isLastInstallmentItem(inst);
-          const typeLabel = inst.debtType || 'Kredi Kartı Taksiti';
-          const badgeHtml = isLast
-            ? `<span class="badge-last-inst">SON TAKSİT</span><span class="badge-blue">${inst.currentStep}/${inst.totalMonths}</span>`
-            : `<span class="badge-blue">${inst.currentStep}/${inst.totalMonths}</span>`;
-          return `
-            <div class="list-item installment-row ${isLast ? 'last-installment-row' : 'blue-item'}">
-              <div class="item-info">
-                <div class="item-title">
-                  ${badgeHtml}
-                  <span class="inst-title-text">${escapeHtml(inst.title)}</span>
-                </div>
-              </div>
-              <div class="item-footer-line">
-                <div class="item-meta">${escapeHtml(typeLabel)} • Kalan: ${inst.remainingMonths} ay</div>
-                <div class="item-right">
-                  <span class="item-amount" style="color:#2563eb;">${formatMoney(inst.amount)}</span>
-                  <button type="button" class="btn-icon del" onclick="deletePersonInstallment('blue', ${inst.id})" title="Taksiti sil">✕</button>
-                </div>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
-
+      renderPersonList('red', snap.activeRed);
+      renderPersonList('blue', snap.activeBlue);
       applyPeriodLockUi();
-      updateTimestampsUi();
       updateHistoryButtonsUi();
     }
 
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+    function renderPersonList(colorKey, list) {
+      const el = document.getElementById(colorKey + 'InstallmentList');
+      const isRed = colorKey === 'red';
+      const personName = state.customTabNames[colorKey] || (isRed ? 'Abim' : 'Babam');
+
+      if (list.length === 0) {
+        el.innerHTML = `<div class="empty-msg">${escapeHtml(personName)} için bu ay aktif taksit bulunmuyor.</div>`;
+        return;
+      }
+
+      el.innerHTML = list.map(inst => {
+        const isLast = isLastInstallmentItem(inst);
+        const typeLabel = inst.debtType || 'Kredi Kartı Taksiti';
+        return `
+          <div class="list-item installment-row ${isRed ? 'red-item' : 'blue-item'} ${isLast ? 'last-installment-row' : ''}">
+            <div class="item-info">
+              <div class="item-title">
+                <span class="${isRed ? 'badge-red' : 'badge-blue'}">${inst.currentStep}/${inst.totalMonths}. Ay</span>
+                ${isLast ? '<span class="badge-last-inst">SON TAKSİT</span>' : ''}
+                <span class="inst-title-text">${escapeHtml(inst.title)}</span>
+              </div>
+            </div>
+            <div class="item-footer-line">
+              <div class="item-meta">${escapeHtml(typeLabel)} • Kalan: ${inst.remainingMonths} ay</div>
+              <div class="item-right">
+                <span class="item-amount" style="color:${isRed ? '#dc2626' : '#2563eb'};">${formatMoney(inst.amount)}</span>
+                <button type="button" class="btn-icon del" onclick="deletePersonInstallment('${colorKey}', ${inst.id})">✕</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     function openDataModal() {
@@ -5808,14 +5439,12 @@
 
     function exportBackup() {
       syncSelectedMonthToState();
-      syncBundledBackupCode();
       const dataStr = JSON.stringify(state, null, 2);
       const blob = new Blob([dataStr], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      const now = new Date().toISOString().slice(0, 10);
       a.href = url;
-      a.download = `cebim-yedek-${now}.json`;
+      a.download = `cebim_yedek_${currentYear}_${currentMonthIdx + 1}.json`;
       a.click();
       URL.revokeObjectURL(url);
     }
@@ -5827,19 +5456,19 @@
       }
       const file = event.target.files[0];
       if (!file) return;
-      const beforeSnap = cloneStateSnapshot(state);
       const reader = new FileReader();
       reader.onload = function(e) {
         try {
           const imported = JSON.parse(e.target.result);
           if (imported && typeof imported === 'object') {
-            const preservedMode = state.colorMode;
-            state = { ...state, ...imported, colorMode: imported.colorMode || preservedMode || 'auto' };
-            normalizeState();
-            applySelectedMonthFromState();
-            applyColorMode();
-            saveState();
-            recordActionForHistory(beforeSnap, state);
+            runMutatingAction(() => {
+              const preservedMode = state.colorMode;
+              state = { ...state, ...imported, colorMode: imported.colorMode || preservedMode || 'auto' };
+              normalizeState();
+              applySelectedMonthFromState();
+              applyColorMode();
+              saveState();
+            });
             renderAll();
             closeDataModal();
             alert('Yedek başarıyla geri yüklendi!');
@@ -5855,18 +5484,18 @@
     }
 
     function resetAllData() {
-      if (!guardPeriodEditable(true)) return;
-      const confirmed = confirm('Tüm gelir, gider, fatura, taksit ve ayar verileri silinecek. Emin misiniz?');
+      const confirmed = confirm('Tüm gelir, gider, fatura ve taksit verileri silinecek. Emin misiniz?');
       clearFocusedButton();
       if (!confirmed) return;
+      activeFieldEditSnapshot = null;
       runMutatingAction(() => {
         const preservedMode = state.colorMode || 'auto';
         state = {
-          selectedYear: currentYear,
-          selectedMonth: currentMonthIdx,
+          selectedYear: 2027,
+          selectedMonth: 0,
           colorMode: preservedMode,
           lastLocalSaveAt: new Date().toISOString(),
-          lastDriveBackupAt: state.lastDriveBackupAt || '',
+          lastDriveBackupAt: '',
           customTabNames: { red: 'Abim', blue: 'Babam' },
           personMonthlyPaid: {},
           closedPeriods: {},
@@ -5881,21 +5510,28 @@
           billMonthlyStatus: {},
           otherPayments: []
         };
-        applyColorMode();
+        currentYear = 2027;
+        currentMonthIdx = 0;
         saveState();
       });
       renderAll();
       closeDataModal();
     }
 
-    loadState();
-    setUnlocked(false);
-    updateGoogleUi();
-    window.addEventListener('load', () => {
-      initGoogleClient(false);
-      syncHistoryRowWidth();
-    });
-  </script>
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
 
+    function escapeAttr(str) {
+      return String(str || '').replace(/"/g, '&quot;');
+    }
+
+    loadState();
+    setUnlocked(true);
+    updateGoogleUi();
+    setTimeout(() => initGoogleClient(false), 600);
+  </script>
 </body>
 </html>
