@@ -264,8 +264,8 @@
     }
 
     .auth-logo {
-      width: 68px;
-      height: 68px;
+      width: 72px;
+      height: 72px;
       border-radius: 18px;
       background: #ffffff;
       border: 1px solid var(--border);
@@ -632,6 +632,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -651,6 +652,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
       transition: transform 0.14s ease, background-color 0.16s ease;
     }
@@ -663,22 +665,47 @@
     }
 
     .month-display {
-      text-align: center;
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 1px 4px;
+    }
+
+    .month-side-art {
+      width: 44px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .month-side-art svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
     }
 
     .month-display .month-name {
       font-family: var(--font-display);
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      color: var(--text);
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+      color: #162032;
+      text-transform: uppercase;
+      text-align: center;
+      white-space: nowrap;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85), 0 2px 4px rgba(15, 23, 42, 0.14);
     }
 
-    .month-display .month-sub {
-      font-size: 11px;
-      color: var(--primary);
-      font-weight: 700;
-      margin-top: 2px;
+    body[data-mode="dark"] .month-display .month-name {
+      color: #f8fafc;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
     }
 
     .container {
@@ -1682,8 +1709,13 @@
         font-size: 21px;
       }
 
+      .month-side-art {
+        width: 54px;
+        height: 42px;
+      }
+
       .month-display .month-name {
-        font-size: 20px;
+        font-size: 24px;
       }
 
       nav.bottom-nav {
@@ -1871,22 +1903,53 @@
       <div class="auth-logo">
         <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="CEBİM Logosu">
           <defs>
-            <linearGradient id="cGradAuth" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#10b981"></stop>
-              <stop offset="55%" stop-color="#059669"></stop>
+            <linearGradient id="cRibbonOuterAuth" x1="12%" y1="15%" x2="88%" y2="90%">
+              <stop offset="0%" stop-color="#4ade80"></stop>
+              <stop offset="35%" stop-color="#16a34a"></stop>
+              <stop offset="72%" stop-color="#0f766e"></stop>
+              <stop offset="100%" stop-color="#064e3b"></stop>
+            </linearGradient>
+            <linearGradient id="cRibbonInnerAuth" x1="85%" y1="12%" x2="20%" y2="88%">
+              <stop offset="0%" stop-color="#6ee7b7"></stop>
+              <stop offset="50%" stop-color="#10b981"></stop>
               <stop offset="100%" stop-color="#047857"></stop>
             </linearGradient>
-            <radialGradient id="starGlowAuth" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#ffffff"></stop>
-              <stop offset="40%" stop-color="#6ee7b7"></stop>
+            <linearGradient id="starFacetLightAuth" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#a7f3d0"></stop>
+              <stop offset="55%" stop-color="#34d399"></stop>
               <stop offset="100%" stop-color="#059669"></stop>
+            </linearGradient>
+            <linearGradient id="starFacetDarkAuth" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#10b981"></stop>
+              <stop offset="100%" stop-color="#065f46"></stop>
+            </linearGradient>
+            <radialGradient id="starCoreAuth" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffffff"></stop>
+              <stop offset="32%" stop-color="#ecfdf5"></stop>
+              <stop offset="68%" stop-color="#34d399" stop-opacity="0.7"></stop>
+              <stop offset="100%" stop-color="#10b981" stop-opacity="0"></stop>
             </radialGradient>
           </defs>
-          <path d="M92 28 A42 42 0 1 0 92 92" fill="none" stroke="url(#cGradAuth)" stroke-width="18" stroke-linecap="round"></path>
-          <path d="M78 18 A42 42 0 0 0 22 46" fill="none" stroke="#a7f3d0" stroke-width="2" stroke-linecap="round" opacity="0.7"></path>
-          <path d="M24 76 A42 42 0 0 0 76 102" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" opacity="0.65"></path>
-          <polygon points="60,34 66,51 84,48 71,60 84,72 66,69 60,86 54,69 36,72 49,60 36,48 54,51" fill="url(#starGlowAuth)"></polygon>
-          <circle cx="60" cy="60" r="6" fill="#ffffff"></circle>
+          <path d="M 94 27 C 77 10, 44 10, 26 29 C 8 48, 8 76, 26 95 C 44 113, 77 113, 94 95 C 99 90, 93 83, 87 87 C 73 98, 49 97, 36 83 C 23 69, 23 49, 36 35 C 49 22, 73 21, 87 32 C 93 36, 99 31, 94 27 Z" fill="url(#cRibbonOuterAuth)"></path>
+          <path d="M 88 22 C 70 11, 43 13, 27 30 C 12 47, 12 74, 27 91 C 32 96, 38 92, 34 86 C 22 72, 22 49, 34 35 C 47 21, 71 20, 85 30 C 90 33, 94 26, 88 22 Z" fill="url(#cRibbonInnerAuth)" opacity="0.75"></path>
+          <path d="M 28 33 L 19 42 L 19 64 L 26 71 M 22 52 L 15 57 M 83 89 L 91 81 L 91 66" fill="none" stroke="#a7f3d0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"></path>
+          <g transform="translate(60,60)">
+            <polygon points="0,-24 6,-13 17,-17 13,-6 24,0 13,6 17,17 6,13 0,24 -6,13 -17,17 -13,6 -24,0 -13,-6 -17,-17 -6,-13" fill="url(#starFacetDarkAuth)"></polygon>
+            <polygon points="0,-24 6,-13 0,0" fill="url(#starFacetLightAuth)"></polygon>
+            <polygon points="17,-17 13,-6 0,0" fill="url(#starFacetLightAuth)"></polygon>
+            <polygon points="24,0 13,6 0,0" fill="url(#starFacetLightAuth)"></polygon>
+            <polygon points="17,17 6,13 0,0" fill="url(#starFacetLightAuth)"></polygon>
+            <polygon points="0,24 -6,13 0,0" fill="url(#starFacetLightAuth)"></polygon>
+            <polygon points="-17,17 -13,6 0,0" fill="url(#starFacetLightAuth)"></polygon>
+            <polygon points="-24,0 -13,-6 0,0" fill="url(#starFacetLightAuth)"></polygon>
+            <polygon points="-17,-17 -6,-13 0,0" fill="url(#starFacetLightAuth)"></polygon>
+            <line x1="-22" y1="0" x2="22" y2="0" stroke="#ffffff" stroke-width="1.3" opacity="0.85"></line>
+            <line x1="0" y1="-22" x2="0" y2="22" stroke="#ffffff" stroke-width="1.3" opacity="0.85"></line>
+            <line x1="-15" y1="-15" x2="15" y2="15" stroke="#d1fae5" stroke-width="1" opacity="0.7"></line>
+            <line x1="15" y1="-15" x2="-15" y2="15" stroke="#d1fae5" stroke-width="1" opacity="0.7"></line>
+            <circle cx="0" cy="0" r="11" fill="url(#starCoreAuth)"></circle>
+            <circle cx="0" cy="0" r="3.4" fill="#ffffff"></circle>
+          </g>
         </svg>
       </div>
       <h1>CEBİM</h1>
@@ -1914,22 +1977,53 @@
           <div class="brand-icon">
             <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="CEBİM Logosu">
               <defs>
-                <linearGradient id="cGradHdr" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#10b981"></stop>
-                  <stop offset="55%" stop-color="#059669"></stop>
+                <linearGradient id="cRibbonOuterHdr" x1="12%" y1="15%" x2="88%" y2="90%">
+                  <stop offset="0%" stop-color="#4ade80"></stop>
+                  <stop offset="35%" stop-color="#16a34a"></stop>
+                  <stop offset="72%" stop-color="#0f766e"></stop>
+                  <stop offset="100%" stop-color="#064e3b"></stop>
+                </linearGradient>
+                <linearGradient id="cRibbonInnerHdr" x1="85%" y1="12%" x2="20%" y2="88%">
+                  <stop offset="0%" stop-color="#6ee7b7"></stop>
+                  <stop offset="50%" stop-color="#10b981"></stop>
                   <stop offset="100%" stop-color="#047857"></stop>
                 </linearGradient>
-                <radialGradient id="starGlowHdr" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#ffffff"></stop>
-                  <stop offset="40%" stop-color="#6ee7b7"></stop>
+                <linearGradient id="starFacetLightHdr" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#a7f3d0"></stop>
+                  <stop offset="55%" stop-color="#34d399"></stop>
                   <stop offset="100%" stop-color="#059669"></stop>
+                </linearGradient>
+                <linearGradient id="starFacetDarkHdr" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#10b981"></stop>
+                  <stop offset="100%" stop-color="#065f46"></stop>
+                </linearGradient>
+                <radialGradient id="starCoreHdr" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffffff"></stop>
+                  <stop offset="32%" stop-color="#ecfdf5"></stop>
+                  <stop offset="68%" stop-color="#34d399" stop-opacity="0.7"></stop>
+                  <stop offset="100%" stop-color="#10b981" stop-opacity="0"></stop>
                 </radialGradient>
               </defs>
-              <path d="M92 28 A42 42 0 1 0 92 92" fill="none" stroke="url(#cGradHdr)" stroke-width="18" stroke-linecap="round"></path>
-              <path d="M78 18 A42 42 0 0 0 22 46" fill="none" stroke="#a7f3d0" stroke-width="2" stroke-linecap="round" opacity="0.7"></path>
-              <path d="M24 76 A42 42 0 0 0 76 102" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" opacity="0.65"></path>
-              <polygon points="60,34 66,51 84,48 71,60 84,72 66,69 60,86 54,69 36,72 49,60 36,48 54,51" fill="url(#starGlowHdr)"></polygon>
-              <circle cx="60" cy="60" r="6" fill="#ffffff"></circle>
+              <path d="M 94 27 C 77 10, 44 10, 26 29 C 8 48, 8 76, 26 95 C 44 113, 77 113, 94 95 C 99 90, 93 83, 87 87 C 73 98, 49 97, 36 83 C 23 69, 23 49, 36 35 C 49 22, 73 21, 87 32 C 93 36, 99 31, 94 27 Z" fill="url(#cRibbonOuterHdr)"></path>
+              <path d="M 88 22 C 70 11, 43 13, 27 30 C 12 47, 12 74, 27 91 C 32 96, 38 92, 34 86 C 22 72, 22 49, 34 35 C 47 21, 71 20, 85 30 C 90 33, 94 26, 88 22 Z" fill="url(#cRibbonInnerHdr)" opacity="0.75"></path>
+              <path d="M 28 33 L 19 42 L 19 64 L 26 71 M 22 52 L 15 57 M 83 89 L 91 81 L 91 66" fill="none" stroke="#a7f3d0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"></path>
+              <g transform="translate(60,60)">
+                <polygon points="0,-24 6,-13 17,-17 13,-6 24,0 13,6 17,17 6,13 0,24 -6,13 -17,17 -13,6 -24,0 -13,-6 -17,-17 -6,-13" fill="url(#starFacetDarkHdr)"></polygon>
+                <polygon points="0,-24 6,-13 0,0" fill="url(#starFacetLightHdr)"></polygon>
+                <polygon points="17,-17 13,-6 0,0" fill="url(#starFacetLightHdr)"></polygon>
+                <polygon points="24,0 13,6 0,0" fill="url(#starFacetLightHdr)"></polygon>
+                <polygon points="17,17 6,13 0,0" fill="url(#starFacetLightHdr)"></polygon>
+                <polygon points="0,24 -6,13 0,0" fill="url(#starFacetLightHdr)"></polygon>
+                <polygon points="-17,17 -13,6 0,0" fill="url(#starFacetLightHdr)"></polygon>
+                <polygon points="-24,0 -13,-6 0,0" fill="url(#starFacetLightHdr)"></polygon>
+                <polygon points="-17,-17 -6,-13 0,0" fill="url(#starFacetLightHdr)"></polygon>
+                <line x1="-22" y1="0" x2="22" y2="0" stroke="#ffffff" stroke-width="1.3" opacity="0.85"></line>
+                <line x1="0" y1="-22" x2="0" y2="22" stroke="#ffffff" stroke-width="1.3" opacity="0.85"></line>
+                <line x1="-15" y1="-15" x2="15" y2="15" stroke="#d1fae5" stroke-width="1" opacity="0.7"></line>
+                <line x1="15" y1="-15" x2="-15" y2="15" stroke="#d1fae5" stroke-width="1" opacity="0.7"></line>
+                <circle cx="0" cy="0" r="11" fill="url(#starCoreHdr)"></circle>
+                <circle cx="0" cy="0" r="3.4" fill="#ffffff"></circle>
+              </g>
             </svg>
           </div>
           <div class="brand-content">
@@ -1960,8 +2054,9 @@
         <div class="month-selector">
           <button type="button" class="month-btn" onclick="changeMonth(-1)">‹</button>
           <div class="month-display">
-            <div class="month-name" id="headerMonthTitle">OCAK 2027</div>
-            <div class="month-sub" id="headerMonthSub">15 Ocak Maaş Dönemi</div>
+            <span class="month-side-art" id="monthArtLeft" aria-hidden="true"></span>
+            <div class="month-name" id="headerMonthTitle">ARALIK 2026</div>
+            <span class="month-side-art" id="monthArtRight" aria-hidden="true"></span>
           </div>
           <button type="button" class="month-btn" onclick="changeMonth(1)">›</button>
         </div>
@@ -2480,17 +2575,182 @@
       `
     };
 
+    const MONTH_POSTER_ART = [
+      `
+        <svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="10" cy="14" r="2.2" fill="#38bdf8"/>
+          <circle cx="54" cy="15" r="2.2" fill="#38bdf8"/>
+          <circle cx="32" cy="37" r="13" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+          <circle cx="32" cy="20" r="9.5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+          <rect x="24.5" y="10.5" width="15" height="3.2" rx="1.5" fill="#2563eb"/>
+          <rect x="27" y="5.5" width="10" height="5.5" rx="1.5" fill="#2563eb"/>
+          <circle cx="29.3" cy="19.5" r="1.3" fill="#0f172a"/>
+          <circle cx="34.7" cy="19.5" r="1.3" fill="#0f172a"/>
+          <polygon points="32,21 36.5,22.3 32,23.5" fill="#f97316"/>
+          <path d="M25 27.5 Q32 30.5 39 27.5" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="32" cy="34" r="1.4" fill="#0f172a"/>
+          <circle cx="32" cy="39" r="1.4" fill="#0f172a"/>
+        </svg>
+      `,
+      `
+        <svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg">
+          <path d="M21 28 L21 48" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M21 38 Q14 35 15 41 Q18 42 21 38 Z" fill="#22c55e"/>
+          <circle cx="21" cy="14" r="4.5" fill="#f472b6"/><circle cx="28" cy="19" r="4.5" fill="#f472b6"/>
+          <circle cx="25.5" cy="27" r="4.5" fill="#f472b6"/><circle cx="16.5" cy="27" r="4.5" fill="#f472b6"/>
+          <circle cx="14" cy="19" r="4.5" fill="#f472b6"/><circle cx="21" cy="21" r="5.5" fill="#fde047"/>
+          <circle cx="19.3" cy="20.2" r="1" fill="#0f172a"/><circle cx="22.7" cy="20.2" r="1" fill="#0f172a"/>
+          <path d="M19.5 22.8 Q21 24 22.5 22.8" fill="none" stroke="#0f172a" stroke-width="1.2" stroke-linecap="round"/>
+
+          <path d="M43 29 L43 48" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M43 39 Q50 36 49 42 Q46 43 43 39 Z" fill="#22c55e"/>
+          <circle cx="43" cy="15" r="4.5" fill="#60a5fa"/><circle cx="50" cy="20" r="4.5" fill="#60a5fa"/>
+          <circle cx="47.5" cy="28" r="4.5" fill="#60a5fa"/><circle cx="38.5" cy="28" r="4.5" fill="#60a5fa"/>
+          <circle cx="36" cy="20" r="4.5" fill="#60a5fa"/><circle cx="43" cy="22" r="5.5" fill="#fde047"/>
+          <circle cx="41.3" cy="21.2" r="1" fill="#0f172a"/><circle cx="44.7" cy="21.2" r="1" fill="#0f172a"/>
+          <path d="M41.5 23.8 Q43 25 44.5 23.8" fill="none" stroke="#0f172a" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      `,
+      `
+        <svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 16 A7 7 0 0 1 35 12 A8 8 0 0 1 48 16 A5.5 5.5 0 0 1 46 25 L23 25 A5.5 5.5 0 0 1 22 16 Z" fill="#bae6fd" stroke="#38bdf8" stroke-width="1.5"/>
+          <line x1="25" y1="28" x2="23" y2="33" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="34" y1="28" x2="32" y2="33" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="43" y1="28" x2="41" y2="33" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M16 39 A16 14 0 0 1 48 39 Z" fill="#facc15" stroke="#eab308" stroke-width="1.5"/>
+          <path d="M32 25 L32 45 A3.5 3.5 0 0 1 25 45" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="29.5" cy="35.5" r="1" fill="#0f172a"/><circle cx="34.5" cy="35.5" r="1" fill="#0f172a"/>
+          <path d="M30.5 37.3 Q32 38.6 33.5 37.3" fill="none" stroke="#0f172a" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      `,
+      `
+        <svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="24" r="11" fill="#facc15" stroke="#f59e0b" stroke-width="1.5"/>
+          <g stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round">
+            <line x1="32" y1="5" x2="32" y2="9"/><line x1="32" y1="39" x2="32" y2="43"/>
+            <line x1="13" y1="24" x2="17" y2="24"/><line x1="47" y1="24" x2="51" y2="24"/>
+            <line x1="18.5" y1="10.5" x2="21.5" y2="13.5"/><line x1="42.5" y1="34.5" x2="45.5" y2="37.5"/>
+            <line x1="45.5" y1="10.5" x2="42.5" y2="13.5"/><line x1="21.5" y1="34.5" x2="18.5" y2="37.5"/>
+          </g>
+          <circle cx="29" cy="22.5" r="1.2" fill="#0f172a"/><circle cx="35" cy="22.5" r="1.2" fill="#0f172a"/>
+          <path d="M29.5 26 Q32 28.5 34.5 26" fill="none" stroke="#0f172a" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M12 41 A5 5 0 0 1 21 39 A4.5 4.5 0 0 1 26 43 L13 43 Z" fill="#e0f2fe"/>
+          <path d="M39 40 A5 5 0 0 1 48 38 A4.5 4.5 0 0 1 53 42 L40 42 Z" fill="#e0f2fe"/>
+        </svg>
+      `,
+      `
+        <svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 41 Q26 46 34 33" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M34 33 Q42 46 54 39" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="20" cy="26" r="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+          <circle cx="27" cy="22" r="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+          <circle cx="34" cy="25" r="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+          <circle cx="27" cy="28" r="4.5" fill="#facc15"/>
+          <ellipse cx="47" cy="15" rx="6" ry="4.2" fill="#facc15" stroke="#0f172a" stroke-width="1.2"/>
+          <line x1="45" y1="11.2" x2="45" y2="18.8" stroke="#0f172a" stroke-width="1.5"/>
+          <line x1="49" y1="11.2" x2="49" y2="18.8" stroke="#0f172a" stroke-width="1.5"/>
+          <ellipse cx="45" cy="9" rx="2.5" ry="3.5" fill="#e0f2fe"/>
+          <ellipse cx="49" cy="9" rx="2.5" ry="3.5" fill="#e0f2fe"/>
+        </svg>
+      `,
+      `
+        <svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="38" width="52" height="9" rx="4" fill="#fde68a"/>
+          <path d="M8 38 Q32 34 56 38" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+          <path d="M14 23 A14 12 0 0 1 42 23 Z" fill="#ef4444" stroke="#b91c1c" stroke-width="1.2"/>
+          <path d="M21 23 A7 12 0 0 1 28 11.2 A7 12 0 0 1 35 23 Z" fill="#ffffff"/>
+          <line x1="28" y1="23" x2="28" y2="39" stroke="#78350f" stroke-width="2.2"/>
+          <rect x="38" y="31" width="12" height="8" rx="1" fill="#f59e0b"/>
+          <rect x="41" y="27" width="6" height="4" fill="#fbbf24"/>
+        </svg>
+      `,
+      `
+        <svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="37" width="52" height="10" rx="3" fill="#38bdf8"/>
+          <path d="M15 26 Q9 19 15 15 Q19 18 18 24" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M49 26 Q55 19 49 15 Q45 18 46 24" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="32" cy="31" rx="13" ry="8.5" fill="#f87171" stroke="#dc2626" stroke-width="1.5"/>
+          <rect x="24.5" y="27.5" width="6" height="4" rx="1" fill="#0f172a"/>
+          <rect x="33.5" y="27.5" width="6" height="4" rx="1" fill="#0f172a"/>
+          <line x1="30.5" y1="29" x2="33.5" y2="29" stroke="#0f172a" stroke-width="1.5"/>
+          <path d="M29 34.5 Q32 36.5 35 34.5" fill="none" stroke="#7f1d1d" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      `,
+      `
+        <svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 18 A23 23 0 0 0 54 18 Z" fill="#22c55e" stroke="#15803d" stroke-width="1.6"/>
+          <path d="M13.5 18 A19.5 19.5 0 0 0 50.5 18 Z" fill="#f43f5e"/>
+          <rect x="21" y="20" width="8.5" height="5" rx="1.2" fill="#0f172a"/>
+          <rect x="34.5" y="20" width="8.5" height="5" rx="1.2" fill="#0f172a"/>
+          <line x1="29.5" y1="21.5" x2="34.5" y2="21.5" stroke="#0f172a" stroke-width="1.6"/>
+          <path d="M28.5 28.5 Q32 31.5 35.5 28.5" fill="none" stroke="#7f1d1d" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="20" cy="27.5" r="1.3" fill="#0f172a"/>
+          <circle cx="44" cy="27.5" r="1.3" fill="#0f172a"/>
+        </svg>
+      `,
+      `
+        <svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="22" r="6" fill="#ef4444"/>
+          <circle cx="38" cy="22" r="6" fill="#ef4444"/>
+          <circle cx="31" cy="19" r="6.5" fill="#dc2626"/>
+          <path d="M31 13 L32.5 8" stroke="#78350f" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M14 27 L50 27 L45 43 L19 43 Z" fill="#d97706" stroke="#92400e" stroke-width="1.5"/>
+          <line x1="16" y1="33" x2="48" y2="33" stroke="#92400e" stroke-width="1.2"/>
+          <line x1="18" y1="38" x2="46" y2="38" stroke="#92400e" stroke-width="1.2"/>
+          <path d="M9 36 Q13 31 15 38 Q12 41 9 36 Z" fill="#ea580c"/>
+          <path d="M55 35 Q51 30 49 37 Q52 40 55 35 Z" fill="#eab308"/>
+        </svg>
+      `,
+      `
+        <svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="32" cy="34" rx="16" ry="11" fill="#f97316" stroke="#c2410c" stroke-width="1.5"/>
+          <ellipse cx="32" cy="34" rx="8" ry="11" fill="none" stroke="#c2410c" stroke-width="1.3"/>
+          <polygon points="22,25 32,7 42,25" fill="#334155"/>
+          <ellipse cx="32" cy="25" rx="16" ry="3.5" fill="#1e293b"/>
+          <rect x="24.5" y="19.5" width="15" height="3" fill="#eab308"/>
+          <polygon points="25,32 28,34 25,36" fill="#fef08a"/>
+          <polygon points="39,32 36,34 39,36" fill="#fef08a"/>
+          <path d="M25 38 Q32 42 39 38" fill="none" stroke="#7c2d12" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      `,
+      `
+        <svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg">
+          <path d="M40 39 C53 39, 55 18, 44 16 C38 15, 37 25, 41 30" fill="#ea580c" stroke="#9a3412" stroke-width="1.4"/>
+          <ellipse cx="30" cy="33" rx="10" ry="10.5" fill="#f97316" stroke="#c2410c" stroke-width="1.4"/>
+          <circle cx="29" cy="20" r="8" fill="#f97316" stroke="#c2410c" stroke-width="1.4"/>
+          <circle cx="26.5" cy="19" r="1.3" fill="#0f172a"/>
+          <circle cx="31.5" cy="19" r="1.3" fill="#0f172a"/>
+          <ellipse cx="28" cy="35" rx="4" ry="3" fill="#92400e"/>
+          <path d="M10 38 Q14 33 16 40 Q12 42 10 38 Z" fill="#eab308"/>
+        </svg>
+      `,
+      `
+        <svg viewBox="0 0 64 52" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="12,18 6,32 18,32" fill="#16a34a"/>
+          <polygon points="12,26 5,41 19,41" fill="#15803d"/>
+          <polygon points="52,18 46,32 58,32" fill="#16a34a"/>
+          <polygon points="52,26 45,41 59,41" fill="#15803d"/>
+          <circle cx="32" cy="37" r="11.5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+          <circle cx="32" cy="22" r="8.5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+          <path d="M23.5 18 Q32 8 41 18 Z" fill="#dc2626"/>
+          <rect x="23" y="16.5" width="18" height="3.2" rx="1.6" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+          <circle cx="41.5" cy="17.5" r="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+          <circle cx="29.5" cy="22.5" r="1.2" fill="#0f172a"/>
+          <circle cx="34.5" cy="22.5" r="1.2" fill="#0f172a"/>
+          <polygon points="32,24 36,25.2 32,26.3" fill="#f97316"/>
+          <path d="M26 29 Q32 31.5 38 29" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      `
+    ];
+
     const MONTHS_TR = [
       'OCAK', 'ŞUBAT', 'MART', 'NİSAN', 'MAYIS', 'HAZİRAN',
       'TEMMUZ', 'AĞUSTOS', 'EYLÜL', 'EKİM', 'KASIM', 'ARALIK'
     ];
 
-    const MONTHS_TITLE_CASE = [
-      'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
-      'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'
-    ];
-
     let BUNDLED_BACKUP_DATA = {
+      "selectedYear": 2027,
+      "selectedMonth": 0,
       "customTabNames": {
         "red": "Abim",
         "blue": "Babam"
@@ -3087,6 +3347,8 @@
 
     function extractDataSnapshotForCode() {
       return {
+        selectedYear: currentYear,
+        selectedMonth: currentMonthIdx,
         customTabNames: state.customTabNames,
         personMonthlyPaid: state.personMonthlyPaid,
         closedPeriods: state.closedPeriods,
@@ -3199,6 +3461,8 @@
     let activeFieldEditSnapshot = null;
 
     let state = {
+      selectedYear: 2027,
+      selectedMonth: 0,
       colorMode: 'auto',
       lastLocalSaveAt: '',
       lastDriveBackupAt: '',
@@ -3219,6 +3483,20 @@
 
     function getMonthKey(y = currentYear, m = currentMonthIdx) {
       return `${y}-${m}`;
+    }
+
+    function syncSelectedMonthToState() {
+      if (!state || typeof state !== 'object') return;
+      state.selectedYear = currentYear;
+      state.selectedMonth = currentMonthIdx;
+    }
+
+    function applySelectedMonthFromState() {
+      const y = parseInt(state && state.selectedYear, 10);
+      const m = parseInt(state && state.selectedMonth, 10);
+      currentYear = (!isNaN(y) && y >= 1970 && y <= 2100) ? y : 2027;
+      currentMonthIdx = (!isNaN(m) && m >= 0 && m <= 11) ? m : 0;
+      syncSelectedMonthToState();
     }
 
     function getNextMonthYM(y = currentYear, m = currentMonthIdx) {
@@ -3413,6 +3691,7 @@
       try {
         state = cloneStateSnapshot(entry.before);
         normalizeState();
+        applySelectedMonthFromState();
         applyColorMode();
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         syncBundledBackupCode();
@@ -3449,6 +3728,7 @@
       try {
         state = cloneStateSnapshot(entry.after);
         normalizeState();
+        applySelectedMonthFromState();
         applyColorMode();
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         syncBundledBackupCode();
@@ -3778,6 +4058,7 @@
       if (unlocked) {
         gate.style.display = 'none';
         shell.classList.add('unlocked');
+        switchTab('home', { smoothScroll: false });
         renderAll();
         requestAnimationFrame(syncHistoryRowWidth);
       } else {
@@ -4000,6 +4281,7 @@
             state.lastDriveBackupAt = file.modifiedTime;
           }
           normalizeState();
+          applySelectedMonthFromState();
           applyColorMode();
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           syncBundledBackupCode();
@@ -4010,6 +4292,7 @@
           clearErrorToastDelay();
           isAutoPullingDrive = false;
           isBackingUpNow = false;
+          switchTab('home', { smoothScroll: false });
           renderAll();
           updateGoogleUi();
           showTopToast('green', '🟢 Drive açıldı ve son sürüm yüklendi', `${DISPLAY_OWNER_NAME} • Güncel`, false, 3200, false);
@@ -4038,6 +4321,7 @@
       isBackingUpNow = true;
       updateGoogleUi();
       try {
+        syncSelectedMonthToState();
         const nowIso = new Date().toISOString();
         state.lastDriveBackupAt = nowIso;
         if (!state.lastLocalSaveAt) state.lastLocalSaveAt = nowIso;
@@ -4104,6 +4388,11 @@
     }
 
     function normalizeState() {
+      const y = parseInt(state.selectedYear, 10);
+      const m = parseInt(state.selectedMonth, 10);
+      state.selectedYear = (!isNaN(y) && y >= 1970 && y <= 2100) ? y : 2027;
+      state.selectedMonth = (!isNaN(m) && m >= 0 && m <= 11) ? m : 0;
+
       if (!['auto', 'light', 'dark'].includes(state.colorMode)) state.colorMode = 'auto';
       if (!state.accountBalance) state.accountBalance = {};
       if (!state.closedPeriods || typeof state.closedPeriods !== 'object') state.closedPeriods = {};
@@ -4162,12 +4451,14 @@
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         }
         normalizeState();
+        applySelectedMonthFromState();
         syncBundledBackupCode();
         applyColorMode();
       } catch (e) {
         console.error('Veri okuma hatası:', e);
         state = { ...BUNDLED_BACKUP_DATA, colorMode: 'auto' };
         normalizeState();
+        applySelectedMonthFromState();
         syncBundledBackupCode();
         applyColorMode();
       } finally {
@@ -4186,6 +4477,7 @@
 
     function saveState() {
       try {
+        syncSelectedMonthToState();
         if (!isInitialLoad) {
           state.lastLocalSaveAt = new Date().toISOString();
           hasUnsavedDriveChanges = true;
@@ -4569,18 +4861,31 @@
         currentMonthIdx = 11;
         currentYear -= 1;
       }
+      syncSelectedMonthToState();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        syncBundledBackupCode();
+      } catch (e) {
+        console.error('Seçili ay kaydedilemedi:', e);
+      }
       renderAll();
     }
 
-    function switchTab(tabId) {
+    function switchTab(tabId, options = {}) {
+      const { smoothScroll = true } = options;
       activeFieldEditSnapshot = null;
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.getElementById('page-' + tabId).classList.add('active');
+      const targetPage = document.getElementById('page-' + tabId);
+      if (targetPage) targetPage.classList.add('active');
 
       document.querySelectorAll('.nav-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.tab === tabId);
       });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (smoothScroll) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        window.scrollTo(0, 0);
+      }
     }
 
     function addIncome() {
@@ -5145,7 +5450,11 @@
       const blueName = state.customTabNames.blue || 'Babam';
 
       document.getElementById('headerMonthTitle').textContent = `${MONTHS_TR[currentMonthIdx]} ${currentYear}`;
-      document.getElementById('headerMonthSub').textContent = `15 ${MONTHS_TITLE_CASE[currentMonthIdx]} Maaş Dönemi`;
+      const artSvg = MONTH_POSTER_ART[currentMonthIdx] || MONTH_POSTER_ART[0];
+      const artLeft = document.getElementById('monthArtLeft');
+      const artRight = document.getElementById('monthArtRight');
+      if (artLeft) artLeft.innerHTML = artSvg;
+      if (artRight) artRight.innerHTML = artSvg;
 
       document.getElementById('heroMonthLabel').textContent = `${MONTHS_TR[currentMonthIdx]} KALAN PARA`;
       document.getElementById('heroRemaining').textContent = formatMoney(snap.remaining);
@@ -5219,9 +5528,9 @@
         blueEffectEl.textContent = snap.bluePaid ? '✅ Kalan Paradan Düşüldü' : 'Özet Tikle Düşülür';
       }
 
-      document.getElementById('accSectionTotal').textContent = formatMoney(snap.accountMoney);
-      document.getElementById('ccInstTotal').textContent = formatMoney(snap.instTotal);
       document.getElementById('ccDailyTotal').textContent = formatMoney(snap.daily.total);
+      document.getElementById('ccInstTotal').textContent = formatMoney(snap.instTotal);
+      document.getElementById('accSectionTotal').textContent = formatMoney(snap.accountMoney);
       document.getElementById('incListTotal').textContent = formatMoney(snap.totalIncome);
       document.getElementById('billListTotal').textContent = formatMoney(snap.totalBills);
       document.getElementById('othListTotal').textContent = formatMoney(snap.totalOther);
@@ -5229,168 +5538,134 @@
       document.getElementById('blueInstTotal').textContent = formatMoney(snap.blueTotal);
     }
 
-    function renderPersonInstallments(colorKey, containerId, emptyText) {
-      const el = document.getElementById(containerId);
-      const list = getActivePersonInstallments(colorKey);
-      if (list.length === 0) {
-        el.innerHTML = `<div class="empty-msg">${emptyText}</div>`;
-        return;
-      }
-      const itemClass = colorKey === 'red' ? 'red-item' : 'blue-item';
-      const badgeClass = colorKey === 'red' ? 'badge-red' : 'badge-blue';
-      const amountColor = colorKey === 'red' ? '#dc2626' : '#2563eb';
-
-      el.innerHTML = list.map(inst => {
-        const isLast = isLastInstallmentItem(inst);
-        return `
-          <div class="list-item installment-row ${itemClass} ${isLast ? 'last-installment-row' : ''}">
-            <div class="item-info">
-              <div class="item-title">
-                <span class="${badgeClass}">${inst.currentStep}/${inst.totalMonths} Taksit</span>
-                ${isLast ? `<span class="badge-last-inst">SON TAKSİT</span>` : ''}
-                <span class="inst-title-text">${escapeHtml(inst.title)}</span>
-              </div>
-              <div class="item-footer-line">
-                <div class="item-meta">${escapeHtml(inst.debtType || 'Taksit')} • Toplam: ${formatMoney(inst.amount * inst.totalMonths)}</div>
-                <div class="item-right">
-                  <span class="item-amount" style="color:${amountColor};">${formatMoney(inst.amount)}</span>
-                  <button type="button" class="btn-icon del" onclick="deletePersonInstallment('${colorKey}', ${inst.id})">✕</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
     function renderAll() {
       updateTabLabels();
       updateTotalsOnly();
-      updateTimestampsUi();
-      updateNewDriveBackupBar();
-      applyColorMode();
-      updateHistoryButtonsUi();
 
-      const accInput = document.getElementById('accountBalanceInput');
-      if (accInput && document.activeElement !== accInput) {
-        const currentAcc = getAccountBalance();
-        accInput.value = currentAcc > 0 ? currentAcc : '';
-      }
+      const snap = getBudgetSnapshot();
+      const pendingEl = document.getElementById('homePendingBills');
 
-      const homeBillsEl = document.getElementById('homePendingBills');
       if (state.bills.length === 0) {
-        homeBillsEl.innerHTML = `<div class="empty-msg">Bu ay kayıtlı fatura bulunmuyor.</div>`;
+        pendingEl.innerHTML = `<div class="empty-msg">Henüz fatura tanımlanmamış.</div>`;
       } else {
-        homeBillsEl.innerHTML = state.bills.map(b => {
+        pendingEl.innerHTML = state.bills.map(b => {
           const d = getBillMonthData(b);
           return `
             <div class="list-item ${d.paid ? 'paid' : ''}">
               <div class="item-info">
                 <div class="item-title">${escapeHtml(b.title)}</div>
-                <div class="item-meta">${d.paid ? '✅ Ödendi (Kalan paradan düşülmez)' : '⏳ Ödeme bekliyor'}</div>
+                <div class="item-meta">${d.paid ? '✅ Ödendi (Kalan paradan düşülmedi)' : '⏳ Ödenmedi'}</div>
               </div>
               <div class="item-right">
-                <span class="item-amount text-blue">${formatMoney(d.amount)}</span>
-                <button type="button" class="btn-icon check ${d.paid ? 'active' : ''}" onclick="toggleBillPaid(${b.id})" title="${d.paid ? 'Ödenmedi İşaretle' : 'Ödendi İşaretle'}">✓</button>
+                <span class="item-amount ${d.paid ? 'text-green' : 'text-blue'}">${formatMoney(d.amount)}</span>
+                <button type="button" class="btn-icon check ${d.paid ? 'active' : ''}" onclick="toggleBillPaid(${b.id})" title="Ödendi işaretle">✓</button>
               </div>
             </div>
           `;
         }).join('');
       }
 
-      const rows = ensureDailyRows();
-      const dailyContainer = document.getElementById('ccDailyRows');
-      dailyContainer.innerHTML = rows.map((r, idx) => {
-        const isFirst = idx === 0;
-        const onAmountInputAttr = `oninput="updateDailyRowDraft(${idx}, 'amount', this.value, this)" onblur="commitDailyRowFieldEdit(${idx}, 'amount')"`;
-        const onDescInputAttr = `oninput="updateDailyRowDraft(${idx}, 'desc', this.value, this)" onblur="commitDailyRowFieldEdit(${idx}, 'desc')"`;
-        const beforeInputAttr = isFirst ? `onbeforeinput="handleFirstDescBeforeInput(event)"` : '';
-        const amountOnChangeAttr = isFirst ? `onchange="commitFirstRowToSecond()"` : '';
-        const descOnChangeAttr = isFirst
-          ? `onchange="const latestRows = ensureDailyRows(); if (latestRows[0] && parseFloat(latestRows[0].amount) > 0) commitFirstRowToSecond();"`
-          : '';
-        const actionBtnHtml = isFirst
-          ? `<button type="button" class="btn-icon check active" onclick="commitFirstRowToSecond()" title="Harcamayı Onayla ve Aşağı Aktar">✓</button>`
-          : `<button type="button" class="btn-icon del" onclick="clearDailyRow(${idx})" title="Satırı Temizle">✕</button>`;
-
-        return `
-          <div class="daily-row ${isFirst ? 'first-entry-row' : ''}">
-            <div class="row-num">${isFirst ? 'Yeni' : idx + '.'}</div>
-            <input type="text" id="dailyDescInput_${idx}" enterkeyhint="next" placeholder="${isFirst ? 'Yeni harcama açıklaması...' : 'Harcama açıklaması...'}"
-                   value="${escapeHtml(r.desc)}" ${beforeInputAttr} ${onDescInputAttr} ${descOnChangeAttr} onkeydown="handleDailyInputKeydown(event, ${idx}, 'desc')" />
-            <input type="number" id="dailyAmountInput_${idx}" enterkeyhint="${isFirst ? 'done' : 'next'}" placeholder="0 ₺" step="0.01"
-                   value="${r.amount}" ${onAmountInputAttr} ${amountOnChangeAttr} onkeydown="handleDailyInputKeydown(event, ${idx}, 'amount')" />
-            ${actionBtnHtml}
-          </div>
-        `;
-      }).join('');
-
-      const ccInstEl = document.getElementById('ccInstallmentList');
-      const activeInst = getActiveCardInstallments();
-      if (activeInst.length === 0) {
-        ccInstEl.innerHTML = `<div class="empty-msg">Bu ay aktif kredi kartı taksiti yok.</div>`;
-      } else {
-        ccInstEl.innerHTML = activeInst.map(inst => {
-          const isLast = isLastInstallmentItem(inst);
-          return `
-            <div class="list-item installment-row installment-highlight ${isLast ? 'last-installment-row' : ''}">
-              <div class="item-info">
-                <div class="item-title">
-                  <span class="badge-inst">${inst.currentStep}/${inst.totalMonths} Taksit</span>
-                  ${isLast ? `<span class="badge-last-inst">SON TAKSİT</span>` : ''}
-                  <span class="inst-title-text">${escapeHtml(inst.title)}</span>
-                </div>
-                <div class="item-footer-line">
-                  <div class="item-meta">Toplam: ${formatMoney(inst.amount * inst.totalMonths)}</div>
-                  <div class="item-right">
-                    <span class="item-amount text-amber">${formatMoney(inst.amount)}</span>
-                    <button type="button" class="btn-icon del" onclick="deleteCardInstallment(${inst.id})">✕</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          `;
-        }).join('');
+      const accInput = document.getElementById('accountBalanceInput');
+      if (accInput && document.activeElement !== accInput) {
+        accInput.value = snap.accountMoney > 0 ? snap.accountMoney : '';
       }
 
       const incEl = document.getElementById('incomeList');
-      const activeInc = getActiveIncomes();
-      const accountMoney = getAccountBalance();
-      let incHtml = '';
-
-      if (accountMoney > 0) {
-        incHtml += `
-          <div class="list-item">
-            <div class="item-info">
-              <div class="item-title"><span class="badge-std">Hesap</span>Hesabımdaki Para</div>
-              <div class="item-meta">${MONTHS_TR[currentMonthIdx]} ${currentYear} mevcut bakiye</div>
-            </div>
-            <div class="item-right">
-              <span class="item-amount text-green">${formatMoney(accountMoney)}</span>
-            </div>
+      const accountRowHtml = snap.accountMoney > 0 ? `
+        <div class="list-item">
+          <div class="item-info">
+            <div class="item-title"><span class="badge-std">HESABIMDAKİ</span>Hesabımdaki Para</div>
+            <div class="item-meta">${MONTHS_TR[currentMonthIdx]} ${currentYear} hesap bakiyesi</div>
           </div>
-        `;
-      }
+          <div class="item-right">
+            <span class="item-amount text-green">${formatMoney(snap.accountMoney)}</span>
+          </div>
+        </div>
+      ` : '';
 
-      if (activeInc.length > 0) {
-        incHtml += activeInc.map(inc => `
+      if (snap.activeIncomes.length === 0 && !accountRowHtml) {
+        incEl.innerHTML = `<div class="empty-msg">Bu ay için gelir kaydı yok.</div>`;
+      } else {
+        incEl.innerHTML = accountRowHtml + snap.activeIncomes.map(inc => `
           <div class="list-item">
             <div class="item-info">
               <div class="item-title">
-                <span class="${inc.type === 'standard' ? 'badge-std' : 'badge-inst'}">${inc.type === 'standard' ? 'Her Ay' : 'Tek Sefer'}</span>
+                <span class="badge-std">${inc.type === 'standard' ? 'STANDART' : 'TEK SEFER'}</span>
                 ${escapeHtml(inc.title)}
               </div>
-              <div class="item-meta">${inc.type === 'standard' ? 'Otomatik aylık gelir' : 'Sadece bu aya özel'}</div>
+              <div class="item-meta">${inc.type === 'standard' ? 'Her ay otomatik tekrarlar' : 'Sadece bu ay geçerli'}</div>
             </div>
             <div class="item-right">
               <span class="item-amount text-green">${formatMoney(inc.amount)}</span>
-              <button type="button" class="btn-icon del" onclick="deleteIncome(${inc.id})">✕</button>
+              <button type="button" class="btn-icon del" onclick="deleteIncome(${inc.id})" title="Sil">✕</button>
             </div>
           </div>
         `).join('');
       }
 
-      incEl.innerHTML = incHtml || `<div class="empty-msg">Bu ay için gelir girişi yapılmamış.</div>`;
+      const dailyRows = ensureDailyRows();
+      const ccDailyEl = document.getElementById('ccDailyRows');
+      const activeDescEl = document.activeElement;
+      const isEditingDaily = activeDescEl && activeDescEl.dataset && activeDescEl.dataset.dailyRow !== undefined;
+
+      if (!isEditingDaily) {
+        ccDailyEl.innerHTML = dailyRows.map((row, idx) => {
+          const isFirst = idx === 0;
+          const descEscaped = String(row.desc || '').replace(/"/g, '&quot;');
+          const amtVal = row.amount !== '' && row.amount !== undefined ? row.amount : '';
+          const firstRowClass = isFirst ? 'first-entry-row' : '';
+          const descLabel = isFirst ? 'Yeni harcama açıklaması...' : 'Harcama açıklaması...';
+          const amtLabel = isFirst ? 'Tutar (₺) → ✓' : 'Tutar (₺)';
+          const rightActionHtml = isFirst
+            ? `<button type="button" class="btn-icon check active" onclick="commitFirstRowToSecond()" title="Harcamayı listeye aktar">✓</button>`
+            : `<button type="button" class="btn-icon del" onclick="clearDailyRow(${idx})" title="Satırı temizle">✕</button>`;
+
+          return `
+            <div class="daily-row ${firstRowClass}">
+              <span class="row-num">${isFirst ? '➕' : '#' + idx}</span>
+              <input id="dailyDescInput_${idx}" type="text" data-daily-row="${idx}" value="${descEscaped}" placeholder="${descLabel}" enterkeyhint="next"
+                onbeforeinput="handleFirstDescBeforeInput(event)"
+                oninput="updateDailyRowDraft(${idx}, 'desc', this.value, this)"
+                onkeydown="handleDailyInputKeydown(event, ${idx}, 'desc')"
+                onblur="commitDailyRowFieldEdit(${idx}, 'desc')">
+              <input id="dailyAmountInput_${idx}" type="number" data-daily-row="${idx}" value="${amtVal}" placeholder="${amtLabel}" step="0.01" enterkeyhint="${isFirst ? 'done' : 'next'}"
+                oninput="updateDailyRowDraft(${idx}, 'amount', this.value, this)"
+                onkeydown="handleDailyInputKeydown(event, ${idx}, 'amount')"
+                onblur="commitDailyRowFieldEdit(${idx}, 'amount')">
+              ${rightActionHtml}
+            </div>
+          `;
+        }).join('');
+      }
+
+      const ccInstEl = document.getElementById('ccInstallmentList');
+      if (snap.activeInst.length === 0) {
+        ccInstEl.innerHTML = `<div class="empty-msg">Bu ay aktif kredi kartı taksiti yok.</div>`;
+      } else {
+        ccInstEl.innerHTML = snap.activeInst.map(inst => {
+          const isLast = isLastInstallmentItem(inst);
+          const badgeHtml = isLast
+            ? `<span class="badge-last-inst">SON TAKSİT</span><span class="badge-inst">${inst.currentStep}/${inst.totalMonths}</span>`
+            : `<span class="badge-inst">${inst.currentStep}/${inst.totalMonths}</span>`;
+          return `
+            <div class="list-item installment-row ${isLast ? 'last-installment-row' : 'installment-highlight'}">
+              <div class="item-info">
+                <div class="item-title">
+                  ${badgeHtml}
+                  <span class="inst-title-text">${escapeHtml(inst.title)}</span>
+                </div>
+              </div>
+              <div class="item-footer-line">
+                <div class="item-meta">Kalan: ${inst.remainingMonths} ay</div>
+                <div class="item-right">
+                  <span class="item-amount text-amber">${formatMoney(inst.amount)}</span>
+                  <button type="button" class="btn-icon del" onclick="deleteCardInstallment(${inst.id})" title="Taksiti sil">✕</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
 
       const billEl = document.getElementById('billList');
       if (state.bills.length === 0) {
@@ -5402,12 +5677,12 @@
             <div class="list-item ${d.paid ? 'paid' : ''}">
               <div class="item-info">
                 <div class="item-title">${escapeHtml(b.title)}</div>
-                <div class="item-meta">${d.paid ? '✅ Ödendi (Kalan paradan düşülmez)' : '⏳ Ödenmedi'} • Tutara dokunup değiştirebilirsiniz</div>
+                <div class="item-meta">${d.paid ? '✅ Ödendi (Kalan paradan düşülmedi)' : '⏳ Ödenmedi'} • Tutara dokunarak düzenleyin</div>
               </div>
               <div class="item-right">
-                <span class="item-amount text-blue" style="cursor:pointer; text-decoration:underline;" onclick="editBillAmount(${b.id})">${formatMoney(d.amount)}</span>
-                <button type="button" class="btn-icon check ${d.paid ? 'active' : ''}" onclick="toggleBillPaid(${b.id})">✓</button>
-                <button type="button" class="btn-icon del" onclick="deleteBill(${b.id})">✕</button>
+                <span class="item-amount text-blue" style="cursor:pointer; text-decoration:underline dotted;" onclick="editBillAmount(${b.id})">${formatMoney(d.amount)}</span>
+                <button type="button" class="btn-icon check ${d.paid ? 'active' : ''}" onclick="toggleBillPaid(${b.id})" title="Ödendi işaretle">✓</button>
+                <button type="button" class="btn-icon del" onclick="deleteBill(${b.id})" title="Faturayı sil">✕</button>
               </div>
             </div>
           `;
@@ -5415,30 +5690,34 @@
       }
 
       const othEl = document.getElementById('otherList');
-      const activeOther = getActiveOtherPayments();
-      if (activeOther.length === 0) {
-        othEl.innerHTML = `<div class="empty-msg">Bu ay kart dışı başka ödeme bulunmuyor.</div>`;
+      if (snap.activeOther.length === 0) {
+        othEl.innerHTML = `<div class="empty-msg">Bu ay kart dışı başka ödeme yok.</div>`;
       } else {
-        othEl.innerHTML = activeOther.map(o => {
-          const isInst = o.totalMonths > 0;
-          const isLast = isInst && isLastInstallmentItem(o);
-          const badge = isInst
-            ? `<span class="badge-inst">${o.currentStep}/${o.totalMonths} Ay</span>`
-            : `<span class="badge-std">Sürekli</span>`;
+        othEl.innerHTML = snap.activeOther.map(item => {
+          const isLast = isLastInstallmentItem(item);
+          const badgeHtml = item.totalMonths === 0
+            ? `<span class="badge-std">SÜREKLİ</span>`
+            : isLast
+              ? `<span class="badge-last-inst">SON TAKSİT</span><span class="badge-inst">${item.currentStep}/${item.totalMonths}</span>`
+              : `<span class="badge-inst">${item.currentStep}/${item.totalMonths}</span>`;
+          const metaText = item.totalMonths === 0 ? 'Her ay düzenli ödeme' : `Kalan: ${item.remainingMonths} ay`;
+          const rowClass = item.totalMonths > 0
+            ? (isLast ? 'installment-row last-installment-row' : 'installment-row installment-highlight')
+            : '';
+
           return `
-            <div class="list-item ${isInst ? 'installment-row' : ''} ${isLast ? 'last-installment-row' : ''}">
+            <div class="list-item ${rowClass}">
               <div class="item-info">
                 <div class="item-title">
-                  ${badge}
-                  ${isLast ? `<span class="badge-last-inst">SON TAKSİT</span>` : ''}
-                  <span class="inst-title-text">${escapeHtml(o.title)}</span>
+                  ${badgeHtml}
+                  <span class="inst-title-text">${escapeHtml(item.title)}</span>
                 </div>
-                <div class="item-footer-line">
-                  <div class="item-meta">${isInst ? `Toplam: ${formatMoney(o.amount * o.totalMonths)}` : 'Her ay tekrarlayan ödeme'}</div>
-                  <div class="item-right">
-                    <span class="item-amount text-red">${formatMoney(o.amount)}</span>
-                    <button type="button" class="btn-icon del" onclick="deleteOtherPayment(${o.id})">✕</button>
-                  </div>
+              </div>
+              <div class="item-footer-line">
+                <div class="item-meta">${metaText}</div>
+                <div class="item-right">
+                  <span class="item-amount text-red">${formatMoney(item.amount)}</span>
+                  <button type="button" class="btn-icon del" onclick="deleteOtherPayment(${item.id})" title="Sil">✕</button>
                 </div>
               </div>
             </div>
@@ -5446,10 +5725,77 @@
         }).join('');
       }
 
-      renderPersonInstallments('red', 'redInstallmentList', `Bu ay ${escapeHtml(state.customTabNames.red || 'Abim')} için aktif taksit yok.`);
-      renderPersonInstallments('blue', 'blueInstallmentList', `Bu ay ${escapeHtml(state.customTabNames.blue || 'Babam')} için aktif taksit yok.`);
+      const redEl = document.getElementById('redInstallmentList');
+      if (snap.activeRed.length === 0) {
+        redEl.innerHTML = `<div class="empty-msg">Bu ay aktif taksit kaydı bulunmuyor.</div>`;
+      } else {
+        redEl.innerHTML = snap.activeRed.map(inst => {
+          const isLast = isLastInstallmentItem(inst);
+          const typeLabel = inst.debtType || 'Kredi Kartı Taksiti';
+          const badgeHtml = isLast
+            ? `<span class="badge-last-inst">SON TAKSİT</span><span class="badge-red">${inst.currentStep}/${inst.totalMonths}</span>`
+            : `<span class="badge-red">${inst.currentStep}/${inst.totalMonths}</span>`;
+          return `
+            <div class="list-item installment-row ${isLast ? 'last-installment-row' : 'red-item'}">
+              <div class="item-info">
+                <div class="item-title">
+                  ${badgeHtml}
+                  <span class="inst-title-text">${escapeHtml(inst.title)}</span>
+                </div>
+              </div>
+              <div class="item-footer-line">
+                <div class="item-meta">${escapeHtml(typeLabel)} • Kalan: ${inst.remainingMonths} ay</div>
+                <div class="item-right">
+                  <span class="item-amount" style="color:#dc2626;">${formatMoney(inst.amount)}</span>
+                  <button type="button" class="btn-icon del" onclick="deletePersonInstallment('red', ${inst.id})" title="Taksiti sil">✕</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const blueEl = document.getElementById('blueInstallmentList');
+      if (snap.activeBlue.length === 0) {
+        blueEl.innerHTML = `<div class="empty-msg">Bu ay aktif taksit kaydı bulunmuyor.</div>`;
+      } else {
+        blueEl.innerHTML = snap.activeBlue.map(inst => {
+          const isLast = isLastInstallmentItem(inst);
+          const typeLabel = inst.debtType || 'Kredi Kartı Taksiti';
+          const badgeHtml = isLast
+            ? `<span class="badge-last-inst">SON TAKSİT</span><span class="badge-blue">${inst.currentStep}/${inst.totalMonths}</span>`
+            : `<span class="badge-blue">${inst.currentStep}/${inst.totalMonths}</span>`;
+          return `
+            <div class="list-item installment-row ${isLast ? 'last-installment-row' : 'blue-item'}">
+              <div class="item-info">
+                <div class="item-title">
+                  ${badgeHtml}
+                  <span class="inst-title-text">${escapeHtml(inst.title)}</span>
+                </div>
+              </div>
+              <div class="item-footer-line">
+                <div class="item-meta">${escapeHtml(typeLabel)} • Kalan: ${inst.remainingMonths} ay</div>
+                <div class="item-right">
+                  <span class="item-amount" style="color:#2563eb;">${formatMoney(inst.amount)}</span>
+                  <button type="button" class="btn-icon del" onclick="deletePersonInstallment('blue', ${inst.id})" title="Taksiti sil">✕</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
 
       applyPeriodLockUi();
+      updateTimestampsUi();
+      updateHistoryButtonsUi();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
     function openDataModal() {
@@ -5461,93 +5807,95 @@
     }
 
     function exportBackup() {
+      syncSelectedMonthToState();
       syncBundledBackupCode();
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const dataStr = JSON.stringify(state, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
+      const now = new Date().toISOString().slice(0, 10);
       a.href = url;
-      a.download = `cebim-yedek-${getTodayDateKey()}.json`;
+      a.download = `cebim-yedek-${now}.json`;
       a.click();
       URL.revokeObjectURL(url);
     }
 
     function importBackup(event) {
+      if (!guardPeriodEditable(true)) {
+        event.target.value = '';
+        return;
+      }
       const file = event.target.files[0];
       if (!file) return;
+      const beforeSnap = cloneStateSnapshot(state);
       const reader = new FileReader();
       reader.onload = function(e) {
         try {
           const imported = JSON.parse(e.target.result);
           if (imported && typeof imported === 'object') {
-            runMutatingAction(() => {
-              state = { ...state, ...imported };
-              normalizeState();
-              applyColorMode();
-              saveState();
-            });
+            const preservedMode = state.colorMode;
+            state = { ...state, ...imported, colorMode: imported.colorMode || preservedMode || 'auto' };
+            normalizeState();
+            applySelectedMonthFromState();
+            applyColorMode();
+            saveState();
+            recordActionForHistory(beforeSnap, state);
             renderAll();
             closeDataModal();
             alert('Yedek başarıyla geri yüklendi!');
+          } else {
+            alert('Geçersiz yedek dosyası.');
           }
         } catch (err) {
-          alert('Geçersiz yedek dosyası.');
+          alert('Dosya okunamadı: ' + err.message);
         }
       };
       reader.readAsText(file);
+      event.target.value = '';
     }
 
     function resetAllData() {
-      if (confirm('Tüm gelir, gider, fatura, taksit ve ayar verileri silinecek. Emin misiniz?')) {
-        runMutatingAction(() => {
-          state = {
-            colorMode: state.colorMode || 'auto',
-            lastLocalSaveAt: new Date().toISOString(),
-            lastDriveBackupAt: '',
-            customTabNames: { red: 'Abim', blue: 'Babam' },
-            personMonthlyPaid: {},
-            closedPeriods: {},
-            closedPeriodTransfers: {},
-            redInstallments: [],
-            blueInstallments: [],
-            accountBalance: {},
-            incomes: [],
-            cardInstallments: [],
-            cardDaily: {},
-            bills: [],
-            billMonthlyStatus: {},
-            otherPayments: []
-          };
-          saveState();
-        });
-        renderAll();
-        closeDataModal();
-      }
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      if (!guardPeriodEditable(true)) return;
+      const confirmed = confirm('Tüm gelir, gider, fatura, taksit ve ayar verileri silinecek. Emin misiniz?');
+      clearFocusedButton();
+      if (!confirmed) return;
+      runMutatingAction(() => {
+        const preservedMode = state.colorMode || 'auto';
+        state = {
+          selectedYear: currentYear,
+          selectedMonth: currentMonthIdx,
+          colorMode: preservedMode,
+          lastLocalSaveAt: new Date().toISOString(),
+          lastDriveBackupAt: state.lastDriveBackupAt || '',
+          customTabNames: { red: 'Abim', blue: 'Babam' },
+          personMonthlyPaid: {},
+          closedPeriods: {},
+          closedPeriodTransfers: {},
+          redInstallments: [],
+          blueInstallments: [],
+          accountBalance: {},
+          incomes: [],
+          cardInstallments: [],
+          cardDaily: {},
+          bills: [],
+          billMonthlyStatus: {},
+          otherPayments: []
+        };
+        applyColorMode();
+        saveState();
+      });
+      renderAll();
+      closeDataModal();
     }
 
     loadState();
-    if (isAuthorizedToday()) {
-      setUnlocked(true);
+    setUnlocked(false);
+    updateGoogleUi();
+    window.addEventListener('load', () => {
       initGoogleClient(false);
-      startDrivePolling();
-      setTimeout(() => {
-        if (googleAccessToken) {
-          pullFromGoogleDrive(false);
-        } else {
-          updateGoogleUi();
-        }
-      }, 600);
-    } else {
-      setUnlocked(false);
-      updateGoogleUi();
-    }
+      syncHistoryRowWidth();
+    });
   </script>
+
 </body>
 </html>
