@@ -2281,91 +2281,165 @@
 
     @media (min-width: 768px) {
       body {
-        padding-bottom: 32px;
-        font-size: 14px;
+        padding-bottom: 40px;
+        font-size: 16px;
+        line-height: 1.45;
       }
 
       .ad-spacer {
         display: none;
       }
 
+      .top-toast-banner {
+        max-width: 680px;
+        padding: 13px 18px;
+        border-radius: 14px;
+      }
+
+      .top-toast-title {
+        font-size: 14.5px;
+      }
+
+      .top-toast-sub {
+        font-size: 12px;
+      }
+
+      .top-toast-btn {
+        padding: 6px 12px;
+        font-size: 13px;
+      }
+
       .auth-box,
       .auth-bottom-bar {
-        max-width: 430px;
+        max-width: 500px;
+      }
+
+      .auth-box {
+        padding: 32px 28px;
+        border-radius: 24px;
+      }
+
+      .auth-logo {
+        width: 88px;
+        height: 88px;
+        margin-bottom: 14px;
+      }
+
+      .auth-box h1 {
+        font-size: 27px;
+      }
+
+      .auth-box p {
+        font-size: 14.5px;
+        margin-bottom: 18px;
+      }
+
+      .auth-box .btn,
+      .auth-bottom-bar .btn {
+        font-size: 15px !important;
+        padding: 14px 18px !important;
+        border-radius: 12px;
       }
 
       header {
-        padding: 11px 20px 12px;
+        padding: 15px 28px 16px;
       }
 
       .header-inner {
-        max-width: 1120px;
+        max-width: 1280px;
       }
 
       .top-bar {
-        gap: 12px;
-        min-height: 60px;
+        gap: 16px;
+        min-height: 76px;
+        margin-bottom: 12px;
       }
 
       .brand-icon {
-        width: 60px;
-        height: 60px;
+        width: 76px;
+        height: 76px;
+        border-radius: 18px;
+      }
+
+      .brand-icon::after {
+        font-size: 15px;
+        padding: 3px;
+        right: 2px;
+        bottom: 2px;
+      }
+
+      .brand-title {
+        gap: 4px;
       }
 
       .brand-title h1 {
-        font-size: 18px;
+        font-size: 23px;
       }
 
       .brand-owner-name {
-        font-size: 12.5px;
+        font-size: 14.5px;
       }
 
       .brand-last-update {
-        font-size: 11px;
+        font-size: 12.5px;
+      }
+
+      .header-actions-col {
+        gap: 6px;
       }
 
       .header-actions {
-        gap: 6px;
+        gap: 8px;
       }
 
       .history-actions-row {
-        gap: 6px;
+        gap: 8px;
       }
 
       .btn-data, .btn-ai-toggle {
-        padding: 0 11px;
-        height: 32px;
-        font-size: 11.5px;
-        border-radius: 9px;
+        padding: 0 15px;
+        height: 38px;
+        font-size: 13.5px;
+        border-radius: 10px;
+        gap: 6px;
+      }
+
+      .ai-spark-badge {
+        width: 18px;
+        height: 18px;
+        font-size: 11px;
       }
 
       .btn-mode-toggle {
-        width: 32px;
-        height: 32px;
-        font-size: 15px;
-        border-radius: 9px;
+        width: 38px;
+        height: 38px;
+        font-size: 18px;
+        border-radius: 10px;
       }
 
       .btn-history {
-        height: 30px;
-        padding: 0 9px;
-        font-size: 11px;
-        border-radius: 9px;
+        height: 35px;
+        padding: 0 12px;
+        font-size: 13px;
+        border-radius: 10px;
+        gap: 5px;
       }
 
       .month-selector {
-        padding: 6px 12px;
-        margin-bottom: 10px;
+        padding: 8px 14px;
+        margin-bottom: 12px;
+        border-radius: 13px;
       }
 
       .month-btn {
-        width: 36px;
-        height: 36px;
-        font-size: 19px;
+        width: 44px;
+        height: 44px;
+        font-size: 24px;
+        border-radius: 10px;
       }
 
       .month-display .month-name {
-        font-size: 20px;
+        font-size: 24px;
       }
 
       nav.bottom-nav {
@@ -2373,19 +2447,19 @@
         height: auto;
         border-top: none;
         border-bottom: 1px solid var(--border);
-        border-radius: 11px;
-        padding: 4px 8px;
-        gap: 6px;
+        border-radius: 13px;
+        padding: 6px 10px;
+        gap: 8px;
         box-shadow: none;
         background: var(--bg);
       }
 
       .nav-btn {
         flex-direction: row;
-        gap: 6px;
-        padding: 8px 12px;
-        border-radius: 8px;
-        min-height: 38px;
+        gap: 8px;
+        padding: 10px 15px;
+        border-radius: 10px;
+        min-height: 46px;
         transform-origin: center center;
       }
 
@@ -2403,80 +2477,286 @@
 
       .nav-btn.active {
         --nav-shift-x: 0px;
-        --nav-scale: 1.1;
+        --nav-scale: 1.08;
         --nav-shift-y: -2px;
       }
 
       .nav-btn .nav-ico {
-        font-size: 15px;
+        font-size: 19px;
+      }
+
+      .nav-face-icon {
+        width: 24px;
+        height: 24px;
       }
 
       .nav-btn .nav-lbl {
-        font-size: 12px;
+        font-size: 14px;
         font-weight: 700;
       }
 
       .container {
-        max-width: 1120px;
-        padding: 20px 20px 18px;
+        max-width: 1280px;
+        padding: 24px 28px 22px;
+      }
+
+      .ai-card {
+        padding: 18px 20px;
+        border-radius: 16px;
+      }
+
+      .ai-title {
+        font-size: 16px;
+      }
+
+      .ai-hint {
+        font-size: 13px;
+      }
+
+      .ai-textarea {
+        min-height: 70px;
+        font-size: 14.5px;
+        padding: 11px 13px;
+      }
+
+      .ai-status {
+        font-size: 13px;
+      }
+
+      .ai-preview {
+        font-size: 13.5px;
+        padding: 11px 14px;
       }
 
       .hero-card {
-        padding: 16px 20px;
-        border-radius: 18px;
+        padding: 20px 24px;
+        border-radius: 20px;
+      }
+
+      .hero-label {
+        font-size: 13.5px;
+      }
+
+      .hero-badge {
+        font-size: 12px;
+        padding: 4px 10px;
+      }
+
+      .period-close-btn {
+        width: 38px;
+        height: 38px;
+        font-size: 17px;
+        border-radius: 11px;
+      }
+
+      .period-readonly-pill {
+        font-size: 13px;
+        padding: 6px 12px;
       }
 
       .hero-amount {
-        font-size: 32px;
+        font-size: 38px;
+        margin: 4px 0 12px;
+      }
+
+      .hero-footer {
+        padding: 9px 14px;
+        font-size: 14px;
+        border-radius: 12px;
+      }
+
+      .hero-account-row {
+        font-size: 14px;
+        padding-top: 9px;
+        margin-top: 9px;
       }
 
       .summary-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 12px 10px;
+        gap: 14px 12px;
       }
 
       .stat-card {
-        padding: 12px 13px 11px;
-        border-radius: 13px;
-      }
-
-      .stat-value {
-        font-size: 17px;
-      }
-
-      .card {
-        padding: 16px 16px 15px;
+        padding: 15px 17px 14px;
         border-radius: 15px;
       }
 
+      .stat-header {
+        font-size: 13.5px;
+        margin-bottom: 5px;
+      }
+
+      .mini-face-badge {
+        width: 23px;
+        height: 23px;
+      }
+
+      .paid-tick-btn {
+        width: 26px;
+        height: 26px;
+        font-size: 14px;
+        border-radius: 8px;
+      }
+
+      .stat-value {
+        font-size: 21px;
+        margin-bottom: 4px;
+      }
+
+      .stat-sub {
+        font-size: 12.5px;
+      }
+
+      .stat-account-line {
+        font-size: 12.5px;
+        margin-top: 6px;
+        padding-top: 6px;
+      }
+
+      .card {
+        padding: 19px 20px 18px;
+        border-radius: 17px;
+      }
+
       .card-title {
-        font-size: 14.5px;
+        font-size: 16.5px;
+        margin-bottom: 12px;
+      }
+
+      .card p {
+        font-size: 13px !important;
+      }
+
+      label {
+        font-size: 13px;
+      }
+
+      input, select {
+        padding: 11px 13px;
+        font-size: 15px;
+        border-radius: 11px;
       }
 
       .btn {
-        padding: 10px 14px;
-        font-size: 13px;
+        padding: 12px 18px;
+        font-size: 14.5px;
+        border-radius: 11px;
+      }
+
+      .list-item {
+        padding: 11px 14px;
+        border-radius: 12px;
+        gap: 10px;
+      }
+
+      .item-title,
+      #page-bills .item-title,
+      #homePendingBills .item-title {
+        font-size: 14.5px;
+      }
+
+      .item-meta,
+      #page-bills .item-meta,
+      #homePendingBills .item-meta {
+        font-size: 12.5px;
+      }
+
+      .item-amount,
+      #page-bills .item-amount,
+      #homePendingBills .item-amount {
+        font-size: 15px;
+      }
+
+      .badge-inst,
+      .badge-std,
+      .badge-red,
+      .badge-blue,
+      .badge-last-inst {
+        font-size: 11.5px;
+        padding: 2.5px 8px;
+      }
+
+      .person-tag-pill {
+        font-size: 11px;
+        padding: 2px 8px;
       }
 
       .btn-icon {
-        width: 30px;
-        height: 30px;
-        font-size: 13px;
+        width: 36px;
+        height: 36px;
+        font-size: 15px;
+        border-radius: 9px;
       }
 
       .daily-rows {
-        max-height: 460px;
+        max-height: 520px;
+        gap: 8px;
       }
 
       .daily-row {
-        grid-template-columns: 42px 1fr 145px 32px;
-        gap: 8px;
+        grid-template-columns: 52px 1fr 170px 38px;
+        gap: 10px;
+      }
+
+      .row-num {
+        font-size: 12px;
+      }
+
+      .daily-row input {
+        padding: 9px 11px;
+        font-size: 14.5px;
+      }
+
+      .daily-row .daily-amount-wrap input {
+        padding-right: 26px;
+      }
+
+      .daily-currency-suffix {
+        font-size: 14px;
+        right: 9px;
+      }
+
+      .modal-box {
+        max-width: 500px;
+        padding: 22px;
+        border-radius: 20px;
+      }
+
+      .modal-box p {
+        font-size: 13.5px !important;
+      }
+
+      .theme-option-card {
+        padding: 12px 13px;
+      }
+
+      .theme-swatch-bar {
+        height: 28px;
+        font-size: 13px;
+      }
+
+      .theme-option-name {
+        font-size: 14px;
+      }
+
+      .theme-option-desc {
+        font-size: 11.5px;
+      }
+
+      .edit-inst-badge-pill {
+        font-size: 12.5px;
+        padding: 4px 11px;
+      }
+
+      .empty-msg {
+        font-size: 14px;
+        padding: 16px 10px;
       }
 
       #page-home.active {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px 14px;
+        gap: 18px 16px;
         align-items: start;
       }
 
@@ -2490,7 +2770,7 @@
       #page-home.active #homePendingBills {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
+        gap: 10px;
       }
 
       #page-income.active,
@@ -2500,13 +2780,50 @@
       #page-blue.active {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px 14px;
+        gap: 18px 16px;
         align-items: start;
       }
 
       #page-red.active .hero-card,
       #page-blue.active .hero-card {
         grid-column: 1 / -1;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .header-inner,
+      .container {
+        max-width: 1380px;
+      }
+
+      .brand-icon {
+        width: 84px;
+        height: 84px;
+      }
+
+      .brand-title h1 {
+        font-size: 25px;
+      }
+
+      .nav-btn .nav-ico {
+        font-size: 20px;
+      }
+
+      .nav-face-icon {
+        width: 26px;
+        height: 26px;
+      }
+
+      .nav-btn .nav-lbl {
+        font-size: 15px;
+      }
+
+      .hero-amount {
+        font-size: 42px;
+      }
+
+      .stat-value {
+        font-size: 23px;
       }
     }
 
@@ -3777,8 +4094,8 @@
   "selectedMonth": 11,
   "activeTheme": "arctic-crystal",
   "colorMode": "light",
-  "lastLocalSaveAt": "2026-12-12T06:27:40.969Z",
-  "lastDriveBackupAt": "2026-12-12T06:27:40.041Z",
+  "lastLocalSaveAt": "2026-12-12T07:36:12.584Z",
+  "lastDriveBackupAt": "2026-12-12T07:36:10.281Z",
   "customTabNames": {
     "red": "Abim",
     "blue": "Babam"
@@ -3863,7 +4180,7 @@
     }
   ],
   "accountBalance": {
-    "2026-11": 23251.97
+    "2026-11": 20276.57
   },
   "incomes": [
     {
@@ -4135,7 +4452,7 @@
         "amount": ""
       },
       {
-        "desc": "Abim Eşofman",
+        "desc": "ABİM EŞOFMAN",
         "amount": 379
       },
       {
@@ -4177,15 +4494,15 @@
         "amount": ""
       },
       {
-        "desc": "Yemek",
+        "desc": "YEMEK",
         "amount": 1715
       },
       {
-        "desc": "Petrol",
+        "desc": "PETROL",
         "amount": 3000
       },
       {
-        "desc": "Hepsiburada",
+        "desc": "HEPSİBURADA",
         "amount": 581.55
       },
       {
@@ -4193,24 +4510,28 @@
         "amount": 534.75
       },
       {
-        "desc": "Burger",
+        "desc": "BURGER",
         "amount": 549
       },
       {
-        "desc": "Burger",
+        "desc": "BURGER",
         "amount": 1456
       },
       {
-        "desc": "Pil",
+        "desc": "PİL",
         "amount": 750
       },
       {
-        "desc": "Bim",
+        "desc": "BİM",
         "amount": 69
       },
       {
-        "desc": "Toplam",
+        "desc": "TOPLAM",
         "amount": "31614.57"
+      },
+      {
+        "desc": "A",
+        "amount": 1
       }
     ],
     "2027-1": [
@@ -5171,24 +5492,24 @@
     },
     "2026-11": {
       "1796272161102": {
-        "paid": false,
+        "paid": true,
         "amount": 2950
       },
       "1796272182392": {
-        "paid": false,
-        "amount": 1398
+        "paid": true,
+        "amount": 1400
       },
       "1796272204926": {
-        "paid": false,
-        "amount": 1000
+        "paid": true,
+        "amount": 813
       },
       "1796272225812": {
-        "paid": false,
-        "amount": 375.7
+        "paid": true,
+        "amount": 377.7
       },
       "1796272235625": {
-        "paid": false,
-        "amount": 382.7
+        "paid": true,
+        "amount": 384.7
       },
       "1796272258958": {
         "paid": false,
@@ -6445,6 +6766,16 @@
       if (!state.billMonthlyStatus || typeof state.billMonthlyStatus !== 'object') state.billMonthlyStatus = {};
       if (!Array.isArray(state.otherPayments)) state.otherPayments = [];
 
+      Object.keys(state.cardDaily).forEach(mKey => {
+        if (Array.isArray(state.cardDaily[mKey])) {
+          state.cardDaily[mKey].forEach(r => {
+            if (r && typeof r.desc === 'string') {
+              r.desc = toUpperTr(r.desc);
+            }
+          });
+        }
+      });
+
       reconcileDuplicatePersonReflections();
     }
 
@@ -6947,14 +7278,32 @@
       renderAll();
     }
 
-    function updateDailyRow(idx, field, val) {
+    function toUpperTr(str) {
+      return String(str || '').toLocaleUpperCase('tr-TR');
+    }
+
+    function updateDailyRow(idx, field, val, inputEl = null) {
       if (!guardPeriodEditable(false)) return;
       const key = getMonthKey();
       ensureDailyRows(key);
       if (!activeFieldEditSnapshot) {
         activeFieldEditSnapshot = cloneStateSnapshot(state);
       }
-      state.cardDaily[key][idx][field] = val;
+      let finalVal = val;
+      if (field === 'desc') {
+        finalVal = toUpperTr(val);
+        if (inputEl && inputEl.value !== finalVal) {
+          const selStart = inputEl.selectionStart;
+          const selEnd = inputEl.selectionEnd;
+          inputEl.value = finalVal;
+          try {
+            if (selStart !== null && selEnd !== null) {
+              inputEl.setSelectionRange(selStart, selEnd);
+            }
+          } catch (_) {}
+        }
+      }
+      state.cardDaily[key][idx][field] = finalVal;
       saveState();
       updateDailyTotalDisplay();
       renderHome();
@@ -7004,7 +7353,7 @@
       const rawDesc = descEl ? descEl.value : (state.cardDaily[key][0].desc || '');
       const rawAmt = amtEl ? amtEl.value : (state.cardDaily[key][0].amount || '');
 
-      const trimmedDesc = String(rawDesc).trim();
+      const trimmedDesc = toUpperTr(String(rawDesc).trim());
       const parsedAmt = parseFloat(String(rawAmt).replace(',', '.'));
       const hasValidAmt = !isNaN(parsedAmt) && parsedAmt !== 0;
 
@@ -7024,20 +7373,18 @@
 
         state.cardDaily[key][0] = { desc: '', amount: '' };
 
-        let targetIdx = -1;
-        for (let i = 1; i < state.cardDaily[key].length; i++) {
-          const r = state.cardDaily[key][i];
-          const isEmpty = !String(r.desc || '').trim() && (r.amount === '' || r.amount === null || r.amount === undefined);
-          if (isEmpty) {
-            targetIdx = i;
+        // Giriş satırının hemen altına (index 1) ekleyip mevcut satırları aşağı doğru it
+        state.cardDaily[key].splice(1, 0, entry);
+
+        // Eğer son satır boş ise ve toplam satır sayısı başlangıç sayısını aşıyorsa sondaki boş satırı temizle
+        while (state.cardDaily[key].length > INITIAL_DAILY_ROW_COUNT) {
+          const lastRow = state.cardDaily[key][state.cardDaily[key].length - 1];
+          const isLastEmpty = !String(lastRow.desc || '').trim() && (lastRow.amount === '' || lastRow.amount === null || lastRow.amount === undefined);
+          if (isLastEmpty) {
+            state.cardDaily[key].pop();
+          } else {
             break;
           }
-        }
-
-        if (targetIdx !== -1) {
-          state.cardDaily[key][targetIdx] = entry;
-        } else {
-          state.cardDaily[key].push(entry);
         }
 
         ensureDailyRows(key);
@@ -8138,16 +8485,17 @@
       const dailyEl = document.getElementById('ccDailyRows');
       const rows = state.cardDaily[snap.key];
       dailyEl.innerHTML = rows.map((row, idx) => {
+        const upperDesc = toUpperTr(row.desc);
         if (idx === 0) {
           return `
             <div class="daily-row first-entry-row">
               <span class="row-num" style="color:var(--primary);">+Yeni</span>
-              <input type="text" id="dailyDescInput_0" enterkeyhint="next" placeholder="Açıklama yazıp İleri'ye basın..." value="${escapeHtml(row.desc)}"
-                     oninput="updateDailyRow(0, 'desc', this.value)"
+              <input type="text" id="dailyDescInput_0" enterkeyhint="next" style="text-transform:uppercase;" placeholder="Açıklama yazıp İleri'ye basın..." value="${escapeHtml(upperDesc)}"
+                     oninput="updateDailyRow(0, 'desc', this.value, this)"
                      onkeydown="handleFirstDailyDescEnter(event)">
               <div class="daily-amount-wrap">
                 <input type="number" id="dailyAmountInput_0" inputmode="decimal" enterkeyhint="next" placeholder="Tutar" step="0.01" value="${row.amount !== '' ? row.amount : ''}"
-                       oninput="updateDailyRow(0, 'amount', this.value)"
+                       oninput="updateDailyRow(0, 'amount', this.value, this)"
                        onkeydown="handleFirstDailyAmountEnter(event)"
                        onblur="handleFirstDailyAmountBlur()">
                 <span class="daily-currency-suffix">₺</span>
@@ -8159,12 +8507,12 @@
         return `
           <div class="daily-row">
             <span class="row-num">#${idx}</span>
-            <input type="text" placeholder="Harcama..." value="${escapeHtml(row.desc)}"
-                   oninput="updateDailyRow(${idx}, 'desc', this.value)"
+            <input type="text" style="text-transform:uppercase;" placeholder="Harcama..." value="${escapeHtml(upperDesc)}"
+                   oninput="updateDailyRow(${idx}, 'desc', this.value, this)"
                    onblur="commitDailyRowEdit()">
             <div class="daily-amount-wrap">
               <input type="number" placeholder="Tutar" step="0.01" value="${row.amount !== '' ? row.amount : ''}"
-                     oninput="updateDailyRow(${idx}, 'amount', this.value)"
+                     oninput="updateDailyRow(${idx}, 'amount', this.value, this)"
                      onblur="commitDailyRowEdit()">
               <span class="daily-currency-suffix">₺</span>
             </div>
