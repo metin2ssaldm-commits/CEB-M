@@ -2729,7 +2729,11 @@
           </button>
           <button type="button" class="nav-btn" data-tab="card" onclick="switchTab('card')">
             <span class="nav-ico">💳</span>
-            <span class="nav-lbl">K. Kartı</span>
+            <span class="nav-lbl">İş K.K</span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="card2" onclick="switchTab('card2')">
+            <span class="nav-ico">💳</span>
+            <span class="nav-lbl">Ak K.K</span>
           </button>
           <button type="button" class="nav-btn" data-tab="income" onclick="switchTab('income')">
             <span class="nav-ico">💰</span>
@@ -2766,7 +2770,7 @@
             <span style="font-size:11px; color:var(--primary); font-weight:700;">Ekle + Güncelle</span>
           </div>
           <div class="ai-hint">
-            Ekleme: <em>"Abim 4 taksit 1500 tl klima"</em> / <em>"Babam kredi 6 ay 3200 tl araç"</em><br>
+            Ekleme: <em>"Abim 4 taksit 1500 tl klima"</em> / <em>"Ak K.K 3 taksit 1200 tl market"</em><br>
             Güncelleme: <em>"Güncelle abim klima 1800 tl"</em> / <em>"Değiştir doğalgaz 4500 tl"</em>
           </div>
           <textarea class="ai-textarea" id="aiInput" placeholder="Komutu buraya yazın..."></textarea>
@@ -2814,11 +2818,20 @@
 
           <div class="stat-card" onclick="switchTab('card')">
             <div class="stat-header">
-              <span>Kredi Kartı</span>
+              <span>İş K.K</span>
               <span>💳</span>
             </div>
             <div class="stat-value text-amber" id="sumCard">0,00 ₺</div>
             <div class="stat-sub" id="sumCardCount">0 taksit + 0 harcama</div>
+          </div>
+
+          <div class="stat-card" onclick="switchTab('card2')">
+            <div class="stat-header">
+              <span>Ak K.K</span>
+              <span>💳</span>
+            </div>
+            <div class="stat-value text-amber" id="sumCard2">0,00 ₺</div>
+            <div class="stat-sub" id="sumCard2Count">0 taksit + 0 harcama</div>
           </div>
 
           <div class="stat-card" onclick="switchTab('bills')">
@@ -2876,7 +2889,7 @@
       <section id="page-card" class="page">
         <div class="card">
           <div class="card-title">
-            <span>🛒 Günlük Kart Harcamaları</span>
+            <span>🛒 İş K.K — Günlük Harcamalar</span>
             <span class="text-amber" id="ccDailyTotal">0,00 ₺</span>
           </div>
           <p style="font-size:11px; color:var(--text-muted); margin-bottom:8px;">
@@ -2887,7 +2900,7 @@
 
         <div class="card">
           <div class="card-title">
-            <span>➕ Yeni Kredi Kartı Taksiti Ekle</span>
+            <span>➕ İş K.K — Yeni Taksit Ekle</span>
           </div>
           <div class="form-row">
             <div class="form-group">
@@ -2905,15 +2918,59 @@
               <input type="number" id="ccInstMonths" placeholder="3" min="1" max="36">
             </div>
           </div>
-          <button type="button" class="btn" onclick="addCardInstallment()">Taksiti Ekle (Bu Aydan Başlar)</button>
+          <button type="button" class="btn" onclick="addCardInstallment('card')">Taksiti Ekle (Bu Aydan Başlar)</button>
         </div>
 
         <div class="card">
           <div class="card-title">
-            <span>📌 Aktif Kart Taksitleri</span>
+            <span>📌 İş K.K — Aktif Taksitler</span>
             <span class="text-amber" id="ccInstTotal">0,00 ₺</span>
           </div>
           <div class="item-list" id="ccInstallmentList"></div>
+        </div>
+      </section>
+
+      <section id="page-card2" class="page">
+        <div class="card">
+          <div class="card-title">
+            <span>🛒 Ak K.K — Günlük Harcamalar</span>
+            <span class="text-amber" id="cc2DailyTotal">0,00 ₺</span>
+          </div>
+          <p style="font-size:11px; color:var(--text-muted); margin-bottom:8px;">
+            10 satırla başlar; açıklamada <strong>İleri</strong> ile tutara geçer, tutarda <strong>İleri</strong> veya sağdaki <strong>✓</strong> ile satırı aşağı aktarır. Silinen satırın altındakiler otomatik yukarı kayar.
+          </p>
+          <div class="daily-rows" id="cc2DailyRows"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>➕ Ak K.K — Yeni Taksit Ekle</span>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Açıklama (Örn: Elbise)</label>
+              <input type="text" id="cc2InstTitle" placeholder="Elbise, Market, Beyaz Eşya...">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Aylık Taksit Tutarı (₺)</label>
+              <input type="number" id="cc2InstAmount" placeholder="1250" step="0.01">
+            </div>
+            <div class="form-group form-group-compact">
+              <label>Taksit Sayısı (Ay)</label>
+              <input type="number" id="cc2InstMonths" placeholder="3" min="1" max="36">
+            </div>
+          </div>
+          <button type="button" class="btn" onclick="addCardInstallment('card2')">Taksiti Ekle (Bu Aydan Başlar)</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>📌 Ak K.K — Aktif Taksitler</span>
+            <span class="text-amber" id="cc2InstTotal">0,00 ₺</span>
+          </div>
+          <div class="item-list" id="cc2InstallmentList"></div>
         </div>
       </section>
 
@@ -3773,12 +3830,12 @@
     ];
 
     let BUNDLED_BACKUP_DATA = {
-  "selectedYear": 2026,
-  "selectedMonth": 11,
-  "activeTheme": "arctic-crystal",
+  "selectedYear": 2027,
+  "selectedMonth": 0,
+  "activeTheme": "iznik",
   "colorMode": "light",
-  "lastLocalSaveAt": "2026-12-12T06:49:42.883Z",
-  "lastDriveBackupAt": "2026-12-12T06:49:44.312Z",
+  "lastLocalSaveAt": "2026-12-15T08:00:47.708Z",
+  "lastDriveBackupAt": "2026-12-15T08:00:49.117Z",
   "customTabNames": {
     "red": "Abim",
     "blue": "Babam"
@@ -3790,11 +3847,18 @@
     },
     "2026-11": {
       "red": true,
-      "blue": false
+      "blue": true
     }
   },
-  "closedPeriods": {},
-  "closedPeriodTransfers": {},
+  "closedPeriods": {
+    "2026-11": true
+  },
+  "closedPeriodTransfers": {
+    "2026-11": {
+      "targetKey": "2027-0",
+      "amount": 41157.75
+    }
+  },
   "redInstallments": [
     {
       "id": 1796293805481,
@@ -3863,7 +3927,8 @@
     }
   ],
   "accountBalance": {
-    "2026-11": 20276.57
+    "2026-11": 3447.47,
+    "2027-0": 41157.75
   },
   "incomes": [
     {
@@ -3886,14 +3951,6 @@
       "id": 1796786608913,
       "title": "Yolluk",
       "amount": 18000,
-      "type": "once",
-      "year": 2026,
-      "month": 11
-    },
-    {
-      "id": 1796787201843,
-      "title": "Yılmaz",
-      "amount": 720,
       "type": "once",
       "year": 2026,
       "month": 11
@@ -3969,14 +4026,6 @@
       "title": "Silecek",
       "amount": 400,
       "totalMonths": 2,
-      "startYear": 2027,
-      "startMonth": 0
-    },
-    {
-      "id": 1796272443076,
-      "title": "Diş",
-      "amount": 3500,
-      "totalMonths": 1,
       "startYear": 2027,
       "startMonth": 0
     },
@@ -4077,14 +4126,6 @@
       "startMonth": 11
     },
     {
-      "id": 1796787719629,
-      "title": "Diş",
-      "amount": 3500,
-      "totalMonths": 1,
-      "startYear": 2026,
-      "startMonth": 11
-    },
-    {
       "id": 1796787838527,
       "title": "Kurutma parça",
       "amount": 478.7,
@@ -4135,8 +4176,8 @@
         "amount": ""
       },
       {
-        "desc": "Abim Eşofman",
-        "amount": 379
+        "desc": "",
+        "amount": ""
       },
       {
         "desc": "",
@@ -4177,15 +4218,35 @@
         "amount": ""
       },
       {
-        "desc": "Yemek",
+        "desc": "FİLE",
+        "amount": 418.9
+      },
+      {
+        "desc": "EBEBEK",
+        "amount": 1640.94
+      },
+      {
+        "desc": "KADEM",
+        "amount": 100
+      },
+      {
+        "desc": "YAĞ",
+        "amount": 489.5
+      },
+      {
+        "desc": "KADEM",
+        "amount": 1970.8
+      },
+      {
+        "desc": "YEMEK",
         "amount": 1715
       },
       {
-        "desc": "Petrol",
+        "desc": "PETROL",
         "amount": 3000
       },
       {
-        "desc": "Hepsiburada",
+        "desc": "HEPSİBURADA",
         "amount": 581.55
       },
       {
@@ -4193,23 +4254,23 @@
         "amount": 534.75
       },
       {
-        "desc": "Burger",
+        "desc": "BURGER",
         "amount": 549
       },
       {
-        "desc": "Burger",
+        "desc": "BURGER",
         "amount": 1456
       },
       {
-        "desc": "Pil",
+        "desc": "PİL",
         "amount": 750
       },
       {
-        "desc": "Bim",
+        "desc": "BİM",
         "amount": 69
       },
       {
-        "desc": "Toplam",
+        "desc": "TOPLAM",
         "amount": "31614.57"
       }
     ],
@@ -5191,15 +5252,15 @@
         "amount": 384.7
       },
       "1796272258958": {
-        "paid": false,
+        "paid": true,
         "amount": 1000
       },
       "1796272291428": {
-        "paid": false,
+        "paid": true,
         "amount": 6000
       },
       "1796272302214": {
-        "paid": false,
+        "paid": true,
         "amount": 6000
       }
     },
@@ -5245,7 +5306,8 @@
       "amount": 3750,
       "totalMonths": 2,
       "startYear": 2027,
-      "startMonth": 0
+      "startMonth": 0,
+      "category": ""
     },
     {
       "id": 1796272529109,
@@ -5253,7 +5315,8 @@
       "amount": 2566.58,
       "totalMonths": 10,
       "startYear": 2027,
-      "startMonth": 0
+      "startMonth": 0,
+      "category": "HADİ"
     },
     {
       "id": 1796272552933,
@@ -5261,7 +5324,8 @@
       "amount": 1771.66,
       "totalMonths": 12,
       "startYear": 2027,
-      "startMonth": 0
+      "startMonth": 0,
+      "category": "HADİ"
     },
     {
       "id": 1796273236398,
@@ -5269,7 +5333,8 @@
       "amount": 7000,
       "totalMonths": 5,
       "startYear": 2027,
-      "startMonth": 0
+      "startMonth": 0,
+      "category": ""
     },
     {
       "id": 1796787632093,
@@ -5277,7 +5342,8 @@
       "amount": 3750,
       "totalMonths": 1,
       "startYear": 2026,
-      "startMonth": 11
+      "startMonth": 11,
+      "category": ""
     },
     {
       "id": 1796787763325,
@@ -5285,7 +5351,8 @@
       "amount": 2566.58,
       "totalMonths": 1,
       "startYear": 2026,
-      "startMonth": 11
+      "startMonth": 11,
+      "category": ""
     },
     {
       "id": 1796787793068,
@@ -5293,7 +5360,8 @@
       "amount": 1771.66,
       "totalMonths": 1,
       "startYear": 2026,
-      "startMonth": 11
+      "startMonth": 11,
+      "category": ""
     },
     {
       "id": 1796787886019,
@@ -5301,7 +5369,8 @@
       "amount": 7005.5,
       "totalMonths": 1,
       "startYear": 2026,
-      "startMonth": 11
+      "startMonth": 11,
+      "category": ""
     },
     {
       "id": 1796805471336,
@@ -5309,7 +5378,8 @@
       "amount": 8333.33,
       "totalMonths": 3,
       "startYear": 2027,
-      "startMonth": 0
+      "startMonth": 0,
+      "category": "AKBANK"
     },
     {
       "id": 1796846833836,
@@ -5318,10 +5388,51 @@
       "totalMonths": 11,
       "startYear": 2026,
       "startMonth": 11,
-      "personTag": "blue"
+      "personTag": "blue",
+      "category": "HADİ"
+    },
+    {
+      "id": 1797082189693,
+      "title": "Akbank harcama",
+      "amount": 2358,
+      "totalMonths": 1,
+      "startYear": 2027,
+      "startMonth": 0
+    },
+    {
+      "id": 1797282603335,
+      "title": "Akbank LCW",
+      "amount": 746.74,
+      "totalMonths": 8,
+      "startYear": 2027,
+      "startMonth": 0
+    },
+    {
+      "id": 1797282641697,
+      "title": "Akbank LCW 2",
+      "amount": 630.61,
+      "totalMonths": 8,
+      "startYear": 2027,
+      "startMonth": 0
+    },
+    {
+      "id": 1797282690788,
+      "title": "Akbank Modaselvim",
+      "amount": 561.65,
+      "totalMonths": 9,
+      "startYear": 2027,
+      "startMonth": 0
     }
   ],
-  "appTheme": "emerald"
+  "appTheme": "emerald",
+  "otherCategories": [
+    "AKBANK",
+    "HADİ"
+  ],
+  "selectedOtherCategoryFilter": "all",
+  "otherGroupByCategory": false,
+  "card2Installments": [],
+  "card2Daily": {}
 };
 
     const BASE_HTML_TEMPLATE = (() => {
@@ -5355,6 +5466,8 @@
         incomes: state.incomes,
         cardInstallments: state.cardInstallments,
         cardDaily: state.cardDaily,
+        card2Installments: state.card2Installments,
+        card2Daily: state.card2Daily,
         bills: state.bills,
         billMonthlyStatus: state.billMonthlyStatus,
         otherPayments: state.otherPayments,
@@ -5452,7 +5565,7 @@
     let errorToastDelayTimer = null;
     let greenToastDelayTimer = null;
     let lastToastSignature = '';
-    let advancingFromFirstDesc = false;
+    let advancingFromFirstDesc = { card: false, card2: false };
 
     let undoStack = [];
     let redoStack = [];
@@ -5476,6 +5589,8 @@
       incomes: [],
       cardInstallments: [],
       cardDaily: {},
+      card2Installments: [],
+      card2Daily: {},
       bills: [],
       billMonthlyStatus: {},
       otherPayments: []
@@ -6420,6 +6535,7 @@
       state.redInstallments = deduplicateInstallmentList(state.redInstallments);
       state.blueInstallments = deduplicateInstallmentList(state.blueInstallments);
       state.cardInstallments = deduplicateInstallmentList(state.cardInstallments);
+      state.card2Installments = deduplicateInstallmentList(state.card2Installments);
       state.otherPayments = deduplicateInstallmentList(state.otherPayments);
     }
 
@@ -6441,18 +6557,22 @@
       if (!Array.isArray(state.incomes)) state.incomes = [];
       if (!Array.isArray(state.cardInstallments)) state.cardInstallments = [];
       if (!state.cardDaily || typeof state.cardDaily !== 'object') state.cardDaily = {};
+      if (!Array.isArray(state.card2Installments)) state.card2Installments = [];
+      if (!state.card2Daily || typeof state.card2Daily !== 'object') state.card2Daily = {};
       if (!Array.isArray(state.bills)) state.bills = [];
       if (!state.billMonthlyStatus || typeof state.billMonthlyStatus !== 'object') state.billMonthlyStatus = {};
       if (!Array.isArray(state.otherPayments)) state.otherPayments = [];
 
-      Object.keys(state.cardDaily).forEach(mKey => {
-        if (Array.isArray(state.cardDaily[mKey])) {
-          state.cardDaily[mKey].forEach(r => {
-            if (r && typeof r.desc === 'string') {
-              r.desc = toUpperTr(r.desc);
-            }
-          });
-        }
+      ['cardDaily', 'card2Daily'].forEach(dailyField => {
+        Object.keys(state[dailyField]).forEach(mKey => {
+          if (Array.isArray(state[dailyField][mKey])) {
+            state[dailyField][mKey].forEach(r => {
+              if (r && typeof r.desc === 'string') {
+                r.desc = toUpperTr(r.desc);
+              }
+            });
+          }
+        });
       });
 
       reconcileDuplicatePersonReflections();
@@ -6658,18 +6778,35 @@
       });
     }
 
-    function ensureDailyRows(key) {
-      if (!Array.isArray(state.cardDaily[key])) {
-        state.cardDaily[key] = [];
+    function getCardDailyStore(cardKey = 'card') {
+      return cardKey === 'card2' ? state.card2Daily : state.cardDaily;
+    }
+
+    function getCardInstStore(cardKey = 'card') {
+      return cardKey === 'card2' ? state.card2Installments : state.cardInstallments;
+    }
+
+    function setCardInstStore(cardKey, arr) {
+      if (cardKey === 'card2') {
+        state.card2Installments = arr;
+      } else {
+        state.cardInstallments = arr;
       }
-      while (state.cardDaily[key].length < INITIAL_DAILY_ROW_COUNT) {
-        state.cardDaily[key].push({ desc: '', amount: '' });
+    }
+
+    function ensureDailyRows(key, cardKey = 'card') {
+      const store = getCardDailyStore(cardKey);
+      if (!Array.isArray(store[key])) {
+        store[key] = [];
       }
-      if (state.cardDaily[key].length > INITIAL_DAILY_ROW_COUNT) {
-        for (let i = state.cardDaily[key].length - 1; i >= INITIAL_DAILY_ROW_COUNT; i--) {
-          const r = state.cardDaily[key][i];
+      while (store[key].length < INITIAL_DAILY_ROW_COUNT) {
+        store[key].push({ desc: '', amount: '' });
+      }
+      if (store[key].length > INITIAL_DAILY_ROW_COUNT) {
+        for (let i = store[key].length - 1; i >= INITIAL_DAILY_ROW_COUNT; i--) {
+          const r = store[key][i];
           if (!String(r.desc || '').trim() && (r.amount === '' || r.amount === null || r.amount === undefined)) {
-            state.cardDaily[key].splice(i, 1);
+            store[key].splice(i, 1);
           } else {
             break;
           }
@@ -6821,17 +6958,18 @@
       renderAll();
     }
 
-    function addCardInstallment() {
+    function addCardInstallment(cardKey = 'card') {
       if (!guardPeriodEditable(true)) return;
-      const title = document.getElementById('ccInstTitle').value.trim();
-      const amount = parseFloat(document.getElementById('ccInstAmount').value);
-      const months = parseInt(document.getElementById('ccInstMonths').value, 10);
+      const prefix = cardKey === 'card2' ? 'cc2' : 'cc';
+      const title = document.getElementById(`${prefix}InstTitle`).value.trim();
+      const amount = parseFloat(document.getElementById(`${prefix}InstAmount`).value);
+      const months = parseInt(document.getElementById(`${prefix}InstMonths`).value, 10);
       if (!title || isNaN(amount) || amount <= 0 || isNaN(months) || months < 1) {
         alert('Lütfen açıklama, aylık tutar ve taksit sayısını eksiksiz girin.');
         return;
       }
       runMutatingAction(() => {
-        state.cardInstallments.push({
+        getCardInstStore(cardKey).push({
           id: Date.now(),
           title,
           amount,
@@ -6839,19 +6977,19 @@
           startYear: currentYear,
           startMonth: currentMonthIdx
         });
-        document.getElementById('ccInstTitle').value = '';
-        document.getElementById('ccInstAmount').value = '';
-        document.getElementById('ccInstMonths').value = '';
+        document.getElementById(`${prefix}InstTitle`).value = '';
+        document.getElementById(`${prefix}InstAmount`).value = '';
+        document.getElementById(`${prefix}InstMonths`).value = '';
         saveState();
       });
       renderAll();
     }
 
-    function deleteCardInstallment(id) {
+    function deleteCardInstallment(id, cardKey = 'card') {
       if (!guardPeriodEditable(true)) return;
       if (!confirm('Bu kredi kartı taksitini silmek istiyor musunuz?')) return;
       runMutatingAction(() => {
-        state.cardInstallments = state.cardInstallments.filter(i => i.id !== id);
+        setCardInstStore(cardKey, getCardInstStore(cardKey).filter(i => i.id !== id));
         state.redInstallments = state.redInstallments.filter(i => i.sourceInstallmentId !== id);
         state.blueInstallments = state.blueInstallments.filter(i => i.sourceInstallmentId !== id);
         saveState();
@@ -6951,6 +7089,7 @@
           state.blueInstallments = state.blueInstallments.filter(i => i.id !== id);
         }
         state.cardInstallments = state.cardInstallments.filter(i => i.sourceInstallmentId !== id);
+        state.card2Installments = state.card2Installments.filter(i => i.sourceInstallmentId !== id);
         state.otherPayments = state.otherPayments.filter(i => i.sourceInstallmentId !== id);
         saveState();
       });
@@ -6961,10 +7100,11 @@
       return String(str || '').toLocaleUpperCase('tr-TR');
     }
 
-    function updateDailyRow(idx, field, val, inputEl = null) {
+    function updateDailyRow(idx, field, val, inputEl = null, cardKey = 'card') {
       if (!guardPeriodEditable(false)) return;
       const key = getMonthKey();
-      ensureDailyRows(key);
+      ensureDailyRows(key, cardKey);
+      const store = getCardDailyStore(cardKey);
       if (!activeFieldEditSnapshot) {
         activeFieldEditSnapshot = cloneStateSnapshot(state);
       }
@@ -6982,9 +7122,9 @@
           } catch (_) {}
         }
       }
-      state.cardDaily[key][idx][field] = finalVal;
+      store[key][idx][field] = finalVal;
       saveState();
-      updateDailyTotalDisplay();
+      updateDailyTotalDisplay(cardKey);
       renderHome();
     }
 
@@ -6995,42 +7135,45 @@
       recordActionForHistory(before, cloneStateSnapshot(state));
     }
 
-    function handleFirstDailyDescEnter(e) {
+    function handleFirstDailyDescEnter(e, cardKey = 'card') {
       if (e.key === 'Enter') {
         e.preventDefault();
         if (!guardPeriodEditable(false)) return;
-        advancingFromFirstDesc = true;
-        const amtInput = document.getElementById('dailyAmountInput_0');
+        advancingFromFirstDesc[cardKey] = true;
+        const prefix = cardKey === 'card2' ? 'cc2' : 'cc';
+        const amtInput = document.getElementById(`${prefix}_dailyAmountInput_0`);
         if (amtInput) {
           amtInput.focus();
           amtInput.select();
         }
-        setTimeout(() => { advancingFromFirstDesc = false; }, 120);
+        setTimeout(() => { advancingFromFirstDesc[cardKey] = false; }, 120);
       }
     }
 
-    function handleFirstDailyAmountEnter(e) {
+    function handleFirstDailyAmountEnter(e, cardKey = 'card') {
       if (e.key === 'Enter') {
         e.preventDefault();
         if (!guardPeriodEditable(false)) return;
-        commitDailyFirstRow(false);
+        commitDailyFirstRow(false, cardKey);
       }
     }
 
-    function handleFirstDailyAmountBlur() {
-      if (advancingFromFirstDesc) return;
-      commitDailyFirstRow(false);
+    function handleFirstDailyAmountBlur(cardKey = 'card') {
+      if (advancingFromFirstDesc[cardKey]) return;
+      commitDailyFirstRow(false, cardKey);
     }
 
-    function commitDailyFirstRow(focusBackToDesc = true) {
+    function commitDailyFirstRow(focusBackToDesc = true, cardKey = 'card') {
       if (!guardPeriodEditable(false)) return;
       const key = getMonthKey();
-      ensureDailyRows(key);
+      ensureDailyRows(key, cardKey);
+      const store = getCardDailyStore(cardKey);
+      const prefix = cardKey === 'card2' ? 'cc2' : 'cc';
 
-      const descEl = document.getElementById('dailyDescInput_0');
-      const amtEl = document.getElementById('dailyAmountInput_0');
-      const rawDesc = descEl ? descEl.value : (state.cardDaily[key][0].desc || '');
-      const rawAmt = amtEl ? amtEl.value : (state.cardDaily[key][0].amount || '');
+      const descEl = document.getElementById(`${prefix}_dailyDescInput_0`);
+      const amtEl = document.getElementById(`${prefix}_dailyAmountInput_0`);
+      const rawDesc = descEl ? descEl.value : (store[key][0].desc || '');
+      const rawAmt = amtEl ? amtEl.value : (store[key][0].amount || '');
 
       const trimmedDesc = toUpperTr(String(rawDesc).trim());
       const parsedAmt = parseFloat(String(rawAmt).replace(',', '.'));
@@ -7050,61 +7193,64 @@
           amount: hasValidAmt ? parsedAmt : ''
         };
 
-        state.cardDaily[key][0] = { desc: '', amount: '' };
+        store[key][0] = { desc: '', amount: '' };
 
         // Giriş satırının hemen altına (index 1) ekleyip mevcut satırları aşağı doğru it
-        state.cardDaily[key].splice(1, 0, entry);
+        store[key].splice(1, 0, entry);
 
         // Eğer son satır boş ise ve toplam satır sayısı başlangıç sayısını aşıyorsa sondaki boş satırı temizle
-        while (state.cardDaily[key].length > INITIAL_DAILY_ROW_COUNT) {
-          const lastRow = state.cardDaily[key][state.cardDaily[key].length - 1];
+        while (store[key].length > INITIAL_DAILY_ROW_COUNT) {
+          const lastRow = store[key][store[key].length - 1];
           const isLastEmpty = !String(lastRow.desc || '').trim() && (lastRow.amount === '' || lastRow.amount === null || lastRow.amount === undefined);
           if (isLastEmpty) {
-            state.cardDaily[key].pop();
+            store[key].pop();
           } else {
             break;
           }
         }
 
-        ensureDailyRows(key);
+        ensureDailyRows(key, cardKey);
         saveState();
       }, beforeSnap);
 
       renderAll();
 
       if (focusBackToDesc) {
-        const nextDesc = document.getElementById('dailyDescInput_0');
+        const nextDesc = document.getElementById(`${prefix}_dailyDescInput_0`);
         if (nextDesc) nextDesc.focus();
       }
     }
 
-    function deleteDailyRow(idx) {
+    function deleteDailyRow(idx, cardKey = 'card') {
       if (!guardPeriodEditable(true)) return;
       const key = getMonthKey();
-      ensureDailyRows(key);
+      ensureDailyRows(key, cardKey);
+      const store = getCardDailyStore(cardKey);
       if (idx === 0) {
-        const row0 = state.cardDaily[key][0];
+        const row0 = store[key][0];
         if (!row0.desc && !row0.amount) return;
         runMutatingAction(() => {
-          state.cardDaily[key][0] = { desc: '', amount: '' };
+          store[key][0] = { desc: '', amount: '' };
           saveState();
         });
         renderAll();
         return;
       }
       runMutatingAction(() => {
-        state.cardDaily[key].splice(idx, 1);
-        ensureDailyRows(key);
+        store[key].splice(idx, 1);
+        ensureDailyRows(key, cardKey);
         saveState();
       });
       renderAll();
     }
 
-    function updateDailyTotalDisplay() {
+    function updateDailyTotalDisplay(cardKey = 'card') {
       const key = getMonthKey();
-      ensureDailyRows(key);
-      const sum = state.cardDaily[key].reduce((acc, r) => acc + (parseFloat(r.amount) || 0), 0);
-      const el = document.getElementById('ccDailyTotal');
+      ensureDailyRows(key, cardKey);
+      const store = getCardDailyStore(cardKey);
+      const sum = store[key].reduce((acc, r) => acc + (parseFloat(r.amount) || 0), 0);
+      const elId = cardKey === 'card2' ? 'cc2DailyTotal' : 'ccDailyTotal';
+      const el = document.getElementById(elId);
       if (el) el.textContent = formatMoney(sum);
     }
 
@@ -7215,9 +7361,11 @@
       let showDebtType = false;
       let monthsLabel = 'Taksit Sayısı (Ay)';
 
-      if (category === 'card') {
-        item = state.cardInstallments.find(i => i.id === id);
-        headerText = '💳 Kredi Kartı Taksiti Düzenle';
+      if (category === 'card' || category === 'card2') {
+        const cardList = getCardInstStore(category);
+        const cardTitle = category === 'card2' ? 'Ak K.K' : 'İş K.K';
+        item = cardList.find(i => i.id === id);
+        headerText = `💳 ${cardTitle} Taksiti Düzenle`;
         if (item && item.sourceInstallmentId) {
           scopeText = `${getPersonName(item.personTag || 'red')} sekmesiyle senkronize güncellenir`;
         }
@@ -7334,8 +7482,8 @@
       }
 
       const saved = runMutatingAction(() => {
-        if (category === 'card') {
-          const item = state.cardInstallments.find(i => i.id === id);
+        if (category === 'card' || category === 'card2') {
+          const item = getCardInstStore(category).find(i => i.id === id);
           if (!item) return false;
           item.title = newTitle;
           item.amount = newAmount;
@@ -7391,6 +7539,7 @@
             : `${pName} ${newTitle}`;
 
           state.cardInstallments = state.cardInstallments.filter(c => c.sourceInstallmentId !== id);
+          state.card2Installments = state.card2Installments.filter(c => c.sourceInstallmentId !== id);
           state.otherPayments = state.otherPayments.filter(o => o.sourceInstallmentId !== id);
 
           if (newDebtType === 'Kredi Taksiti') {
@@ -7479,7 +7628,12 @@
 
       state.cardInstallments.forEach(item => {
         const sc = scoreText(item.title);
-        if (sc >= 45) candidates.push({ kind: 'card_inst', item, score: sc, label: `K. Kartı Taksit → ${item.title}` });
+        if (sc >= 45) candidates.push({ kind: 'card_inst', item, score: sc, label: `İş K.K Taksit → ${item.title}` });
+      });
+
+      state.card2Installments.forEach(item => {
+        const sc = scoreText(item.title);
+        if (sc >= 45) candidates.push({ kind: 'card2_inst', item, score: sc, label: `Ak K.K Taksit → ${item.title}` });
       });
 
       state.otherPayments.forEach(item => {
@@ -7582,7 +7736,7 @@
       }
 
       let targetTab = 'card';
-      let targetLabel = 'Kredi Kartı';
+      let targetLabel = 'İş K.K';
       let debtType = 'Kredi Kartı Taksiti';
 
       const redNameNorm = normalizeTr(getPersonName('red'));
@@ -7594,6 +7748,12 @@
       } else if (norm.includes(blueNameNorm) || norm.includes('babam') || norm.includes('mavi')) {
         targetTab = 'blue';
         targetLabel = `${getPersonName('blue')} Sekmesi`;
+      } else if (norm.includes('ak k.k') || norm.includes('ak kk') || norm.includes('akbank kart') || norm.includes('ak kart')) {
+        targetTab = 'card2';
+        targetLabel = 'Ak K.K';
+      } else if (norm.includes('is k.k') || norm.includes('is kk') || norm.includes('isbank kart') || norm.includes('is kart')) {
+        targetTab = 'card';
+        targetLabel = 'İş K.K';
       } else if (norm.includes('gelir') || norm.includes('maas') || norm.includes('ek ders') || norm.includes('ikramiye')) {
         targetTab = 'income';
         targetLabel = 'Gelirler';
@@ -7623,7 +7783,7 @@
       let desc = raw
         .replace(/(\d+)\s*(taksit|ay|aylık|aylik)/gi, ' ')
         .replace(/(\d+(?:[.,]\d+)?)\s*(tl|lira|₺)?/gi, ' ')
-        .replace(/\b(abim|babam|kırmızı|kirmizi|mavi|kredi kartı taksiti|kredi karti taksiti|kredi taksiti|kredi|kart|gelir|fatura|diğer|diger|ekle|yeni)\b/gi, ' ')
+        .replace(/\b(abim|babam|kırmızı|kirmizi|mavi|iş k\.k|is k\.k|iş kk|is kk|ak k\.k|ak kk|kredi kartı taksiti|kredi karti taksiti|kredi taksiti|kredi|kart|gelir|fatura|diğer|diger|ekle|yeni)\b/gi, ' ')
         .replace(/\s+/g, ' ')
         .trim();
 
@@ -7681,8 +7841,9 @@
               linkedOther.amount = newAmount;
               if (newMonths) linkedOther.totalMonths = newMonths;
             }
-          } else if (targetKind === 'card_inst') {
-            const found = state.cardInstallments.find(i => i.id === targetId);
+          } else if (targetKind === 'card_inst' || targetKind === 'card2_inst') {
+            const cList = targetKind === 'card2_inst' ? state.card2Installments : state.cardInstallments;
+            const found = cList.find(i => i.id === targetId);
             if (found) {
               found.amount = newAmount;
               if (newMonths) found.totalMonths = newMonths;
@@ -7752,8 +7913,8 @@
             currentMonthIdx,
             nowId
           );
-        } else if (targetTab === 'card') {
-          state.cardInstallments.push({
+        } else if (targetTab === 'card' || targetTab === 'card2') {
+          getCardInstStore(targetTab).push({
             id: nowId,
             title: desc,
             amount,
@@ -7872,6 +8033,8 @@
           incomes: [],
           cardInstallments: [],
           cardDaily: {},
+          card2Installments: [],
+          card2Daily: {},
           bills: [],
           billMonthlyStatus: {},
           otherPayments: []
@@ -7901,7 +8064,8 @@
     function getBudgetSnapshot() {
       const key = getMonthKey();
       ensureMonthlyBillsInitialized(key);
-      ensureDailyRows(key);
+      ensureDailyRows(key, 'card');
+      ensureDailyRows(key, 'card2');
       renderPersonHeaders();
 
       const accountBal = getAccountBalanceForMonth(key);
@@ -7941,6 +8105,15 @@
       const cardDailyTotal = state.cardDaily[key].reduce((s, r) => s + (parseFloat(r.amount) || 0), 0);
       const totalCard = cardInstTotal + cardDailyTotal;
 
+      const activeCard2Inst = sortInstallmentsByOrder(
+        state.card2Installments
+          .map(inst => ({ ...inst, prog: getInstallmentProgress(inst) }))
+          .filter(inst => inst.prog !== null)
+      );
+      const card2InstTotal = activeCard2Inst.reduce((s, i) => s + Number(i.amount), 0);
+      const card2DailyTotal = state.card2Daily[key].reduce((s, r) => s + (parseFloat(r.amount) || 0), 0);
+      const totalCard2 = card2InstTotal + card2DailyTotal;
+
       let totalBills = 0;
       let unpaidBillsCount = 0;
       state.bills.forEach(b => {
@@ -7958,7 +8131,7 @@
       );
       const totalOther = activeOther.reduce((s, o) => s + Number(o.amount), 0);
 
-      const totalExpense = totalCard + totalBills + totalOther;
+      const totalExpense = totalCard + totalCard2 + totalBills + totalOther;
       const remaining = totalIncome - totalExpense;
 
       return {
@@ -7971,6 +8144,10 @@
         cardInstTotal,
         cardDailyTotal,
         totalCard,
+        activeCard2Inst,
+        card2InstTotal,
+        card2DailyTotal,
+        totalCard2,
         totalBills,
         unpaidBillsCount,
         activeOther,
@@ -7992,7 +8169,8 @@
       document.getElementById('heroMonthLabel').textContent = `${monthName} KALAN PARA`;
 
       renderHome();
-      renderCard();
+      renderCard('card');
+      renderCard('card2');
       renderIncome();
       renderBills();
       renderOther();
@@ -8034,6 +8212,10 @@
       const filledDailyCount = state.cardDaily[snap.key].filter(r => (parseFloat(r.amount) || 0) > 0).length;
       document.getElementById('sumCard').textContent = formatMoney(snap.totalCard);
       document.getElementById('sumCardCount').textContent = `${snap.activeCardInst.length} taksit + ${filledDailyCount} harcama`;
+
+      const filledDaily2Count = state.card2Daily[snap.key].filter(r => (parseFloat(r.amount) || 0) > 0).length;
+      document.getElementById('sumCard2').textContent = formatMoney(snap.totalCard2);
+      document.getElementById('sumCard2Count').textContent = `${snap.activeCard2Inst.length} taksit + ${filledDaily2Count} harcama`;
 
       document.getElementById('sumBills').textContent = formatMoney(snap.totalBills);
       document.getElementById('sumBillsCount').textContent = `${state.bills.length} fatura (${snap.unpaidBillsCount} ödenmedi)`;
@@ -8138,16 +8320,23 @@
       }).join('');
     }
 
-    function renderCard() {
+    function renderCard(cardKey = 'card') {
       const snap = getBudgetSnapshot();
-      document.getElementById('ccInstTotal').textContent = formatMoney(snap.cardInstTotal);
-      document.getElementById('ccDailyTotal').textContent = formatMoney(snap.cardDailyTotal);
+      const isCard2 = cardKey === 'card2';
+      const prefix = isCard2 ? 'cc2' : 'cc';
+      const activeInst = isCard2 ? snap.activeCard2Inst : snap.activeCardInst;
+      const instTotal = isCard2 ? snap.card2InstTotal : snap.cardInstTotal;
+      const dailyTotal = isCard2 ? snap.card2DailyTotal : snap.cardDailyTotal;
+      const cardTitle = isCard2 ? 'Ak K.K' : 'İş K.K';
 
-      const instListEl = document.getElementById('ccInstallmentList');
-      if (snap.activeCardInst.length === 0) {
-        instListEl.innerHTML = '<div class="empty-msg">Bu ay aktif kredi kartı taksiti bulunmuyor.</div>';
+      document.getElementById(`${prefix}InstTotal`).textContent = formatMoney(instTotal);
+      document.getElementById(`${prefix}DailyTotal`).textContent = formatMoney(dailyTotal);
+
+      const instListEl = document.getElementById(`${prefix}InstallmentList`);
+      if (activeInst.length === 0) {
+        instListEl.innerHTML = `<div class="empty-msg">Bu ay ${cardTitle} için aktif taksit bulunmuyor.</div>`;
       } else {
-        instListEl.innerHTML = snap.activeCardInst.map(inst => {
+        instListEl.innerHTML = activeInst.map(inst => {
           const isLastInst = inst.prog && inst.prog.total > 0 && inst.prog.current === inst.prog.total;
           const hasTag = inst.personTag === 'red' || inst.personTag === 'blue';
           const tagClass = inst.personTag === 'red' ? 'tag-red' : 'tag-blue';
@@ -8155,11 +8344,11 @@
           const tagLabel = hasTag ? escapeHtml(getPersonName(inst.personTag)) : '';
           return `
           <div class="list-item installment-row installment-highlight long-press-target ${rowPersonClass} ${isLastInst ? 'last-installment-row' : ''}"
-               onmousedown="handleLongPressStart(event, 'card', ${inst.id})"
+               onmousedown="handleLongPressStart(event, '${cardKey}', ${inst.id})"
                onmousemove="handleLongPressMove(event)"
                onmouseup="handleLongPressEnd()"
                onmouseleave="handleLongPressEnd()"
-               ontouchstart="handleLongPressStart(event, 'card', ${inst.id})"
+               ontouchstart="handleLongPressStart(event, '${cardKey}', ${inst.id})"
                ontouchmove="handleLongPressMove(event)"
                ontouchend="handleLongPressEnd()"
                ontouchcancel="handleLongPressEnd()"
@@ -8177,7 +8366,7 @@
               <div class="item-meta">Başlangıç: ${MONTHS_TR[inst.startMonth]} ${inst.startYear}</div>
               <div class="item-right">
                 <span class="item-amount text-amber">${formatMoney(inst.amount)}</span>
-                <button type="button" class="btn-icon del" onclick="deleteCardInstallment(${inst.id})">✕</button>
+                <button type="button" class="btn-icon del" onclick="deleteCardInstallment(${inst.id}, '${cardKey}')">✕</button>
               </div>
             </div>
           </div>
@@ -8185,25 +8374,26 @@
         }).join('');
       }
 
-      const dailyEl = document.getElementById('ccDailyRows');
-      const rows = state.cardDaily[snap.key];
+      const dailyEl = document.getElementById(`${prefix}DailyRows`);
+      const store = getCardDailyStore(cardKey);
+      const rows = store[snap.key];
       dailyEl.innerHTML = rows.map((row, idx) => {
         const upperDesc = toUpperTr(row.desc);
         if (idx === 0) {
           return `
             <div class="daily-row first-entry-row">
               <span class="row-num" style="color:var(--primary);">+Yeni</span>
-              <input type="text" id="dailyDescInput_0" enterkeyhint="next" style="text-transform:uppercase;" placeholder="Açıklama yazıp İleri'ye basın..." value="${escapeHtml(upperDesc)}"
-                     oninput="updateDailyRow(0, 'desc', this.value, this)"
-                     onkeydown="handleFirstDailyDescEnter(event)">
+              <input type="text" id="${prefix}_dailyDescInput_0" enterkeyhint="next" style="text-transform:uppercase;" placeholder="Açıklama yazıp İleri'ye basın..." value="${escapeHtml(upperDesc)}"
+                     oninput="updateDailyRow(0, 'desc', this.value, this, '${cardKey}')"
+                     onkeydown="handleFirstDailyDescEnter(event, '${cardKey}')">
               <div class="daily-amount-wrap">
-                <input type="number" id="dailyAmountInput_0" inputmode="decimal" enterkeyhint="next" placeholder="Tutar" step="0.01" value="${row.amount !== '' ? row.amount : ''}"
-                       oninput="updateDailyRow(0, 'amount', this.value, this)"
-                       onkeydown="handleFirstDailyAmountEnter(event)"
-                       onblur="handleFirstDailyAmountBlur()">
+                <input type="number" id="${prefix}_dailyAmountInput_0" inputmode="decimal" enterkeyhint="next" placeholder="Tutar" step="0.01" value="${row.amount !== '' ? row.amount : ''}"
+                       oninput="updateDailyRow(0, 'amount', this.value, this, '${cardKey}')"
+                       onkeydown="handleFirstDailyAmountEnter(event, '${cardKey}')"
+                       onblur="handleFirstDailyAmountBlur('${cardKey}')">
                 <span class="daily-currency-suffix">₺</span>
               </div>
-              <button type="button" class="btn-icon check active" onclick="commitDailyFirstRow(true)" title="Aşağıdaki listeye aktar">✓</button>
+              <button type="button" class="btn-icon check active" onclick="commitDailyFirstRow(true, '${cardKey}')" title="Aşağıdaki listeye aktar">✓</button>
             </div>
           `;
         }
@@ -8211,15 +8401,15 @@
           <div class="daily-row">
             <span class="row-num">#${idx}</span>
             <input type="text" style="text-transform:uppercase;" placeholder="Harcama..." value="${escapeHtml(upperDesc)}"
-                   oninput="updateDailyRow(${idx}, 'desc', this.value, this)"
+                   oninput="updateDailyRow(${idx}, 'desc', this.value, this, '${cardKey}')"
                    onblur="commitDailyRowEdit()">
             <div class="daily-amount-wrap">
               <input type="number" placeholder="Tutar" step="0.01" value="${row.amount !== '' ? row.amount : ''}"
-                     oninput="updateDailyRow(${idx}, 'amount', this.value, this)"
+                     oninput="updateDailyRow(${idx}, 'amount', this.value, this, '${cardKey}')"
                      onblur="commitDailyRowEdit()">
               <span class="daily-currency-suffix">₺</span>
             </div>
-            <button type="button" class="btn-icon del" onclick="deleteDailyRow(${idx})">✕</button>
+            <button type="button" class="btn-icon del" onclick="deleteDailyRow(${idx}, '${cardKey}')">✕</button>
           </div>
         `;
       }).join('');
