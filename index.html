@@ -29,7 +29,7 @@
       --warning-soft: #fef3c7;
       --info: #0284c7;
       --info-soft: #e0f2fe;
-      --nav-height: 64px;
+      --nav-height: 98px;
       --ad-safe-area: 22px;
       --ad-bar-color: #ffffff;
       --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -2134,13 +2134,14 @@
       height: var(--nav-height);
       background: var(--surface);
       border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      align-items: stretch;
       z-index: 100;
-      padding: 3px 6px;
+      padding: 4px 8px;
       box-shadow: 0 -3px 12px rgba(15, 23, 42, 0.05);
-      gap: 2px;
+      gap: 4px 6px;
       overflow: visible;
     }
 
@@ -2223,11 +2224,11 @@
 
     .nav-btn.active {
       --nav-shift-x: 0px;
-      --nav-scale: 1.16;
-      --nav-shift-y: -5px;
+      --nav-scale: 1.05;
+      --nav-shift-y: -2px;
       color: var(--primary);
       background: var(--primary-soft);
-      box-shadow: 0 8px 18px rgba(5, 150, 105, 0.26), 0 0 0 1.5px rgba(5, 150, 105, 0.28);
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22), 0 0 0 1.5px rgba(5, 150, 105, 0.28);
       z-index: 10;
       opacity: 1;
     }
@@ -2370,6 +2371,9 @@
 
       nav.bottom-nav {
         position: static;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
         height: auto;
         border-top: none;
         border-bottom: 1px solid var(--border);
@@ -2508,6 +2512,124 @@
       #page-blue.active .hero-card {
         grid-column: 1 / -1;
       }
+    }
+
+
+    /* ==================== BANKA LOGOLARI & 2x4 MENÜ & BİRLEŞİK K.K ÖZET KUTUSU ==================== */
+    .bank-logo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+    }
+
+    .bank-logo-badge svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .bank-logo-badge.sm {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+    }
+
+    /* Birleşik Kredi Kartları Özet Kutusu (Tek kutucukta alt alta 2 kart, kutu yüksekliği korunur) */
+    .stat-card.stat-card-cc-combined {
+      padding: 6px 9px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+      cursor: default;
+    }
+
+    .cc-combo-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 2px 3px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+      min-width: 0;
+    }
+
+    .cc-combo-row:active {
+      transform: scale(0.98);
+      background: var(--surface-2);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .cc-combo-row:hover {
+        background: var(--surface-2);
+      }
+    }
+
+    .cc-combo-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0 2px;
+      opacity: 0.85;
+    }
+
+    .cc-combo-left {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .cc-combo-texts {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      line-height: 1.15;
+    }
+
+    .cc-combo-title-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .cc-combo-title {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cc-combo-sub {
+      font-size: 8.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      opacity: 0.92;
+      white-space: nowrap;
+      overflow: visible;
+      margin-top: 1px;
+    }
+
+    .cc-combo-amount {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--warning);
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 1.1;
     }
 
     .modal-backdrop {
@@ -2728,11 +2850,11 @@
             <span class="nav-lbl">Özet</span>
           </button>
           <button type="button" class="nav-btn" data-tab="card" onclick="switchTab('card')">
-            <span class="nav-ico">💳</span>
+            <span class="nav-ico"><span class="bank-logo-badge" aria-hidden="true"><svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg"><rect width="36" height="36" rx="8" fill="#0c2461"/><rect x="14.5" y="6" width="7" height="5" rx="1.5" fill="#e11d48"/><rect x="14.5" y="13.2" width="7" height="16.8" rx="1.8" fill="#ffffff"/><path d="M9.2 13.8 L12.5 13.8 L12.5 29.5 L9.2 29.5 Z" fill="#3b82f6" opacity="0.35"/><path d="M23.5 13.8 L26.8 13.8 L26.8 29.5 L23.5 29.5 Z" fill="#3b82f6" opacity="0.35"/></svg></span></span>
             <span class="nav-lbl">İş K.K</span>
           </button>
           <button type="button" class="nav-btn" data-tab="card2" onclick="switchTab('card2')">
-            <span class="nav-ico">💳</span>
+            <span class="nav-ico"><span class="bank-logo-badge" aria-hidden="true"><svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg"><rect width="36" height="36" rx="8" fill="#e11d48"/><path d="M6 25.5 L12.8 10.5 H16.5 L23.3 25.5 H19.6 L18.1 22 H11.2 L9.7 25.5 Z M12.4 19.2 H16.9 L14.65 13.9 Z" fill="#ffffff"/><path d="M24.2 10.5 H27.5 V16.8 L32.2 10.5 H35.6 L30.6 17.2 L35.8 25.5 H32.1 L28.3 19.4 L27.5 20.5 V25.5 H24.2 Z" fill="#ffffff"/></svg></span></span>
             <span class="nav-lbl">Ak K.K</span>
           </button>
           <button type="button" class="nav-btn" data-tab="income" onclick="switchTab('income')">
@@ -2816,22 +2938,32 @@
             </div>
           </div>
 
-          <div class="stat-card" onclick="switchTab('card')">
-            <div class="stat-header">
-              <span>İş K.K</span>
-              <span>💳</span>
+          <div class="stat-card stat-card-cc-combined">
+            <div class="cc-combo-row" onclick="switchTab('card')" title="İş K.K detaylarına git">
+              <div class="cc-combo-left">
+                <span class="bank-logo-badge sm" aria-hidden="true"><svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg"><rect width="36" height="36" rx="8" fill="#0c2461"/><rect x="14.5" y="6" width="7" height="5" rx="1.5" fill="#e11d48"/><rect x="14.5" y="13.2" width="7" height="16.8" rx="1.8" fill="#ffffff"/><path d="M9.2 13.8 L12.5 13.8 L12.5 29.5 L9.2 29.5 Z" fill="#3b82f6" opacity="0.35"/><path d="M23.5 13.8 L26.8 13.8 L26.8 29.5 L23.5 29.5 Z" fill="#3b82f6" opacity="0.35"/></svg></span>
+                <div class="cc-combo-texts">
+                  <div class="cc-combo-title-line">
+                    <span class="cc-combo-title">İş K.K</span>
+                    <span class="cc-combo-amount" id="sumCard">0,00 ₺</span>
+                  </div>
+                  <span class="cc-combo-sub" id="sumCardCount">0 taksit + 0 harcama</span>
+                </div>
+              </div>
             </div>
-            <div class="stat-value text-amber" id="sumCard">0,00 ₺</div>
-            <div class="stat-sub" id="sumCardCount">0 taksit + 0 harcama</div>
-          </div>
-
-          <div class="stat-card" onclick="switchTab('card2')">
-            <div class="stat-header">
-              <span>Ak K.K</span>
-              <span>💳</span>
+            <div class="cc-combo-divider"></div>
+            <div class="cc-combo-row" onclick="switchTab('card2')" title="Ak K.K detaylarına git">
+              <div class="cc-combo-left">
+                <span class="bank-logo-badge sm" aria-hidden="true"><svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg"><rect width="36" height="36" rx="8" fill="#e11d48"/><path d="M6 25.5 L12.8 10.5 H16.5 L23.3 25.5 H19.6 L18.1 22 H11.2 L9.7 25.5 Z M12.4 19.2 H16.9 L14.65 13.9 Z" fill="#ffffff"/><path d="M24.2 10.5 H27.5 V16.8 L32.2 10.5 H35.6 L30.6 17.2 L35.8 25.5 H32.1 L28.3 19.4 L27.5 20.5 V25.5 H24.2 Z" fill="#ffffff"/></svg></span>
+                <div class="cc-combo-texts">
+                  <div class="cc-combo-title-line">
+                    <span class="cc-combo-title">Ak K.K</span>
+                    <span class="cc-combo-amount" id="sumCard2">0,00 ₺</span>
+                  </div>
+                  <span class="cc-combo-sub" id="sumCard2Count">0 taksit + 0 harcama</span>
+                </div>
+              </div>
             </div>
-            <div class="stat-value text-amber" id="sumCard2">0,00 ₺</div>
-            <div class="stat-sub" id="sumCard2Count">0 taksit + 0 harcama</div>
           </div>
 
           <div class="stat-card" onclick="switchTab('bills')">
@@ -3834,8 +3966,8 @@
   "selectedMonth": 0,
   "activeTheme": "iznik",
   "colorMode": "light",
-  "lastLocalSaveAt": "2026-12-15T08:00:47.708Z",
-  "lastDriveBackupAt": "2026-12-15T08:00:49.117Z",
+  "lastLocalSaveAt": "2026-12-15T20:51:59.403Z",
+  "lastDriveBackupAt": "2026-12-15T20:52:00.822Z",
   "customTabNames": {
     "red": "Abim",
     "blue": "Babam"
@@ -3928,7 +4060,7 @@
   ],
   "accountBalance": {
     "2026-11": 3447.47,
-    "2027-0": 41157.75
+    "2027-0": 23157.75
   },
   "incomes": [
     {
@@ -3954,6 +4086,14 @@
       "type": "once",
       "year": 2026,
       "month": 11
+    },
+    {
+      "id": 1797348018062,
+      "title": "Yolluk",
+      "amount": 19400,
+      "type": "once",
+      "year": 2027,
+      "month": 0
     }
   ],
   "cardInstallments": [
@@ -4176,8 +4316,8 @@
         "amount": ""
       },
       {
-        "desc": "",
-        "amount": ""
+        "desc": "BIM",
+        "amount": 198
       },
       {
         "desc": "",
@@ -4748,6 +4888,84 @@
       {
         "desc": "",
         "amount": ""
+      },
+      {
+        "desc": "",
+        "amount": ""
+      },
+      {
+        "desc": "",
+        "amount": ""
+      },
+      {
+        "desc": "",
+        "amount": ""
+      },
+      {
+        "desc": "",
+        "amount": ""
+      },
+      {
+        "desc": "",
+        "amount": ""
+      },
+      {
+        "desc": "",
+        "amount": ""
+      },
+      {
+        "desc": "",
+        "amount": ""
+      }
+    ]
+  },
+  "card2Installments": [
+    {
+      "id": 1797347641343,
+      "title": "Nakit avans",
+      "amount": 8333.33,
+      "totalMonths": 3,
+      "startYear": 2027,
+      "startMonth": 0
+    },
+    {
+      "id": 1797347679550,
+      "title": "LCW 1",
+      "amount": 746.74,
+      "totalMonths": 8,
+      "startYear": 2027,
+      "startMonth": 0
+    },
+    {
+      "id": 1797347698986,
+      "title": "LCW 2",
+      "amount": 630.61,
+      "totalMonths": 8,
+      "startYear": 2027,
+      "startMonth": 0
+    },
+    {
+      "id": 1797347721380,
+      "title": "Modaselvim",
+      "amount": 561.65,
+      "totalMonths": 9,
+      "startYear": 2027,
+      "startMonth": 0
+    }
+  ],
+  "card2Daily": {
+    "2027-0": [
+      {
+        "desc": "",
+        "amount": ""
+      },
+      {
+        "desc": "A101",
+        "amount": 7273.13
+      },
+      {
+        "desc": "ALTIN",
+        "amount": 991.61
       },
       {
         "desc": "",
@@ -5373,15 +5591,6 @@
       "category": ""
     },
     {
-      "id": 1796805471336,
-      "title": "Akbank nakit avans",
-      "amount": 8333.33,
-      "totalMonths": 3,
-      "startYear": 2027,
-      "startMonth": 0,
-      "category": "AKBANK"
-    },
-    {
       "id": 1796846833836,
       "title": "Babam Kurutma",
       "amount": 1708.25,
@@ -5390,38 +5599,6 @@
       "startMonth": 11,
       "personTag": "blue",
       "category": "HADİ"
-    },
-    {
-      "id": 1797082189693,
-      "title": "Akbank harcama",
-      "amount": 2358,
-      "totalMonths": 1,
-      "startYear": 2027,
-      "startMonth": 0
-    },
-    {
-      "id": 1797282603335,
-      "title": "Akbank LCW",
-      "amount": 746.74,
-      "totalMonths": 8,
-      "startYear": 2027,
-      "startMonth": 0
-    },
-    {
-      "id": 1797282641697,
-      "title": "Akbank LCW 2",
-      "amount": 630.61,
-      "totalMonths": 8,
-      "startYear": 2027,
-      "startMonth": 0
-    },
-    {
-      "id": 1797282690788,
-      "title": "Akbank Modaselvim",
-      "amount": 561.65,
-      "totalMonths": 9,
-      "startYear": 2027,
-      "startMonth": 0
     }
   ],
   "appTheme": "emerald",
@@ -5430,9 +5607,7 @@
     "HADİ"
   ],
   "selectedOtherCategoryFilter": "all",
-  "otherGroupByCategory": false,
-  "card2Installments": [],
-  "card2Daily": {}
+  "otherGroupByCategory": false
 };
 
     const BASE_HTML_TEMPLATE = (() => {
@@ -6686,14 +6861,19 @@
     function updateNeighborTabWaves(tabName) {
       const buttons = Array.from(document.querySelectorAll('.nav-btn'));
       const activeIndex = buttons.findIndex(b => b.dataset.tab === tabName);
+      const isTwoRowGrid = window.innerWidth < 768;
       buttons.forEach((btn, idx) => {
         btn.classList.remove('active', 'nav-pushed-left', 'nav-pushed-right');
         if (idx === activeIndex) {
           btn.classList.add('active');
         } else if (activeIndex !== -1 && idx === activeIndex - 1) {
-          btn.classList.add('nav-pushed-left');
+          if (!isTwoRowGrid || Math.floor(idx / 4) === Math.floor(activeIndex / 4)) {
+            btn.classList.add('nav-pushed-left');
+          }
         } else if (activeIndex !== -1 && idx === activeIndex + 1) {
-          btn.classList.add('nav-pushed-right');
+          if (!isTwoRowGrid || Math.floor(idx / 4) === Math.floor(activeIndex / 4)) {
+            btn.classList.add('nav-pushed-right');
+          }
         }
       });
     }
