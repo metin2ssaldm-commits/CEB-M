@@ -3062,6 +3062,229 @@
       100% { opacity: 0; transform: translate(-50%, -60%) scale(0.94); }
     }
 
+  
+    /* === ÜST BAR HESAP MAKİNESİ BUTONU & SÜRÜKLENEBİLİR HESAP MAKİNESİ === */
+    .header-right-group {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .btn-header-calc {
+      width: 46px;
+      min-height: 46px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 22px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+      transition: transform 0.14s ease, border-color 0.16s ease, background-color 0.16s ease;
+    }
+    .btn-header-calc:active {
+      transform: scale(0.93);
+    }
+    .calc-float-box {
+      position: fixed;
+      left: 16px;
+      top: 120px;
+      width: 268px;
+      max-width: calc(100vw - 12px);
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 10px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.34);
+      z-index: 1400;
+      display: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .calc-float-box.open {
+      display: block;
+    }
+    .calc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      padding: 4px 6px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      font-weight: 800;
+      font-size: 12.5px;
+      color: var(--text);
+      cursor: grab;
+      touch-action: none;
+    }
+    .calc-header:active {
+      cursor: grabbing;
+    }
+    .calc-close-btn {
+      border: none;
+      background: var(--surface);
+      color: var(--text);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .calc-display {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 10px;
+      text-align: right;
+      margin-bottom: 8px;
+    }
+    .calc-expr {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      min-height: 14px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .calc-val {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .calc-btn {
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+    .calc-btn:active {
+      transform: scale(0.93);
+    }
+    .calc-btn.op {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: transparent;
+    }
+    .calc-btn.eq {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: transparent;
+    }
+    .calc-btn.clear {
+      color: #dc2626;
+      background: rgba(220, 38, 38, 0.1);
+      border-color: transparent;
+    }
+  
+    /* === KREDİ KARTINDA AYRILMIŞ ABİM & BABAM TAKSİT KATEGORİLERİ === */
+    .cc-person-group {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1.5px dashed var(--border);
+    }
+    .cc-person-group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .cc-person-group-header.group-red {
+      background: rgba(220, 38, 38, 0.10);
+      color: #b91c1c;
+      border: 1px solid rgba(220, 38, 38, 0.25);
+    }
+    .cc-person-group-header.group-blue {
+      background: rgba(37, 99, 235, 0.10);
+      color: #1d4ed8;
+      border: 1px solid rgba(37, 99, 235, 0.25);
+    }
+    body[data-mode="dark"] .cc-person-group-header.group-red,
+    body[data-theme="obsidian-executive"] .cc-person-group-header.group-red {
+      background: rgba(220, 38, 38, 0.18);
+      color: #fca5a5;
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+    body[data-mode="dark"] .cc-person-group-header.group-blue,
+    body[data-theme="obsidian-executive"] .cc-person-group-header.group-blue {
+      background: rgba(37, 99, 235, 0.18);
+      color: #93c5fd;
+      border-color: rgba(96, 165, 250, 0.35);
+    }
+    .cc-person-group-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .cc-group-card-red {
+      background: linear-gradient(135deg, #fff5f5 0%, #fef2f2 100%) !important;
+      border: 1px solid rgba(220, 38, 38, 0.28) !important;
+      border-left: 4.5px solid #dc2626 !important;
+      border-radius: 14px 8px 14px 8px !important;
+      box-shadow: 0 3px 10px rgba(220, 38, 38, 0.08) !important;
+    }
+    .cc-group-card-blue {
+      background: linear-gradient(135deg, #f0f7ff 0%, #eff6ff 100%) !important;
+      border: 1px solid rgba(37, 99, 235, 0.28) !important;
+      border-left: 4.5px solid #2563eb !important;
+      border-radius: 8px 14px 8px 14px !important;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.08) !important;
+    }
+    body[data-mode="dark"] .cc-group-card-red,
+    body[data-theme="obsidian-executive"] .cc-group-card-red {
+      background: linear-gradient(135deg, rgba(127, 29, 29, 0.30) 0%, rgba(153, 27, 27, 0.18) 100%) !important;
+      border-color: rgba(248, 113, 113, 0.38) !important;
+      border-left: 4.5px solid #ef4444 !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28) !important;
+    }
+    body[data-mode="dark"] .cc-group-card-blue,
+    body[data-theme="obsidian-executive"] .cc-group-card-blue {
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.32) 0%, rgba(29, 78, 216, 0.18) 100%) !important;
+      border-color: rgba(96, 165, 250, 0.38) !important;
+      border-left: 4.5px solid #3b82f6 !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28) !important;
+    }
+    .cc-group-card-red .item-amount { color: #dc2626 !important; }
+    .cc-group-card-blue .item-amount { color: #2563eb !important; }
+    body[data-mode="dark"] .cc-group-card-red .item-amount,
+    body[data-theme="obsidian-executive"] .cc-group-card-red .item-amount { color: #fca5a5 !important; }
+    body[data-mode="dark"] .cc-group-card-blue .item-amount,
+    body[data-theme="obsidian-executive"] .cc-group-card-blue .item-amount { color: #93c5fd !important; }
+    .cc-group-sub-amount {
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+    }
+
   </style>
 </head>
 <body>
@@ -3116,7 +3339,9 @@
               <span class="brand-owner-name" id="googleAccountSub">Metin ALSAÇ</span>
               <div class="brand-last-update" id="headerLastUpdateSub">—</div>
             </div>
-            <div class="header-actions-col">
+            <div class="header-right-group">
+              <button type="button" class="btn-header-calc" id="headerCalcBtn" onclick="toggleCalcModal()" title="Hesap Makinesi" aria-label="Hesap Makinesi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="3.2" stroke="currentColor" stroke-width="1.9" fill="none"/><rect x="7" y="5.5" width="10" height="4.2" rx="1.2" fill="var(--primary)" fill-opacity="0.88"/><circle cx="8.5" cy="13" r="1.2" fill="currentColor"/><circle cx="12" cy="13" r="1.2" fill="currentColor"/><circle cx="15.5" cy="13" r="1.2" fill="var(--primary)"/><circle cx="8.5" cy="16.5" r="1.2" fill="currentColor"/><circle cx="12" cy="16.5" r="1.2" fill="currentColor"/><rect x="14.3" y="15.3" width="2.4" height="4" rx="1.1" fill="var(--primary)"/><rect x="7.3" y="18.2" width="5.8" height="1.5" rx="0.75" fill="currentColor" opacity="0.75"/></svg></button>
+              <div class="header-actions-col">
               <div class="header-actions">
                 <button type="button" class="btn-ai-toggle" id="aiToggleBtn" onclick="toggleAiBox()">
                   <span class="ai-spark-badge">✦</span>
@@ -3130,6 +3355,7 @@
               <div class="history-actions-row">
                 <button type="button" class="btn-history" id="undoBtn" onclick="undoLastAction()" disabled="" title="Son 1 saat içindeki paket işlemleri geri al (En fazla 10 işlem)">↶ Geri</button>
                 <button type="button" class="btn-history" id="redoBtn" onclick="redoLastAction()" disabled="" title="Son 1 saat içindeki geri alınan paket işlemleri ileri al (En fazla 10 işlem)">↷ İleri</button>
+              </div>
               </div>
             </div>
           </div>
@@ -3550,8 +3776,8 @@
             <div class="form-group">
               <label>Kredi Kartı Seçimi</label>
               <select id="redInstCardTarget">
-                <option value="card">İş Bankası (İş K.K)</option>
-                <option value="card2">Akbank (Ak K.K)</option>
+                <option value="card">İş Bankası</option>
+                <option value="card2">Akbank</option>
               </select>
             </div>
           </div>
@@ -3613,8 +3839,8 @@
             <div class="form-group">
               <label>Kredi Kartı Seçimi</label>
               <select id="blueInstCardTarget">
-                <option value="card">İş Bankası (İş K.K)</option>
-                <option value="card2">Akbank (Ak K.K)</option>
+                <option value="card">İş Bankası</option>
+                <option value="card2">Akbank</option>
               </select>
             </div>
           </div>
@@ -3686,8 +3912,8 @@
           <div class="form-group">
             <label>Kredi Kartı Seçimi</label>
             <select id="editInstCardTargetSelect" onkeydown="handleEditInstKeydown(event, 'cardTarget')">
-              <option value="card">İş Bankası (İş K.K)</option>
-              <option value="card2">Akbank (Ak K.K)</option>
+              <option value="card">İş Bankası</option>
+              <option value="card2">Akbank</option>
             </select>
           </div>
         </div>
@@ -3732,6 +3958,37 @@
     </div>
   </div>
 
+    <div class="calc-float-box" id="calcModal" role="dialog" aria-label="Hesap Makinesi">
+    <div class="calc-header" id="calcDragHandle" title="Taşımak için sürükleyin">
+      <span style="display:inline-flex;align-items:center;gap:4px;">⋮⋮ <svg viewBox="0 0 24 24" width="15" height="15" fill="none" style="vertical-align:-2px;margin-right:3px;" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="3" stroke="currentColor" stroke-width="2"/><rect x="7" y="5.5" width="10" height="4" rx="1" fill="var(--primary)"/><circle cx="8.5" cy="13.5" r="1.2" fill="currentColor"/><circle cx="12" cy="13.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="13.5" r="1.2" fill="var(--primary)"/><rect x="7.3" y="16.8" width="5.8" height="1.6" rx="0.8" fill="currentColor"/><rect x="14.3" y="15.5" width="2.4" height="3.6" rx="1" fill="var(--primary)"/></svg>Hesap Makinesi</span>
+      <button type="button" class="calc-close-btn" onclick="closeCalcModal()" aria-label="Kapat">×</button>
+    </div>
+    <div class="calc-display">
+      <div class="calc-expr" id="calcExpr"></div>
+      <div class="calc-val" id="calcVal">0</div>
+    </div>
+    <div class="calc-grid">
+      <button type="button" class="calc-btn clear" onclick="calcClear()">C</button>
+      <button type="button" class="calc-btn op" onclick="calcBackspace()">⌫</button>
+      <button type="button" class="calc-btn op" onclick="calcPercent()">%</button>
+      <button type="button" class="calc-btn op" onclick="calcOp('/')">÷</button>
+      <button type="button" class="calc-btn" onclick="calcDigit('7')">7</button>
+      <button type="button" class="calc-btn" onclick="calcDigit('8')">8</button>
+      <button type="button" class="calc-btn" onclick="calcDigit('9')">9</button>
+      <button type="button" class="calc-btn op" onclick="calcOp('*')">×</button>
+      <button type="button" class="calc-btn" onclick="calcDigit('4')">4</button>
+      <button type="button" class="calc-btn" onclick="calcDigit('5')">5</button>
+      <button type="button" class="calc-btn" onclick="calcDigit('6')">6</button>
+      <button type="button" class="calc-btn op" onclick="calcOp('-')">−</button>
+      <button type="button" class="calc-btn" onclick="calcDigit('1')">1</button>
+      <button type="button" class="calc-btn" onclick="calcDigit('2')">2</button>
+      <button type="button" class="calc-btn" onclick="calcDigit('3')">3</button>
+      <button type="button" class="calc-btn op" onclick="calcOp('+')">+</button>
+      <button type="button" class="calc-btn" onclick="calcDigit('0')" style="grid-column: span 2;">0</button>
+      <button type="button" class="calc-btn" onclick="calcDot()">,</button>
+      <button type="button" class="calc-btn eq" onclick="calcEquals()">=</button>
+    </div>
+  </div>
   <script>
     const STORAGE_KEY = 'cebim_app_2027_v11';
     const DAILY_AUTH_KEY = 'cebim_daily_auth_2027';
@@ -6322,6 +6579,165 @@
       }
 
       _periodLockFxRaf = requestAnimationFrame(frame);
+    }
+
+
+    let _calcCur = '0';
+    let _calcPrev = null;
+    let _calcOp = null;
+    let _calcReset = false;
+
+    function _calcRender() {
+      const valEl = document.getElementById('calcVal');
+      const exprEl = document.getElementById('calcExpr');
+      const sym = { '+': '+', '-': '−', '*': '×', '/': '÷' };
+      if (valEl) valEl.textContent = _calcCur.replace('.', ',');
+      if (exprEl) {
+        exprEl.textContent = (_calcPrev !== null && _calcOp)
+          ? `${String(_calcPrev).replace('.', ',')} ${sym[_calcOp] || _calcOp}`
+          : '';
+      }
+    }
+
+    function toggleCalcModal() {
+      const m = document.getElementById('calcModal');
+      if (!m) return;
+      if (m.classList.contains('open')) {
+        closeCalcModal();
+      } else {
+        openCalcModal();
+      }
+    }
+
+    function clampCalcPosition() {
+      const box = document.getElementById('calcModal');
+      if (!box || !box.classList.contains('open')) return;
+      const bw = box.offsetWidth || 268;
+      const bh = box.offsetHeight || 300;
+      const maxX = Math.max(4, window.innerWidth - bw - 4);
+      const maxY = Math.max(4, window.innerHeight - bh - 4);
+      let left = parseFloat(box.style.left);
+      let top = parseFloat(box.style.top);
+      if (isNaN(left)) left = Math.round((window.innerWidth - bw) / 2);
+      if (isNaN(top)) top = 120;
+      box.style.left = Math.min(Math.max(4, left), maxX) + 'px';
+      box.style.top = Math.min(Math.max(4, top), maxY) + 'px';
+    }
+
+    (function initCalcDrag() {
+      let dragging = false;
+      let startX = 0, startY = 0, origL = 0, origT = 0;
+
+      function onStart(e) {
+        if (e.target && e.target.closest && e.target.closest('.calc-close-btn')) return;
+        const box = document.getElementById('calcModal');
+        const handle = document.getElementById('calcDragHandle');
+        if (!box || !handle || !handle.contains(e.target)) return;
+        const pt = e.touches ? e.touches[0] : e;
+        dragging = true;
+        startX = pt.clientX;
+        startY = pt.clientY;
+        const rect = box.getBoundingClientRect();
+        origL = rect.left;
+        origT = rect.top;
+        box.style.left = origL + 'px';
+        box.style.top = origT + 'px';
+        if (e.cancelable) e.preventDefault();
+      }
+
+      function onMove(e) {
+        if (!dragging) return;
+        const box = document.getElementById('calcModal');
+        if (!box) return;
+        const pt = e.touches ? e.touches[0] : e;
+        const bw = box.offsetWidth || 268;
+        const bh = box.offsetHeight || 300;
+        const maxX = Math.max(4, window.innerWidth - bw - 4);
+        const maxY = Math.max(4, window.innerHeight - bh - 4);
+        const nl = Math.min(Math.max(4, origL + (pt.clientX - startX)), maxX);
+        const nt = Math.min(Math.max(4, origT + (pt.clientY - startY)), maxY);
+        box.style.left = nl + 'px';
+        box.style.top = nt + 'px';
+        if (e.cancelable) e.preventDefault();
+      }
+
+      function onEnd() {
+        dragging = false;
+      }
+
+      document.addEventListener('mousedown', onStart);
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onEnd);
+      document.addEventListener('touchstart', onStart, { passive: false });
+      document.addEventListener('touchmove', onMove, { passive: false });
+      document.addEventListener('touchend', onEnd);
+      window.addEventListener('resize', clampCalcPosition);
+    })();
+
+    function openCalcModal() {
+      const m = document.getElementById('calcModal');
+      if (m) m.classList.add('open');
+      _calcRender();
+      setTimeout(clampCalcPosition, 0);
+    }
+    function closeCalcModal() {
+      const m = document.getElementById('calcModal');
+      if (m) m.classList.remove('open');
+    }
+    function calcClear() {
+      _calcCur = '0'; _calcPrev = null; _calcOp = null; _calcReset = false;
+      _calcRender();
+    }
+    function calcBackspace() {
+      if (_calcReset) { _calcCur = '0'; _calcReset = false; }
+      else _calcCur = _calcCur.length > 1 ? _calcCur.slice(0, -1) : '0';
+      _calcRender();
+    }
+    function calcDigit(d) {
+      if (_calcReset || _calcCur === '0') { _calcCur = d; _calcReset = false; }
+      else if (_calcCur.length < 14) _calcCur += d;
+      _calcRender();
+    }
+    function calcDot() {
+      if (_calcReset) { _calcCur = '0.'; _calcReset = false; }
+      else if (!_calcCur.includes('.')) _calcCur += '.';
+      _calcRender();
+    }
+    function calcPercent() {
+      const n = parseFloat(_calcCur);
+      if (!isNaN(n)) { _calcCur = String(Number((n / 100).toFixed(8))); _calcRender(); }
+    }
+    function _calcCompute(a, b, op) {
+      if (op === '+') return a + b;
+      if (op === '-') return a - b;
+      if (op === '*') return a * b;
+      if (op === '/') return b === 0 ? 0 : a / b;
+      return b;
+    }
+    function calcOp(op) {
+      const cur = parseFloat(_calcCur);
+      if (!isNaN(cur)) {
+        if (_calcPrev !== null && _calcOp && !_calcReset) {
+          _calcPrev = Number(_calcCompute(_calcPrev, cur, _calcOp).toFixed(8));
+          _calcCur = String(_calcPrev);
+        } else {
+          _calcPrev = cur;
+        }
+      }
+      _calcOp = op;
+      _calcReset = true;
+      _calcRender();
+    }
+    function calcEquals() {
+      if (_calcPrev === null || !_calcOp) return;
+      const cur = parseFloat(_calcCur);
+      if (isNaN(cur)) return;
+      const res = Number(_calcCompute(_calcPrev, cur, _calcOp).toFixed(8));
+      _calcCur = String(res);
+      _calcPrev = null;
+      _calcOp = null;
+      _calcReset = true;
+      _calcRender();
     }
 
     function applyPeriodLockUi() {
@@ -9042,22 +9458,30 @@
       const activeInst = isCard2 ? snap.activeCard2Inst : snap.activeCardInst;
       const instTotal = isCard2 ? snap.card2InstTotal : snap.cardInstTotal;
       const dailyTotal = isCard2 ? snap.card2DailyTotal : snap.cardDailyTotal;
-      const cardTitle = isCard2 ? 'Ak K.K' : 'İş K.K';
+      const cardTitle = isCard2 ? 'Akbank' : 'İş Bankası';
 
       document.getElementById(`${prefix}InstTotal`).textContent = formatMoney(instTotal);
       document.getElementById(`${prefix}DailyTotal`).textContent = formatMoney(dailyTotal);
 
-      const instListEl = document.getElementById(`${prefix}InstallmentList`);
-      if (activeInst.length === 0) {
-        instListEl.innerHTML = `<div class="empty-msg">Bu ay ${cardTitle} için aktif taksit bulunmuyor.</div>`;
-      } else {
-        instListEl.innerHTML = activeInst.map(inst => {
-          const isLastInst = inst.prog && inst.prog.total > 0 && inst.prog.current === inst.prog.total;
-          const hasTag = inst.personTag === 'red' || inst.personTag === 'blue';
-          const tagClass = inst.personTag === 'red' ? 'tag-red' : 'tag-blue';
-          const rowPersonClass = inst.personTag === 'red' ? 'cc-person-red' : (inst.personTag === 'blue' ? 'cc-person-blue' : '');
-          const tagLabel = hasTag ? escapeHtml(getPersonName(inst.personTag)) : '';
-          return `
+      const sortByRemainingAsc = (arr) => arr.slice().sort((a, b) => {
+        const remA = (a.prog && a.prog.total > 0) ? (a.prog.total - a.prog.current) : 9999;
+        const remB = (b.prog && b.prog.total > 0) ? (b.prog.total - b.prog.current) : 9999;
+        if (remA !== remB) return remA - remB;
+        const totA = (a.prog && a.prog.total > 0) ? a.prog.total : 9999;
+        const totB = (b.prog && b.prog.total > 0) ? b.prog.total : 9999;
+        if (totA !== totB) return totA - totB;
+        return String(a.title || '').localeCompare(String(b.title || ''), 'tr');
+      });
+
+      const renderInstCard = (inst, customClass = '') => {
+        const isLastInst = inst.prog && inst.prog.total > 0 && inst.prog.current === inst.prog.total;
+        const hasTag = inst.personTag === 'red' || inst.personTag === 'blue';
+        const tagClass = inst.personTag === 'red' ? 'tag-red' : 'tag-blue';
+        const rowPersonClass = customClass || (inst.personTag === 'red' ? 'cc-person-red' : (inst.personTag === 'blue' ? 'cc-person-blue' : ''));
+        const tagLabel = hasTag ? escapeHtml(getPersonName(inst.personTag)) : '';
+        const remCount = (inst.prog && inst.prog.total > 0) ? (inst.prog.total - inst.prog.current) : 0;
+        const remText = isLastInst ? 'Son ay' : `${remCount} ay kaldı`;
+        return `
           <div class="list-item installment-row installment-highlight long-press-target ${rowPersonClass} ${isLastInst ? 'last-installment-row' : ''}"
                onmousedown="handleLongPressStart(event, '${cardKey}', ${inst.id})"
                onmousemove="handleLongPressMove(event)"
@@ -9078,7 +9502,7 @@
               </div>
             </div>
             <div class="item-footer-line">
-              <div class="item-meta">Başlangıç: ${MONTHS_TR[inst.startMonth]} ${inst.startYear}</div>
+              <div class="item-meta">Başlangıç: ${MONTHS_TR[inst.startMonth]} ${inst.startYear} • ${remText}</div>
               <div class="item-right">
                 <span class="item-amount text-amber">${formatMoney(inst.amount)}</span>
                 <button type="button" class="btn-icon del" onclick="deleteCardInstallment(${inst.id}, '${cardKey}')">✕</button>
@@ -9086,7 +9510,52 @@
             </div>
           </div>
         `;
-        }).join('');
+      };
+
+      const instListEl = document.getElementById(`${prefix}InstallmentList`);
+      if (activeInst.length === 0) {
+        instListEl.innerHTML = `<div class="empty-msg">Bu ay ${cardTitle} için aktif taksit bulunmuyor.</div>`;
+      } else {
+        const ownInst = activeInst.filter(i => i.personTag !== 'red' && i.personTag !== 'blue');
+        const redInst = sortByRemainingAsc(activeInst.filter(i => i.personTag === 'red'));
+        const blueInst = sortByRemainingAsc(activeInst.filter(i => i.personTag === 'blue'));
+
+        let html = '';
+        if (ownInst.length > 0) {
+          html += ownInst.map(i => renderInstCard(i)).join('');
+        } else if (redInst.length > 0 || blueInst.length > 0) {
+          html += `<div class="empty-msg" style="padding:8px 4px;">Bu ay kartın kendi taksiti yok; gelen taksitler aşağıda gruplandı.</div>`;
+        }
+
+        if (redInst.length > 0) {
+          const redSum = redInst.reduce((s, i) => s + Number(i.amount || 0), 0);
+          html += `
+          <div class="cc-person-group">
+            <div class="cc-person-group-header group-red">
+              <span>🔴 ${escapeHtml(getPersonName('red'))}'den Gelen Taksitler (${redInst.length})</span>
+              <span class="cc-group-sub-amount">${formatMoney(redSum)}</span>
+            </div>
+            <div class="cc-person-group-list">
+              ${redInst.map(i => renderInstCard(i, 'cc-group-card-red')).join('')}
+            </div>
+          </div>`;
+        }
+
+        if (blueInst.length > 0) {
+          const blueSum = blueInst.reduce((s, i) => s + Number(i.amount || 0), 0);
+          html += `
+          <div class="cc-person-group">
+            <div class="cc-person-group-header group-blue">
+              <span>🔵 ${escapeHtml(getPersonName('blue'))}'dan Gelen Taksitler (${blueInst.length})</span>
+              <span class="cc-group-sub-amount">${formatMoney(blueSum)}</span>
+            </div>
+            <div class="cc-person-group-list">
+              ${blueInst.map(i => renderInstCard(i, 'cc-group-card-blue')).join('')}
+            </div>
+          </div>`;
+        }
+
+        instListEl.innerHTML = html;
       }
 
       const dailyEl = document.getElementById(`${prefix}DailyRows`);
