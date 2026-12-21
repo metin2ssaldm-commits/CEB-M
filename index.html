@@ -1,527 +1,5 @@
 <!DOCTYPE html>
 <html lang="tr"><head>
-<script>
-(function() {
-    if (window.__htmlToApkCleartextHooked) return;
-    window.__htmlToApkCleartextHooked = true;
-
-    var PROXY_PREFIX = 'https://appassets.androidplatform.net/__cleartext_proxy__/?url=';
-
-    function toProxyUrl(url) {
-        if (!url) return url;
-        if (typeof url === 'string') {
-            if (url.startsWith('http://')) {
-                return PROXY_PREFIX + encodeURIComponent(url);
-            }
-            return url;
-        }
-        try {
-            var str = url.toString();
-            if (str.startsWith('http://')) {
-                return PROXY_PREFIX + encodeURIComponent(str);
-            }
-        } catch (_) {}
-        return url;
-    }
-
-    function fromProxyUrl(url) {
-        if (!url || typeof url !== 'string') return url;
-        if (url.startsWith(PROXY_PREFIX)) {
-            try {
-                return decodeURIComponent(url.substring(PROXY_PREFIX.length));
-            } catch (_) {}
-        }
-        return url;
-    }
-
-    if (typeof window.fetch === 'function') {
-        var origFetch = window.fetch;
-        window.fetch = function(input, init) {
-            try {
-                if (typeof input === 'string') {
-                    input = toProxyUrl(input);
-                } else if (typeof URL !== 'undefined' && input instanceof URL) {
-                    input = toProxyUrl(input.toString());
-                } else if (input && typeof input.url === 'string' && input.url.startsWith('http://')) {
-                    var newUrl = toProxyUrl(input.url);
-                    input = new Request(newUrl, input);
-                }
-            } catch (_) {}
-            return origFetch.call(this, input, init);
-        };
-    }
-
-    if (typeof window.XMLHttpRequest === 'function') {
-        var origOpen = XMLHttpRequest.prototype.open;
-        XMLHttpRequest.prototype.open = function(method, url, async, user, password) {
-            this.__originalUrl = url;
-            var proxied = toProxyUrl(typeof url === 'string' ? url : (url ? url.toString() : url));
-            return origOpen.call(this, method, proxied, async !== false, user, password);
-        };
-    }
-
-    try {
-        var mediaProto = window.HTMLMediaElement && window.HTMLMediaElement.prototype;
-        if (mediaProto) {
-            var mediaSrcDesc = Object.getOwnPropertyDescriptor(mediaProto, 'src');
-            if (mediaSrcDesc && mediaSrcDesc.set) {
-                var origMediaSet = mediaSrcDesc.set;
-                var origMediaGet = mediaSrcDesc.get;
-                Object.defineProperty(mediaProto, 'src', {
-                    get: function() {
-                        return fromProxyUrl(origMediaGet.call(this));
-                    },
-                    set: function(val) {
-                        return origMediaSet.call(this, toProxyUrl(val));
-                    },
-                    configurable: true,
-                    enumerable: true
-                });
-            }
-            var currentSrcDesc = Object.getOwnPropertyDescriptor(mediaProto, 'currentSrc');
-            if (currentSrcDesc && currentSrcDesc.get) {
-                var origCurrentSrcGet = currentSrcDesc.get;
-                Object.defineProperty(mediaProto, 'currentSrc', {
-                    get: function() {
-                        return fromProxyUrl(origCurrentSrcGet.call(this));
-                    },
-                    configurable: true,
-                    enumerable: true
-                });
-            }
-        }
-    } catch (_) {}
-
-    try {
-        var sourceProto = window.HTMLSourceElement && window.HTMLSourceElement.prototype;
-        if (sourceProto) {
-            var sourceSrcDesc = Object.getOwnPropertyDescriptor(sourceProto, 'src');
-            if (sourceSrcDesc && sourceSrcDesc.set) {
-                var origSourceSet = sourceSrcDesc.set;
-                var origSourceGet = sourceSrcDesc.get;
-                Object.defineProperty(sourceProto, 'src', {
-                    get: function() {
-                        return fromProxyUrl(origSourceGet.call(this));
-                    },
-                    set: function(val) {
-                        return origSourceSet.call(this, toProxyUrl(val));
-                    },
-                    configurable: true,
-                    enumerable: true
-                });
-            }
-        }
-    } catch (_) {}
-
-    try {
-        var origSetAttr = Element.prototype.setAttribute;
-        var origGetAttr = Element.prototype.getAttribute;
-        Element.prototype.setAttribute = function(name, val) {
-            if (typeof name === 'string' && name.toLowerCase() === 'src') {
-                var tag = this.tagName ? this.tagName.toLowerCase() : '';
-                if (tag === 'video' || tag === 'audio' || tag === 'source' || tag === 'img' || tag === 'iframe') {
-                    val = toProxyUrl(val);
-                }
-            }
-            return origSetAttr.call(this, name, val);
-        };
-        Element.prototype.getAttribute = function(name) {
-            var val = origGetAttr.call(this, name);
-            if (typeof name === 'string' && name.toLowerCase() === 'src' && val) {
-                return fromProxyUrl(val);
-            }
-            return val;
-        };
-    } catch (_) {}
-
-    function rewriteMediaElement(el) {
-        try {
-            if (!el || !el.getAttribute) return;
-            var rawSrc = el.getAttribute('src');
-            if (rawSrc && rawSrc.startsWith('http://')) {
-                el.src = toProxyUrl(rawSrc);
-            }
-        } catch (_) {}
-    }
-
-    function rewriteExistingTags() {
-        try {
-            var mediaEls = document.querySelectorAll('video, audio, source, img, iframe');
-            for (var i = 0; i < mediaEls.length; i++) {
-                rewriteMediaElement(mediaEls[i]);
-            }
-        } catch (_) {}
-    }
-
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', rewriteExistingTags);
-    } else {
-        rewriteExistingTags();
-    }
-
-    try {
-        if (typeof MutationObserver !== 'undefined') {
-            var observer = new MutationObserver(function(mutations) {
-                for (var m = 0; m < mutations.length; m++) {
-                    var mutation = mutations[m];
-                    if (mutation.type === 'childList') {
-                        for (var a = 0; a < mutation.addedNodes.length; a++) {
-                            var node = mutation.addedNodes[a];
-                            if (node.nodeType === 1) {
-                                var tag = node.tagName ? node.tagName.toLowerCase() : '';
-                                if (tag === 'video' || tag === 'audio' || tag === 'source' || tag === 'img' || tag === 'iframe') {
-                                    rewriteMediaElement(node);
-                                }
-                                if (node.querySelectorAll) {
-                                    var children = node.querySelectorAll('video, audio, source, img, iframe');
-                                    for (var c = 0; c < children.length; c++) {
-                                        rewriteMediaElement(children[c]);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            });
-            observer.observe(document.documentElement || document, { childList: true, subtree: true });
-        }
-    } catch (_) {}
-})();
-(function() {
-    if (window.__htmlToApkDownloadInterceptor) return;
-    window.__htmlToApkDownloadInterceptor = true;
-
-    // Popup'larda AndroidAPI yoktur; yalniz indirme yapabilen dar kopru verilir.
-    function dlBridge() {
-        if (typeof AndroidAPI !== 'undefined') return AndroidAPI;
-        if (typeof HtmlToApkDownloads !== 'undefined') return HtmlToApkDownloads;
-        return null;
-    }
-
-    var blobCache = (typeof Map !== 'undefined') ? new Map() : null;
-
-    if (typeof URL !== 'undefined' && URL.createObjectURL) {
-        var origCreate = URL.createObjectURL;
-        URL.createObjectURL = function(blob) {
-            var url = origCreate.call(URL, blob);
-            if (blobCache && blob instanceof Blob) {
-                try {
-                    blobCache.set(url, blob);
-                    setTimeout(function() {
-                        try { blobCache.delete(url); } catch (_) {}
-                    }, 60000);
-                } catch (_) {}
-            }
-            return url;
-        };
-
-        if (URL.revokeObjectURL) {
-            var origRevoke = URL.revokeObjectURL;
-            URL.revokeObjectURL = function(url) {
-                setTimeout(function() {
-                    try {
-                        origRevoke.call(URL, url);
-                    } catch (_) {}
-                }, 30000);
-            };
-        }
-    }
-
-    function guessFileName(href, name, mimeType) {
-        if (name && typeof name === 'string' && name.trim() && name.trim() !== 'download') {
-            var cleanName = name.trim();
-            if (cleanName.indexOf('.') !== -1) return cleanName;
-            var extFromName = (mimeType && mimeType.indexOf('json') !== -1) ? 'json' : 'bin';
-            return cleanName + '.' + extFromName;
-        }
-        var ext = 'json';
-        if (mimeType) {
-            if (mimeType.indexOf('json') !== -1) ext = 'json';
-            else if (mimeType.indexOf('csv') !== -1) ext = 'csv';
-            else if (mimeType.indexOf('text') !== -1) ext = 'txt';
-            else if (mimeType.indexOf('pdf') !== -1) ext = 'pdf';
-            else if (mimeType.indexOf('zip') !== -1) ext = 'zip';
-            else if (mimeType.indexOf('png') !== -1) ext = 'png';
-            else if (mimeType.indexOf('jpeg') !== -1 || mimeType.indexOf('jpg') !== -1) ext = 'jpg';
-        }
-        return 'export_' + Date.now() + '.' + ext;
-    }
-
-    function handleDownload(href, filename, mimeType) {
-        if (!href || typeof href !== 'string') return;
-        var isBlob = href.startsWith('blob:');
-        var isData = href.startsWith('data:');
-        if (!isBlob && !isData) return;
-
-        var safeName = guessFileName(href, filename, mimeType);
-
-        if (isBlob && blobCache && blobCache.has(href)) {
-            try {
-                var cachedBlob = blobCache.get(href);
-                var actualMime = (cachedBlob && cachedBlob.type) ? cachedBlob.type : (mimeType || 'application/json');
-                var reader = new FileReader();
-                reader.onloadend = function() {
-                    if (reader.result && dlBridge() && dlBridge().onBlobDownloaded) {
-                        dlBridge().onBlobDownloaded(reader.result, safeName, actualMime);
-                    }
-                };
-                reader.onerror = function() {
-                    if (dlBridge() && dlBridge().downloadBlobUrl) {
-                        dlBridge().downloadBlobUrl(href, safeName, actualMime);
-                    }
-                };
-                reader.readAsDataURL(cachedBlob);
-                return;
-            } catch (_) {}
-        }
-
-        var bridge = dlBridge();
-        if (bridge) {
-            if (isData && bridge.downloadDataUri) {
-                bridge.downloadDataUri(href, safeName, mimeType || 'application/json');
-            } else if (bridge.downloadBlobUrl) {
-                bridge.downloadBlobUrl(href, safeName, mimeType || 'application/json');
-            }
-        }
-    }
-
-    document.addEventListener('click', function(e) {
-        var a = e.target && e.target.closest ? e.target.closest('a') : null;
-        if (!a || typeof a.href !== 'string') return;
-        if (a.href.startsWith('blob:') || a.href.startsWith('data:')) {
-            e.preventDefault();
-            e.stopPropagation();
-            var dl = a.getAttribute('download') || a.download || '';
-            handleDownload(a.href, dl, a.type || '');
-        }
-    }, true);
-
-    try {
-        var origClick = HTMLAnchorElement.prototype.click;
-        HTMLAnchorElement.prototype.click = function() {
-            var href = this.href;
-            if (typeof href === 'string' && (href.startsWith('blob:') || href.startsWith('data:'))) {
-                var dl = this.getAttribute('download') || this.download || '';
-                handleDownload(href, dl, this.type || '');
-                return;
-            }
-            return origClick.apply(this, arguments);
-        };
-    } catch (_) {}
-
-    try {
-        var origDispatch = HTMLAnchorElement.prototype.dispatchEvent;
-        HTMLAnchorElement.prototype.dispatchEvent = function(event) {
-            if (event && (event.type === 'click' || event === 'click')) {
-                var href = this.href;
-                if (typeof href === 'string' && (href.startsWith('blob:') || href.startsWith('data:'))) {
-                    var dl = this.getAttribute('download') || this.download || '';
-                    handleDownload(href, dl, this.type || '');
-                    return false;
-                }
-            }
-            return origDispatch.apply(this, arguments);
-        };
-    } catch (_) {}
-
-    try {
-        var origOpen = window.open;
-        window.open = function(url) {
-            if (typeof url === 'string' && (url.startsWith('blob:') || url.startsWith('data:'))) {
-                handleDownload(url, 'download', '');
-                return null;
-            }
-            return origOpen.apply(this, arguments);
-        };
-    } catch (_) {}
-
-    if (!window.showSaveFilePicker) {
-        window.showSaveFilePicker = async function(options) {
-            var suggestedName = (options && options.suggestedName) ? options.suggestedName : 'export.json';
-            var mime = 'application/json';
-            if (options && options.types && options.types[0] && options.types[0].accept) {
-                var keys = Object.keys(options.types[0].accept);
-                if (keys.length > 0) mime = keys[0];
-            }
-            return {
-                name: suggestedName,
-                createWritable: async function() {
-                    var chunks = [];
-                    return {
-                        write: async function(data) {
-                            if (data instanceof Blob) {
-                                chunks.push(data);
-                            } else if (typeof data === 'string') {
-                                chunks.push(new Blob([data], { type: mime }));
-                            } else if (data instanceof ArrayBuffer || ArrayBuffer.isView(data)) {
-                                chunks.push(new Blob([data], { type: mime }));
-                            }
-                        },
-                        close: async function() {
-                            var finalBlob = new Blob(chunks, { type: mime });
-                            var reader = new FileReader();
-                            reader.onloadend = function() {
-                                if (reader.result && dlBridge() && dlBridge().onBlobDownloaded) {
-                                    dlBridge().onBlobDownloaded(reader.result, suggestedName, mime);
-                                }
-                            };
-                            reader.readAsDataURL(finalBlob);
-                        },
-                        abort: async function() {
-                            chunks = [];
-                        }
-                    };
-                }
-            };
-        };
-    }
-})();
-window.print = function() { AndroidAPI.printPage(); };
-(function() {
-    if (window.__htmlToApkWebApiShim || typeof AndroidAPI === 'undefined') return;
-    window.__htmlToApkWebApiShim = true;
-    var seq = 0;
-    function nextId(prefix) { seq += 1; return prefix + '_' + Date.now() + '_' + seq; }
-    function once(eventName, match, timeoutMs) {
-        return new Promise(function(resolve, reject) {
-            var timer = null;
-            function handler(e) {
-                var d = e && e.detail;
-                if (match && !match(d)) return;
-                window.removeEventListener(eventName, handler);
-                if (timer) clearTimeout(timer);
-                resolve(d || {});
-            }
-            window.addEventListener(eventName, handler);
-            if (timeoutMs) {
-                timer = setTimeout(function() {
-                    window.removeEventListener(eventName, handler);
-                    reject(new DOMException('Timed out', 'AbortError'));
-                }, timeoutMs);
-            }
-        });
-    }
-
-    // --- navigator.share ---
-    if (!navigator.share) {
-        var safeFileName = function(name) {
-            var n = String(name || 'file').replace(/[\\\\/:*?"<>|]/g, '_').replace(/\.\.+/g, '_');
-            return n || 'file';
-        };
-        var shareResult = function() {
-            return once('shareResult', null, 30000).then(function(d) {
-                if (!d.success) throw new DOMException(d.error || 'share_failed', 'AbortError');
-            });
-        };
-        navigator.canShare = function(data) {
-            if (!data) return false;
-            if (data.files && data.files.length) return data.files.length === 1;
-            return !!(data.title || data.text || data.url);
-        };
-        navigator.share = function(data) {
-            data = data || {};
-            if (!navigator.canShare(data)) {
-                return Promise.reject(new TypeError('navigator.share: nothing to share'));
-            }
-            if (data.files && data.files.length) {
-                var file = data.files[0];
-                return new Promise(function(resolve, reject) {
-                    var reader = new FileReader();
-                    reader.onload = function() {
-                        var pending = shareResult();
-                        AndroidAPI.shareFileFromBase64(safeFileName(file.name), String(reader.result),
-                            file.type || 'application/octet-stream');
-                        pending.then(resolve, reject);
-                    };
-                    reader.onerror = function() { reject(new DOMException('read_failed', 'DataError')); };
-                    reader.readAsDataURL(file);
-                });
-            }
-            var text = [data.title, data.text, data.url].filter(function(v) { return !!v; }).join('\n');
-            var pending = shareResult();
-            AndroidAPI.shareText(text);
-            return pending;
-        };
-    }
-
-    // --- Notification ---
-    if (typeof window.Notification === 'undefined') {
-        var NOTIF_PERMISSION = 'android.permission.POST_NOTIFICATIONS';
-        var cachedPermission = null;
-        var currentPermission = function() {
-            if (cachedPermission) return cachedPermission;
-            try { return AndroidAPI.hasPermission(NOTIF_PERMISSION) ? 'granted' : 'default'; } catch (_) { return 'default'; }
-        };
-        var ShimNotification = function(title, options) {
-            if (!(this instanceof ShimNotification)) throw new TypeError("Failed to construct 'Notification'");
-            options = options || {};
-            this.title = String(title);
-            this.body = options.body ? String(options.body) : '';
-            this.tag = options.tag || '';
-            this.data = options.data;
-            this.onclick = null; this.onshow = null; this.onerror = null; this.onclose = null;
-            this._listeners = {};
-            this._id = null;
-            var self = this;
-            if (currentPermission() !== 'granted') {
-                setTimeout(function() { self._fire('error'); }, 0);
-                return;
-            }
-            once('notificationResult', function(d) { return d && d.action === 'post'; }, 10000).then(function(d) {
-                if (d.success) { self._id = d.notificationId; self._fire('show'); } else { self._fire('error'); }
-            }, function() { self._fire('error'); });
-            AndroidAPI.showNotification(this.title, this.body, '');
-        };
-        ShimNotification.prototype.addEventListener = function(type, fn) {
-            (this._listeners[type] = this._listeners[type] || []).push(fn);
-        };
-        ShimNotification.prototype.removeEventListener = function(type, fn) {
-            var list = this._listeners[type] || [];
-            var i = list.indexOf(fn);
-            if (i >= 0) list.splice(i, 1);
-        };
-        ShimNotification.prototype._fire = function(type) {
-            var ev = { type: type, target: this };
-            var handler = this['on' + type];
-            if (typeof handler === 'function') { try { handler.call(this, ev); } catch (_) {} }
-            (this._listeners[type] || []).slice().forEach(function(fn) { try { fn.call(this, ev); } catch (_) {} }, this);
-        };
-        ShimNotification.prototype.close = function() {
-            if (this._id !== null) { try { AndroidAPI.cancelNotification(this._id); } catch (_) {} }
-            this._fire('close');
-        };
-        Object.defineProperty(ShimNotification, 'permission', { get: currentPermission });
-        ShimNotification.maxActions = 0;
-        ShimNotification.requestPermission = function(callback) {
-            var id = nextId('webNotification');
-            var pending = once('permissionResult', function(d) { return d && d.callbackId === id; }, 120000)
-                .then(function(d) { cachedPermission = d.granted ? 'granted' : 'denied'; return cachedPermission; },
-                      function() { return currentPermission(); });
-            AndroidAPI.requestNotificationPermission(id);
-            if (typeof callback === 'function') pending.then(callback);
-            return pending;
-        };
-        window.Notification = ShimNotification;
-    }
-
-    // --- screen.orientation.lock / unlock ---
-    if (typeof HtmlToApkWebCompat !== 'undefined' && window.screen && screen.orientation) {
-        try {
-            screen.orientation.lock = function(type) {
-                var error = HtmlToApkWebCompat.lockOrientation(String(type));
-                if (error) {
-                    return Promise.reject(error === 'invalid_orientation'
-                        ? new TypeError('Invalid orientation: ' + type)
-                        : new DOMException(error, 'NotSupportedError'));
-                }
-                return Promise.resolve();
-            };
-            screen.orientation.unlock = function() { HtmlToApkWebCompat.unlockOrientation(); };
-        } catch (_) {}
-    }
-})();
-</script>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#1e293b">
@@ -551,7 +29,7 @@ window.print = function() { AndroidAPI.printPage(); };
       --warning-soft: #fef3c7;
       --info: #0284c7;
       --info-soft: #e0f2fe;
-      --nav-height: 98px;
+      --nav-height: 104px;
       --ad-safe-area: 22px;
       --ad-bar-color: #ffffff;
       --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -2681,9 +2159,9 @@ window.print = function() { AndroidAPI.printPage(); };
       grid-template-rows: repeat(2, minmax(0, 1fr));
       align-items: stretch;
       z-index: 100;
-      padding: 4px 8px;
+      padding: 5px 8px;
       box-shadow: 0 -3px 12px rgba(15, 23, 42, 0.05);
-      gap: 4px 6px;
+      gap: 5px 6px;
       overflow: visible;
     }
 
@@ -2730,7 +2208,7 @@ window.print = function() { AndroidAPI.printPage(); };
     }
 
     .nav-btn .nav-ico {
-      font-size: 16px;
+      font-size: 20px;
       line-height: 1;
       display: inline-flex;
       align-items: center;
@@ -2739,7 +2217,7 @@ window.print = function() { AndroidAPI.printPage(); };
     }
 
     .nav-btn .nav-lbl {
-      font-size: 9.5px;
+      font-size: 11px;
       font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
@@ -3062,9 +2540,9 @@ window.print = function() { AndroidAPI.printPage(); };
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 18px;
-      height: 18px;
-      border-radius: 5px;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
       overflow: hidden;
       flex-shrink: 0;
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
@@ -3209,6 +2687,28 @@ window.print = function() { AndroidAPI.printPage(); };
       padding: 12px 8px;
       grid-column: 1 / -1;
     }
+  
+  
+    nav.bottom-nav .nav-ico {
+      width: 24px;
+      height: 24px;
+      font-size: 20px;
+      line-height: 1;
+    }
+    nav.bottom-nav .bank-logo-badge,
+    nav.bottom-nav .bank-logo-badge img {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+    nav.bottom-nav .nav-face-icon .person-mini-avatar,
+    nav.bottom-nav .nav-face-icon img {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
   </style>
 </head>
 <body>
@@ -3296,12 +2796,12 @@ window.print = function() { AndroidAPI.printPage(); };
             <span class="nav-lbl">Özet</span>
           </button>
           <button type="button" class="nav-btn" data-tab="card" onclick="switchTab('card')">
-            <span class="nav-ico"><span class="bank-logo-badge" aria-hidden="true"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABCGlDQ1BJQ0MgUHJvZmlsZQAAeJxjYGA8wQAELAYMDLl5JUVB7k4KEZFRCuwPGBiBEAwSk4sLGHADoKpv1yBqL+viUYcLcKakFicD6Q9ArFIEtBxopAiQLZIOYWuA2EkQtg2IXV5SUAJkB4DYRSFBzkB2CpCtkY7ETkJiJxcUgdT3ANk2uTmlyQh3M/Ck5oUGA2kOIJZhKGYIYnBncAL5H6IkfxEDg8VXBgbmCQixpJkMDNtbGRgkbiHEVBYwMPC3MDBsO48QQ4RJQWJRIliIBYiZ0tIYGD4tZ2DgjWRgEL7AwMAVDQsIHG5TALvNnSEfCNMZchhSgSKeDHkMyQx6QJYRgwGDIYMZAKbWPz9HbOBQAAAX6UlEQVR42p2bebBcV33nP79z7u3lrXrPsjZLliXZsmV5x5ixwaHkBILNgCFOcCUMSUjCpGBCMi6GQDFMQqpmQpYJZGbMhCULBWMHUuPYZsCAwZjYEONtbONFI9uyJMva3nt6e2/33nN+88e9t/t2v36L0lVd73X37b7n/Nbv7/v7HfnEJz+tXhX1niRxxElEHEVEcZOo2SJuNUniJnHUQn2CqkNcAuoRW8b7CrUkQKvjmOoYSVAllhCHxXmDcx6vivcOj6IqODUAiCqgIIIRQMAYIRAQYzEGAgPWxxhfQ6IGyfwp4pnj6NxxqM0gcZ1ABROEWGMwEiDGEIggxuIBPHgBB0Reia1y/qV72b13LwEKBoNDgXQ9ikfVoKJgBXEBRiJ8+lto5Sx8dROudDZNHaTmLY0optFs0WjFRHGD2DkSnwpWveJ9tlkERVAUofMQkfZfIyDGYAUCYwjCkHK5SilcR/WsbZQ3CxVtEDRmYOYIfuJFdPoEGtUhsIgBEZPeSUBFQADVTMiGMAwBCFQESeWEV4/zDu8UfIx4MAjeeJwJ8JVzaAycw4IfYraWMDddo1aboBnFOJ9ApllFQLSzOS1uNdU4mn0umVzy/9svffqGCtBsC8saQxAI5UqFwYGzGF2/ieHN11BtnMQcfwY9/gJEDQjLeGNQTdfjVfHqUVWsLVMpVzGppWh7FYLi8ag61IOieKBuNrAwvJnpqMqpY/PMLbxGFEeoN4goqcosIuBzzarJfrZbGO0di2T20PN5+6UtCEXb0nGquNjRihaZn19kwhqq5RLDI+Os3/E21m29ivC1J/DH96euakog6ca9erxCyQg2MHj1BILpaMMYQhtA4EAddVfhpD+LyWiAEydrLMxNkKhHjE03bLPvdrynvaFc6UJx87lmOyaP+vbtyb8PIKkFqGYCzYWZLhRMesNEHQuNBrV6ndOnS6xbN8KG7TcyfvYewoM/hIXTSBAi3mEkdSsVwXmHSBpvCktMNWONYTqu8GJtmGNznum5UySJIsZgSM0KTe1Fuuy4o6nU9LsNQFUxRvAetNUCK9hSCe9Z8t18Vbmc0o99JoTchSSztFTMUZwwOTXN/JxlfGwLmy6+hXWH7kcmDxHaEorHoHjvaTZqeJdgFLIo7fHOoz7m2ILw5OQQL56qMzU9j3OCMZIGSM3t1KXmL5ouTLSzfpVuq88FYgTfjLCi7LlwK+dsHMM1mpmjCas+lO77Ze5WzCaKoRk5Tp46zcunhRPn3USyeS/qEzCCsYKLY+am52k2GgSpCfo0Sqvj2Kzw5IkSp+ZqtCKXRlMVVAUV7WwsC3h9ttn9KvcuEXwr5vxdG/iLj/xrrty1iXrL8df3PMJnv/IQastobkUCiul2nzxWacFm26YlnXurghg8MD8/RysaINq8j63OYSZfhCDAJxHzMzMszs5jvDp84hAcE4vK48ctJ2daRFGS+qmSLax3c7LMs0dpmYOregTlj37nJm58/XaMxowNGv7gt/ax75pd+GYztTLaMljhUbiXFu4tCoaOII2l1Wzy6qkaRzdfj45uwXiPNZbGYo3piUmM84qqUm/FPP6q58SsI3YxiCmkJy0AF2nfV9sRWpex19yPFe8SRtcPs3fHBiZm6niERitGVbn64i2QJOnihRXcITP/dtQ13dfmi8oCnWp6SRI1eW1amdpyPRJWCERJWk0mT53CiAoY5enXYg5PK85F3ck5j2T99KB9LEO0S0uSLcTYkIXZefa/cor1o0NYEarVElaUZ186BjZI96eS3Vr7a15Xto1i9hHNIJcxRI1FDjdGmd/8OkAx1qQxIAgtRyebPHPc45xBEFRNmq7E9zH7vpLo8UUlBVi5+afvJgl8/LP3YPzbuerCLTRrDf72rn/mvodfhnI5BWCZAcuK5q/LKiZ9O4sFJoslmkLr+uI8r41dwHnDLzHqZgmrQykQevJok1okGHFonmB7rYDCJsVn+b5PQNQeaKepNkqBRcIqR47Xee9/+jo7toxSb0QcO7mIKVWolEKiOMapIpkvqORwWdsgeml6kWX0kQpBuixDmVp0rBu/nPH5R8AIweHJFi9NpNFekYL0BTDdmF3zTff4nRRSVPEbmhY3rhlx/TU7+civ7qNslSTxRLHDGCiHAeVKiWdePM4nb/8uMwstxGbBvKBhkfR3RQsWJ9oHPxSVkIGy3B0xuDjieHg2Wyvrqbo5gqcPzRE5ixFNtZ9JrxOMiqmof75uayfbfPEK7xVTDnnoiYM06g1u//jNnL9lhDhJv1mthHzuH37En//dw8zXPSbD733NvkvjugQ09c0SPe8bURZbykTlXHa7/Zij03FuqW1gkZq49svqy9woz1tmSRAzxiAiRM7z4+8+y/956BUUy0K9Ra3pWKw1+eq3fsqpiRYmEFQ8YrpTaB7ORWWZ4LhyVBTtKChF356TyTiuNERQc0HBjNPglQNtIcsj0ifVaUfKotLXL40RXL0BHsY3jnL+3u1ctHMDceIxxmJNWhNUShWIHXGtBWGIJhFYSxBaEqcdOCx+9fC/wueKpiW+F2bjCpPhOIHDFm4gfY17LYiv+yNBvcc1mlx22TZ++9br2XfVeSQupmJTzG7yGkyEqFXn5956OVEU8ZPnXmV4uMIf/LubuOOeH/PYT49jqiXcsuBI+qynWGpLF+egCGI8MYbjyQhBBz5mZrYkny/Vfqfel+5LcyEmjkCUj334Rm5777UcPHySP/3Sfdz/4wPc9mtv5bdvuZK5hSZWDEYMzSjhgp1n8ee/cyOPPneEwWqZC7aN8vV7/zm1RtEs/OjSANxPLLKMVWiRhFFmfYWgK7i1g1wPBtesBC0SGss8jFe8c/zJJ27mtve8gc9/7Z/4/c9+m1odiBJaSZZCM6F7VYYGB/irL/2AshH+8DffTBK1qC02cVrwWykG12JNsFIWKLhNGzV2frOZlPKwL0vq9W5xmjX5mjGCW6zz/vf8K373F6/mh4/s5yN/+T1qUUBltIKUwow80Q6YyQNvaPnLL36fj37u+6gpLcUfS1xztYcszRRZ9ZoWWkJLy5jVfVt7GAPtnwYFXJSwbuMIH/qla3Bxwvcef4nmfIuwEhAnmnGDvg1UUlpB2xVcODrEX9/xMHf/cD+DgxW89sLuQgHUdoeV6obearLIMaQB36Cmj69kJqZmacHR6/OaLs6IgWbEz1y9mx0bRmhFCYmTNJ9o/xQqajrVpkq6MmP4zP96mJmFhMDaFWqCNVhAAaFqe1+mS69mKbjQFaO8SH8glKfRy3dvJrBC4pSr9mzCi3SIrjYRmqZd6cI3Hq8OU6nw4sGTPP/KJEMDA+B0GdNejUApxgdZCqAyYsWk7IrvcG3FYMfaXK29EQPDQyEC1Ostbrj6Qt751ktJZuexQVph431KgWnKRGmPU4mAOs83H36OuYUGGFMwZ+lE/jYrxLIxQvOCSSXFKqJd8UcRgi5p6uq0lKoiWUTuqlqzry7WWyiQxXr+2++/HWvg7vufBQ9DgwNUQsO0dxixKUDxWZRWcM4j1TJfuvtRBEGqQcYZ9uCSXkaqqzqULlS7Upg0YM4IWeYuUNy3amdxPz0wgVfBiNByjoHQ8vn/+G4+8cG3UBkIuev7T/P8wSnWrxshDC1x4npMOucRcpPpxf7a/7mEfl+tLshtXmVNmu+XhKTwwnuHVMv84NHn2X/kNAOVAFTTDlHi+Oj73sQ3/uoDDA+EvOVDX+S2/3ovx6YWGR8ZIAgMqRmYjkC17906Ztz7XGLBhX2t4M1WNl/3qQ6n5peWu8v5fW83RwUbGppzNU7O1nn3DZfhXJL6H9BqxWzfMMIvvuUydu/YyD/+4Hlu//uHmFts8sKhKaZmG4i17YjQCbaFEryrLpHVoXkeN2R51tnK5ms/1V3RFa+V5QVQiOptI/VgKyEH/t9rLEQxb3vjRah6EucIrCVOPHESs3fn2fzyjVewdfN67vzOszz74knUe6Rk0iCYaU+kh3Dt8mdZ3cylkKKkP3lrZcu1n+ri9IuRdkWMlUJi6VNE2XLAY0+8zCsn53jjFTtYPzpIK3IoijWGVuTwznPl7k3c+rYruPyibUwttDjy6hSaOGzJdkF96VXQWuqBFZnrznesbH7jp5ZqfSV01Q1E8laYSDdjbMsVnnvuKN/5yQHGx4bYs3MjlXJAHHuMSbXbjBIMjkt3reeWGy5hz64tHDg6zeSxaUzJIkVmWgsslWh3XcCZxbCigFIXKPrYGvw/Z3vzxJ1TaO0WNykTHFRDpk4v8o0Hn+eJ/UcZGxvivM3r2nsyWXnajBLwnisu3MAtP3sZlCyPPn0Yr4q1aROTIqASegTAv1gIqQuw1kwg7Uslh65tE5UOzpYM4HgwpQAJLYcOTfG/v/s0ey/azuUXbKTVijFt4XkQQ7OZUAqEm667gHM3ncUDj7xE7BxibXdgLDDOnVvLmeWxzO27gbGsDf21MUdf/NQhIFVSkKMeSsMD4AMmppsEphvLlwKL+pQP9B5Oz9T4Nzddyhc++W7KaRsyTZBdXKjpGbFY48KLG1DBKCajwjkjIfQtwXsRmXQ6Pc6n2NtK2onSNmnqeW1inmq1QikQvPfYwHJ6psYvvfUSPvGBffhGM9W+ZE2vdvZZBuevhF66MokWYeAapamSkhM9GGRpa6bTmSn+vnqf8v659kPL7/3JPXz40/dycq5FtVrCe09gLTNzNT5wyzVcdslWXCNCTDZ0IQWAo9JNg69YGveUx6LZbFKx47tknEWX5SC1B5xRCG7FLlEXYBIKcwUgRqm3PHd+7Sfc/Ht/y2P7TzA4UMapJ0mU4YEyt75lDyQxJucFVDuM8Vq6VkVWqFgia2r/3RdR/H8Nvbje197j4qgtEdXeFN6TtlSxRrDjg7zy6iy/+vE7eOrlKaqVMipKK064as85mGqYulEPx3eGwH1JJWC6uq1nWgwUIIGQlrGjwwPs3rEZTWLESHcLjd7SKzddj4uV0lCFqaka/+Ez91GLlMAakjjh7LEhxkZC1PW0XUT4FwWsvHjqjgGr8O4rWltaIpM4tm4Y5k///Y2UrAGvbRSn+TWZC3ToNZPOBYjgEo8dHuCpZw7y4JOHqFbKeA+hEUKTFUzSabn3p6joY8lLNZ+GUMmqwb581/K0eO/LdlY2hvlajSv3bOKG1+/EL7YwNsXwRkCThCROgJQNzmcSo8hljc/s15xy4OApjBGshamZRabnGxCYfNSvDxxeppVefHbzYymVt+IPsBzIWMFlvEDi+d1fvhZbNu38HjdjhscG2bt7C5oogU0bMqVSmcsu2orGTbxq1gSFykAA6gnDgIeePkRUc1hjegqb1RLWcpMrWRPYJ5h27d0TIbva4av4QFEcRgIWay2uv3InH37vdbiFGkQx1121gzs+8352bx3lxOkaC/UWc7WIk6frfOTX9/Fnn3wPI5UATRzBUJVr9m5FVZmarfGV+56BchlVn4+yrh33FFJU2xg0jQHiGwRk5af0tsOEbqZFi0xQv5E2accCay0L9SYf+7V9TM41ueMfHuHQ0Un+6PZvMF+LO6V0RiYaY6mULYkqbq7BrbdexxXnn01gLf/jaz/i0KFZzNAA6lxGZ/cMWK6UqVS6O/sZh6/OM1zt5QRzZrOXHe4RwtLoK10tNVWPNQGlwHD7x97Brq1n8em/eYATL03CQBlCW6hhNGV+mxEIvP0dV/LHH/o5hgbK/M+vPczn7nwMUy2j3rUVI5o34pcqaDUU3LmnZ2xQSBlHKfiVFikf7Qwn5jfKs2aO51ULgk4XODxUZWp2jpeOTLHp7FFue++bePe+S/i7e5/kmz/azyvHZyBxeQaEkuWiS7fxb2+5jt+6+SomJk/z0b/4Dl+86wk0qGQkSYF/yEW+DOVVBGjLW0XMuWOOwPoWLqgWhiL6TaHoMgNS0nP/tJX9/cf281++cD8vH51j3UiV8889m3f+zEW8752X88Fbr+X5g6eYnqvRbDoqlZDdOzay+9wxaosLfObL9/Plb/1fDh+ZRaoDaVDMK881Qvaly9WuTrF6z1Al4dyzLLL9jb+hRxYGMUEpBai9QuiloVTa1Hj+N0dlCgSB4lyCJoKEIeo8RAm4hPJgyBuu2Mp//+jNXHDOOBjLC6+c5J4Hnmb/kWkeeupVpk4uQLmELQd4t3rHj2XmVZYTgAC+1WLvORE3XOQILtk+yJFnIjQodceUNsw0y/YHOvfrTG0liSAmxJYkHY8xBhkoYW2F1myd1118PuesX8fkTI1SGGDE8OVvPcuxV6ZhpIodqYLK0s23h6dllTo/4xe6MlpnaiUFZI7dGxV1ijl/8wibRkDjKPM1wGuHcdelQKirPSYdQYlIZqnpBlTzOWSIooTKSIVfuGEvgicIAhKnXLxzA79y4xXYkiEspyHJ+x5AVqjfl+8YF8GP6ar9890IgrYSto3FbBo2xInBYJTX7xyAuNGu0iTbpBRrjrW2qqWjiWITRURIkoSZWpNKyabWIUKzFfPyq5M4LOpyF8vTpO+hwbXADZ4J85eBH+8wNLlie4iV7KhOsxlz8fYxdm8poY162wpy0iLVaj8ouQww6qqT89jlMQaS2POfv3A/zx6eIbSWwWrIg48f4NsPv4gMlHHqClnWdJpXanpoe8+qRVw74OUnZTzaanDhFti6ztOKs0pk04azGRsb4RfefD6DpQiNouzMTR/E17UxWR0aa2cxzgmmXOaxp45w0we/yDMHJ4mc4w8//wDNpmJsH8JCe9vgRWJDl7XKznClZqNx4KOIkWrC1dsNcRTjvOKcYs4771zWja3nwh2bed+Nl0JrHvFxm/CEjHzoGwvWQktLBjPSA1TBQJWZ6SbHp+v88d88yLPPT2AHy9mhKukpV5eL8LLCIEc2CUaOMj0aR1htsu+SAdZVLUFQpVqpUClXkDu/fq8673BJwsBAmbsfPMDff/s5zPAYasI2Yu1KeWf8yEYps8xhrbBt4yCvnphvtyeLx27a4LzYg5DCIapialbp7tW1o72kp0PiCKI673rTBq7aXqIRgTUWEY+qEMRJghEw1tJoxrxr3x5azvOP33sBqiOYUgn1pnDsTAo4frn29PKjKqJpejx8dA4JA9qnw6R3MFN7ZpBNocaXHivRTvCU9FpjE3y9gXURt/78Lt68d5xmyzFibDp3mZ0gC4xJZ/p8ZuL1epP3/OwexgcrfOW+Z4gWGtihITw269mdaRtCsrwsBRJDMKUgbQhjliEutGfeb7meoHZBgPTTCD87x+homfe/40pef8E4tWbMYJgK1GVoECU7NCWSHlITg6rSbMb8/LW72H7OOF/55lO8dGgSKoPYchWftavyIUdZw/RY1xG6nCFSLYAs6cu1aXsyXrrLc82nkzsCMuIRdelkatzgyr2b+ZUbL2XbeJl6IyEIyx3+R9MixCjIV++8S9Ojq9IpgxW8U8oVS5zAdx89zLcefoHTp+tQqWJKZTBpPyHH6V3jPrrCLOGqlZv24RsyC8pPnIpkMyjZcn2Eb7QgarJlyyjvumEPb7p8G+Jioti3uUmV1OEMknILqpkAspCuWcrI6UKvCYEYBqolTs1GPPD4y/zwiUNMnF4Ab6FURkohxoadjKd5CEsFo4XxdikUGqmMdJUOb7GTo52WgFeciyFqQZSW0du2jLLvDbt481XnsW4goN6MO5mqIFOPYrSA4L96513aMYtMwh3SNIWz3hOGlkqlxMxCxPMvT/D4/mMcOHKa07MNSBTEZieds2FIYxBj2qky1177TM9SgqrHCBT1roMKXZKW0EnaSKUsbBwfZM/ODbxu71b27ljPaDWg2YzTWURjuqJE2lEulvAZPvzqnXerl/R4tUh6vDS/SEWyusAgJj3hGVihHIY4FWYXmrw2McfBY7McPj7LxHSN2VqLejMmihNSYKc9qUqW9vnbhyB7GikmnT4th4ZqpcS64Sqb1g+xc8s4u7aOs3XjMOsGQ/COVpTgnG+P5/fGluVGiIKcGxcBbwSrJoPBBqMC1qeJSkxW2Ci1RgtQBsuGS847i8t3rccj1Fue+XrMQj1iodZksRnTiBzzi03m5lskzhE7Rxy79PRoVnRZK4ShJbSWcjlg3WCZgWpApRQwMlhhdLjK0EDI2ECZajk9Vp8knjiOqS0mqGTdKJOx06LpEGbBjbomTQuP/w94q4hCmhybrAAAAABJRU5ErkJggg==" alt="İş K.K"></span></span>
-            <span class="nav-lbl">İş K.K</span>
+            <span class="nav-ico"><span class="bank-logo-badge" aria-hidden="true"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABCGlDQ1BJQ0MgUHJvZmlsZQAAeJxjYGA8wQAELAYMDLl5JUVB7k4KEZFRCuwPGBiBEAwSk4sLGHADoKpv1yBqL+viUYcLcKakFicD6Q9ArFIEtBxopAiQLZIOYWuA2EkQtg2IXV5SUAJkB4DYRSFBzkB2CpCtkY7ETkJiJxcUgdT3ANk2uTmlyQh3M/Ck5oUGA2kOIJZhKGYIYnBncAL5H6IkfxEDg8VXBgbmCQixpJkMDNtbGRgkbiHEVBYwMPC3MDBsO48QQ4RJQWJRIliIBYiZ0tIYGD4tZ2DgjWRgEL7AwMAVDQsIHG5TALvNnSEfCNMZchhSgSKeDHkMyQx6QJYRgwGDIYMZAKbWPz9HbOBQAAAIZklEQVR42u2bbYxU1RnHf88598777Owbq+haELBU3mp8qwWkRbEWX0JtfanaJtrWWoU2FrWm0Ri1TW1i0KIxKm2MGiKNFWtVSioCJVoSakEQBcQFpAVcWFmW2Z2dnXvvOacfZtFqTPvpznZlnmS+zczN/M7/ec7zf84Z+dwZdzixPk4cR1soDIqjPOoA6gDqAOoA6gDqAOoAhiLc0QxAAI2IQgTAgjicHCUARByCYqAcEUQRonycVShbRfOZBiACQSREYZkJY1toK+Qpl/rQonHicDVODVVr4VsnJIn43f2Xs/K5eaxcOpfzZ4yh1F9ClK55ZagpAKUVvX1lZp3zBb5+zhSiKKKlOcvNc2ejRQZTQD7DKeBAK6FSKQPg+z4A5SBAIVWJ1NiW68LxM+4Sp2tTfcTiEDa/fYBcWnNCewsdu/Zzy51LeW9viUzGw9VwKxAcUrOBiAhRFDC6vYnW5hzdXT20HttMqdSPqYQ0NDXxxtt7wVCz4YzC4NVM+yK4IM2IfJK7bpnFKZPGMhBGJDxNWAlZ+PgKNr61E0cKEYdzn6kaIGgnpAqWl17bzVXXPU0QhCQUKBGWLlvP7b/4K56XRTyLc4KrEYH4FOAUiAEsnvLpLYdEhweYOmUkM6eOBxzWORRQLAdIytLT04sRTSGh0Ik0gS0j6OEJQAabGqXTFA/18sWJzdz9s+8wqn0EezoPouSjwjvQF3HNFVMZPSLHK2u2cttPz+WBR1azYcsA2YxgY1RDjClgUdqn2NPHReeNYfkz8+nsPMy5lz7ItfOeIgwNSqqP9zyPjm17mPuDGax64SbOnzmZqFJBdEDc21NsAEQJ/eWIk8c1sGjhNSx75Q2u/skSusshTQ1tOLEIFoB0VrN63U5mfWshew8cxpoI4xTOJWN3jfEpQAlBeYCbb5iNrz1+u3gtDQ0NZDyfyFYGH11dXWOhsTXDzj1F7rz3WUR7iFNVlzgcdwERCCtw3DEZpp01Cucg4fk4FeGc/VRZR4GlpSnP8hU72PjWPnJZDcbF3hnGBEAIo5DW1gKFhhQiMOf8ifQX+1A6gYjBmE/6PldNm4ph3eu70MkUBjNc+wCHiCKKHKBwWK6+bCrXXzWVfZ1dOPHI55JgLda6I5/A2ICGfIbHFq9hy44uMukE1g5DANZC0ld07uvl/f2HcVYQLPf/6jIW3jOHvmKRJ5asRXkeSgliHMomsRiUFg4cCugvhyiR4aoA8Dyhu9jPM3/ciFKCteCM44ZrZ/Li769n5d92cMGVv2Htuh34aVBSAZfAAb4nKFUbUxSbGRKEUFn8SsiSRdfw5TNPIgoDnCh8r9p/rVqzhUVPvsbWXQfYfSBgRD5JZCOsHbTG2Fj7AIWJzw4LDo0icIrlyzdw0thj+Py4kWilCKIAccKYE9u4dM5pjGzNsW9fNx27ulC+xvcVzg7OkGIUguDiBFBdP+X5VIzw3Evr6ekpccqEdvK5NFYczjocERPGt3PlJacxsi3Dxk17OHioTCqbAGsgxjoQK4AjXyjO4CmN9pO8um47f1q2iXRCMXliO0oEJZrIWLSGU6eMZs7sybzz7r/Ysv0gmaz+SAkxAYjVDsvgyzkDztDS0sTeD8rc99AawsCglAIcvqcwGIIw4viRTTy96IdcOHMc3T0hyqu+x8VWB2IfhQjuSMsbGVIJTb6Q/RimUrkfXyVI+B5BFOBrzcP3XcGE9mYqJYuIh8SEIHYAnxSvdQ5rqt2NcxYRYcmz/+C7cx+nu6eXhOcTVkIKuSw3//irBAN9oNRHk6XhBEBwRKjBIy/3qZMyAKMUi599k29c9TA7dx/ETwrWGs49ZxLt7Y0MBCHqP8zTMAFQFb6vIsRUj8L+W8/Q3JZh63v93Hjrk5QqDkFozCUZc0IbYSVEYmqM4gMgQmgct837Gk1ZTWSrikCqZwOfTJMosrQ251i74QAvr96MDMo+5Slw5sM6MmwAKDQDAwHTzxjNV6aNo7dYwvN8BiqGYm8/1lV/tDGWIHAUi6Wq+9OKHR1dAFRCw77uXrSfRJwdbkVQcMoyEEbMv3EW+bRQrlhGHZvj1nnTyGUS+AkPrRWXXzyFS2dPxkYRuJB0OolzsGnLHrbt6iST8DExzQXjmwpLhBJNfylk1OQR3HP7Rdww/xlOmzIZpxULHl2BwgMXkEpqzjp1DK9vep9cJsWsGeMRgQcfWUVY8ckkFSYmW+zFqYDqZKy6ct+7YjrHjWhk7s//wAvPr0flEyQSGZRymAgq5YhCXvPYr7/N+JNG8sCjr/DnVR00NqUxNgQnsUyHYgTgoWxEQ2OSd3d2suHNfzLtzPFsWHEbL/5lE8te3szWXfsJyopsg+L0iaO46bqZnDimlTvuXcqjT60n35TEWFPdLyWebI3xbFBhbcQlsyexcvU29nSWKOQ8zjz9RC6/5HS+NOl4MoUk5XJAEBiMc6x+dRtPLP472987SL4pj9gg1m5dYWKcBzjBKE25r0gqkyXpaawx9PaVCYJ+lj35I86efjIAdy94ngUPvY72Q5LZFOm0j43s4OmSjRWAinEPQFxAIZ/HF0sUWZTSKKX45gVncPb0kykHA1jruPi8U8nmDa2tBVJJhQtttYJI/EPR2GqAHbwIFdnBqY4YLA7Rwt7OQwCkEz4gvL+/m8AIxlqcVYP101GLSwux9gEfNzCCtY5MOsmmdzr5/vyn6OoqUQkjfrlwGdpPIM4NjlFqd0vEo8ZhrSWXy/LE0+u4cOZEOnZ/wOYthzi2rZEoMtW0r+EtGRmqv8yICGNHtdCxswtEIxJfvz8kRfB/ekXneHt7Jyj58O7QUMSQXpZOp3yGOoYUwJFjsaMWwP9D1AHUAdQB1AHUAdQB1AEcvfFvcJ+RjEkkceAAAAAASUVORK5CYII=" alt="İş Bankası"></span></span>
+            <span class="nav-lbl">İş Bankası</span>
           </button>
           <button type="button" class="nav-btn" data-tab="card2" onclick="switchTab('card2')">
-            <span class="nav-ico"><span class="bank-logo-badge" aria-hidden="true"><img src="data:image/png;base64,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" alt="Ak K.K"></span></span>
-            <span class="nav-lbl">Ak K.K</span>
+            <span class="nav-ico"><span class="bank-logo-badge" aria-hidden="true"><img src="data:image/png;base64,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" alt="Akbank"></span></span>
+            <span class="nav-lbl">Akbank</span>
           </button>
           <button type="button" class="nav-btn" data-tab="income" onclick="switchTab('income')">
             <span class="nav-ico">💰</span>
@@ -3387,7 +2887,7 @@ window.print = function() { AndroidAPI.printPage(); };
           <div class="stat-card stat-card-cc-combined">
             <div class="cc-combo-row" onclick="switchTab('card')" title="İş K.K detaylarına git">
               <div class="cc-combo-left">
-                <span class="bank-logo-badge sm" aria-hidden="true"><img src="data:image/png;base64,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" alt="İş K.K"></span>
+                <span class="bank-logo-badge sm" aria-hidden="true"><img src="data:image/png;base64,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" alt="İş K.K"></span>
                 <div class="cc-combo-texts">
                   <div class="cc-combo-title-line">
                     <span class="cc-combo-title">İş K.K</span>
@@ -3687,9 +3187,18 @@ window.print = function() { AndroidAPI.printPage(); };
             </div>
             <div class="form-group form-group-compact">
               <label>Taksit Türü</label>
-              <select id="redInstType">
+              <select id="redInstType" onchange="togglePersonCardSelect('red')">
                 <option value="Kredi Kartı Taksiti">Kredi Kartı Taksiti</option>
                 <option value="Kredi Taksiti">Kredi Taksiti</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row" id="redInstCardTargetRow">
+            <div class="form-group">
+              <label>Kredi Kartı Seçimi</label>
+              <select id="redInstCardTarget">
+                <option value="card">İş Bankası (İş K.K)</option>
+                <option value="card2">Akbank (Ak K.K)</option>
               </select>
             </div>
           </div>
@@ -3741,9 +3250,18 @@ window.print = function() { AndroidAPI.printPage(); };
             </div>
             <div class="form-group form-group-compact">
               <label>Taksit Türü</label>
-              <select id="blueInstType">
+              <select id="blueInstType" onchange="togglePersonCardSelect('blue')">
                 <option value="Kredi Kartı Taksiti">Kredi Kartı Taksiti</option>
                 <option value="Kredi Taksiti">Kredi Taksiti</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row" id="blueInstCardTargetRow">
+            <div class="form-group">
+              <label>Kredi Kartı Seçimi</label>
+              <select id="blueInstCardTarget">
+                <option value="card">İş Bankası (İş K.K)</option>
+                <option value="card2">Akbank (Ak K.K)</option>
               </select>
             </div>
           </div>
@@ -3770,7 +3288,7 @@ window.print = function() { AndroidAPI.printPage(); };
       </section>
     </main>
 
-    <div class="ad-spacer"></div>
+    <div class="ad-spacer" aria-hidden="true"></div>
   </div>
 
   <!-- Tema Stüdyosu Modalı (Sol üst CEBİM ikonuna tıklayınca açılır) -->
@@ -3805,9 +3323,18 @@ window.print = function() { AndroidAPI.printPage(); };
         <div class="form-row" id="editInstDebtTypeRow" style="display:none;">
           <div class="form-group">
             <label>Taksit Türü</label>
-            <select id="editInstDebtTypeSelect" onkeydown="handleEditInstKeydown(event, 'debtType')">
+            <select id="editInstDebtTypeSelect" onchange="toggleEditInstCardTargetRow()" onkeydown="handleEditInstKeydown(event, 'debtType')">
               <option value="Kredi Kartı Taksiti">Kredi Kartı Taksiti</option>
               <option value="Kredi Taksiti">Kredi Taksiti</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row" id="editInstCardTargetRow" style="display:none;">
+          <div class="form-group">
+            <label>Kredi Kartı Seçimi</label>
+            <select id="editInstCardTargetSelect" onkeydown="handleEditInstKeydown(event, 'cardTarget')">
+              <option value="card">İş Bankası (İş K.K)</option>
+              <option value="card2">Akbank (Ak K.K)</option>
             </select>
           </div>
         </div>
@@ -7538,17 +7065,47 @@ window.print = function() { AndroidAPI.printPage(); };
       renderAll();
     }
 
-    function createPersonInstallmentRecord(person, title, debtType, amount, months, startYear, startMonth, baseId = Date.now()) {
+    function getCardDisplayName(cardKey = 'card') {
+      return cardKey === 'card2' ? 'Akbank' : 'İş Bankası';
+    }
+
+    function togglePersonCardSelect(person) {
+      const prefix = person === 'red' ? 'red' : 'blue';
+      const typeEl = document.getElementById(`${prefix}InstType`);
+      const rowEl = document.getElementById(`${prefix}InstCardTargetRow`);
+      if (!typeEl || !rowEl) return;
+      rowEl.style.display = typeEl.value === 'Kredi Kartı Taksiti' ? 'flex' : 'none';
+    }
+
+    function toggleEditInstCardTargetRow() {
+      const debtRow = document.getElementById('editInstDebtTypeRow');
+      const typeEl = document.getElementById('editInstDebtTypeSelect');
+      const cardRow = document.getElementById('editInstCardTargetRow');
+      if (!typeEl || !cardRow) return;
+      const showDebt = debtRow && debtRow.style.display !== 'none';
+      cardRow.style.display = (showDebt && typeEl.value === 'Kredi Kartı Taksiti') ? 'flex' : 'none';
+    }
+
+    function getPersonInstallmentTargetCard(inst) {
+      if (!inst || inst.debtType === 'Kredi Taksiti') return '';
+      if (inst.targetCard === 'card2' || inst.targetCard === 'card') return inst.targetCard;
+      if (state.card2Installments.some(c => c.sourceInstallmentId === inst.id)) return 'card2';
+      return 'card';
+    }
+
+    function createPersonInstallmentRecord(person, title, debtType, amount, months, startYear, startMonth, baseId = Date.now(), targetCard = 'card') {
       const personLabel = getPersonName(person);
       const cleanTitle = title.trim();
       const prefixedTitle = cleanTitle.toLowerCase().startsWith(personLabel.toLowerCase())
         ? cleanTitle
         : `${personLabel} ${cleanTitle}`;
+      const resolvedCard = debtType === 'Kredi Taksiti' ? '' : (targetCard === 'card2' ? 'card2' : 'card');
 
       const personEntry = {
         id: baseId,
         title: cleanTitle,
         debtType,
+        targetCard: resolvedCard,
         amount,
         totalMonths: months,
         startYear,
@@ -7573,7 +7130,7 @@ window.print = function() { AndroidAPI.printPage(); };
           startMonth
         });
       } else {
-        state.cardInstallments.push({
+        getCardInstStore(resolvedCard).push({
           id: baseId + 1,
           sourceInstallmentId: baseId,
           personTag: person,
@@ -7591,6 +7148,8 @@ window.print = function() { AndroidAPI.printPage(); };
       const prefix = person === 'red' ? 'red' : 'blue';
       const title = document.getElementById(`${prefix}InstTitle`).value.trim();
       const debtType = document.getElementById(`${prefix}InstType`).value;
+      const cardTargetEl = document.getElementById(`${prefix}InstCardTarget`);
+      const targetCard = debtType === 'Kredi Taksiti' ? '' : (cardTargetEl ? cardTargetEl.value : 'card');
       const amount = parseFloat(document.getElementById(`${prefix}InstAmount`).value);
       const months = parseInt(document.getElementById(`${prefix}InstMonths`).value, 10);
 
@@ -7608,7 +7167,8 @@ window.print = function() { AndroidAPI.printPage(); };
           months,
           currentYear,
           currentMonthIdx,
-          Date.now()
+          Date.now(),
+          targetCard
         );
 
         document.getElementById(`${prefix}InstTitle`).value = '';
@@ -7938,12 +7498,17 @@ window.print = function() { AndroidAPI.printPage(); };
 
       const debtRow = document.getElementById('editInstDebtTypeRow');
       const debtSelect = document.getElementById('editInstDebtTypeSelect');
+      const cardTargetSelect = document.getElementById('editInstCardTargetSelect');
       if (showDebtType) {
         debtRow.style.display = 'flex';
         debtSelect.value = item.debtType || 'Kredi Kartı Taksiti';
+        if (cardTargetSelect) {
+          cardTargetSelect.value = getPersonInstallmentTargetCard(item) || 'card';
+        }
       } else {
         debtRow.style.display = 'none';
       }
+      toggleEditInstCardTargetRow();
 
       document.getElementById('editInstallmentModal').classList.add('open');
 
@@ -7982,6 +7547,20 @@ window.print = function() { AndroidAPI.printPage(); };
           amtEl.select();
         }
       } else if (fieldName === 'debtType') {
+        const cardRow = document.getElementById('editInstCardTargetRow');
+        if (cardRow && cardRow.style.display !== 'none') {
+          const cardSel = document.getElementById('editInstCardTargetSelect');
+          if (cardSel) {
+            cardSel.focus();
+            return;
+          }
+        }
+        const amtEl = document.getElementById('editInstAmountInput');
+        if (amtEl) {
+          amtEl.focus();
+          amtEl.select();
+        }
+      } else if (fieldName === 'cardTarget') {
         const amtEl = document.getElementById('editInstAmountInput');
         if (amtEl) {
           amtEl.focus();
@@ -8068,9 +7647,12 @@ window.print = function() { AndroidAPI.printPage(); };
           const item = list.find(i => i.id === id);
           if (!item) return false;
           const newDebtType = document.getElementById('editInstDebtTypeSelect').value;
+          const cardSel = document.getElementById('editInstCardTargetSelect');
+          const newTargetCard = newDebtType === 'Kredi Taksiti' ? '' : (cardSel && cardSel.value === 'card2' ? 'card2' : 'card');
 
           item.title = newTitle;
           item.debtType = newDebtType;
+          item.targetCard = newTargetCard;
           item.amount = newAmount;
           item.totalMonths = newMonths;
 
@@ -8095,7 +7677,7 @@ window.print = function() { AndroidAPI.printPage(); };
               startMonth: item.startMonth
             });
           } else {
-            state.cardInstallments.push({
+            getCardInstStore(newTargetCard).push({
               id: id + 1,
               sourceInstallmentId: id,
               personTag: category,
@@ -8306,7 +7888,14 @@ window.print = function() { AndroidAPI.printPage(); };
         targetLabel = 'Diğer Ödemeler';
       }
 
-      if (norm.includes('kredi taksit') || norm.includes('kredi ')) {
+      let targetCard = 'card';
+      if (norm.includes('akbank') || norm.includes('ak k.k') || norm.includes('ak kk') || norm.includes('ak kart')) {
+        targetCard = 'card2';
+      } else if (norm.includes('isbank') || norm.includes('is bank') || norm.includes('is k.k') || norm.includes('is kk') || norm.includes('is kart')) {
+        targetCard = 'card';
+      }
+
+      if (norm.includes('kredi taksit') || (norm.includes('kredi') && !norm.includes('kredi kart'))) {
         debtType = 'Kredi Taksiti';
       } else if (norm.includes('kart')) {
         debtType = 'Kredi Kartı Taksiti';
@@ -8324,7 +7913,7 @@ window.print = function() { AndroidAPI.printPage(); };
       let desc = raw
         .replace(/(\d+)\s*(taksit|ay|aylık|aylik)/gi, ' ')
         .replace(/(\d+(?:[.,]\d+)?)\s*(tl|lira|₺)?/gi, ' ')
-        .replace(/\b(abim|babam|kırmızı|kirmizi|mavi|iş k\.k|is k\.k|iş kk|is kk|ak k\.k|ak kk|kredi kartı taksiti|kredi karti taksiti|kredi taksiti|kredi|kart|gelir|fatura|diğer|diger|ekle|yeni)\b/gi, ' ')
+        .replace(/\b(abim|babam|kırmızı|kirmizi|mavi|iş bankası|is bankasi|işbank|isbank|akbank|iş k\.k|is k\.k|iş kk|is kk|ak k\.k|ak kk|kredi kartı taksiti|kredi karti taksiti|kredi taksiti|kredi|kart|gelir|fatura|diğer|diger|ekle|yeni)\b/gi, ' ')
         .replace(/\s+/g, ' ')
         .trim();
 
@@ -8336,19 +7925,20 @@ window.print = function() { AndroidAPI.printPage(); };
         targetTab,
         targetLabel,
         debtType,
+        targetCard: debtType === 'Kredi Taksiti' ? '' : targetCard,
         months: finalMonths,
         amount,
         desc
       };
 
       const reflectionNote = (targetTab === 'red' || targetTab === 'blue')
-        ? (debtType === 'Kredi Taksiti' ? ' (+ Diğer Ödemeler & Gelir)' : ' (+ Kredi Kartı & Gelir)')
+        ? (debtType === 'Kredi Taksiti' ? ' (+ Diğer Ödemeler & Gelir)' : ` (+ ${getCardDisplayName(targetCard)} K.K & Gelir)`)
         : '';
 
       statusEl.textContent = 'Yeni kayıt hazır:';
       previewEl.innerHTML = `
         <div class="ai-preview-row"><span>Hedef Sekme:</span><strong>${escapeHtml(targetLabel + reflectionNote)}</strong></div>
-        ${(targetTab === 'red' || targetTab === 'blue') ? `<div class="ai-preview-row"><span>Taksit Türü:</span><strong>${escapeHtml(debtType)}</strong></div>` : ''}
+        ${(targetTab === 'red' || targetTab === 'blue') ? `<div class="ai-preview-row"><span>Taksit Türü:</span><strong>${escapeHtml(debtType === 'Kredi Taksiti' ? debtType : `${debtType} (${getCardDisplayName(targetCard)})`)}</strong></div>` : ''}
         <div class="ai-preview-row"><span>Açıklama:</span><strong>${escapeHtml(desc)}</strong></div>
         <div class="ai-preview-row"><span>Aylık Tutar:</span><strong>${formatMoney(amount)}</strong></div>
         <div class="ai-preview-row"><span>Süre:</span><strong>${finalMonths} Ay (${MONTHS_TR[currentMonthIdx]} başlangıç)</strong></div>
@@ -8376,6 +7966,11 @@ window.print = function() { AndroidAPI.printPage(); };
             if (linkedCard) {
               linkedCard.amount = newAmount;
               if (newMonths) linkedCard.totalMonths = newMonths;
+            }
+            const linkedCard2 = state.card2Installments.find(c => c.sourceInstallmentId === targetId);
+            if (linkedCard2) {
+              linkedCard2.amount = newAmount;
+              if (newMonths) linkedCard2.totalMonths = newMonths;
             }
             const linkedOther = state.otherPayments.find(o => o.sourceInstallmentId === targetId);
             if (linkedOther) {
@@ -8439,7 +8034,7 @@ window.print = function() { AndroidAPI.printPage(); };
         return;
       }
 
-      const { targetTab, debtType, months, amount, desc, targetLabel } = pendingAiAction;
+      const { targetTab, debtType, targetCard, months, amount, desc, targetLabel } = pendingAiAction;
       const nowId = Date.now();
 
       runMutatingAction(() => {
@@ -8452,7 +8047,8 @@ window.print = function() { AndroidAPI.printPage(); };
             months,
             currentYear,
             currentMonthIdx,
-            nowId
+            nowId,
+            targetCard || 'card'
           );
         } else if (targetTab === 'card' || targetTab === 'card2') {
           getCardInstStore(targetTab).push({
@@ -8828,8 +8424,13 @@ window.print = function() { AndroidAPI.printPage(); };
         return;
       }
 
+      togglePersonCardSelect(person);
+
       container.innerHTML = list.map(inst => {
         const isLastInst = inst.prog && inst.prog.total > 0 && inst.prog.current === inst.prog.total;
+        const typeLabel = inst.debtType === 'Kredi Taksiti'
+          ? 'Kredi Taksiti (Diğer)'
+          : `Kredi Kartı Taksiti (${getCardDisplayName(getPersonInstallmentTargetCard(inst))})`;
         return `
         <div class="list-item installment-row long-press-target ${itemClass} ${isPaid ? 'paid' : ''} ${isLastInst ? 'last-installment-row' : ''}"
              onmousedown="handleLongPressStart(event, '${person}', ${inst.id})"
@@ -8850,7 +8451,7 @@ window.print = function() { AndroidAPI.printPage(); };
             </div>
           </div>
           <div class="item-footer-line">
-            <div class="item-meta">${escapeHtml(inst.debtType || 'Kredi Kartı Taksiti')} • Başlangıç: ${MONTHS_TR[inst.startMonth]} ${inst.startYear}</div>
+            <div class="item-meta">${escapeHtml(typeLabel)} • Başlangıç: ${MONTHS_TR[inst.startMonth]} ${inst.startYear}</div>
             <div class="item-right">
               <span class="item-amount" style="color:${amountColor};">${formatMoney(inst.amount)}</span>
               <button type="button" class="btn-icon del" onclick="deletePersonInstallment('${person}', ${inst.id})">✕</button>
