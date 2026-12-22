@@ -6253,8 +6253,11 @@
     let pendingAiAction = null;
 
     let googleAccessToken = null;
+    let googleTokenExpiresAt = 0;
     let googleUserEmail = '';
     let tokenClient = null;
+    let tokenRefreshPromise = null;
+    let pendingTokenRefreshResolve = null;
     let deferredInstallPrompt = null;
     let hasUnsavedDriveChanges = false;
     let isBackingUpNow = false;
@@ -7043,7 +7046,7 @@
         toastAutoHideTimer = null;
       }
 
-      if (!persistent && !isSameAsLast) {
+      if (!persistent) {
         toastAutoHideTimer = setTimeout(() => {
           banner.classList.remove('visible');
           lastToastSignature = '';
@@ -7055,6 +7058,12 @@
       if (tone === 'green') {
         clearErrorToastDelay();
         clearGreenToastDelay();
+        const banner = document.getElementById('topToastBanner');
+        const wasRedVisible = Boolean(banner && banner.classList.contains('visible') && banner.classList.contains('tone-red'));
+        if (wasRedVisible) {
+          presentToastBannerNow('green', titleText, subText, showSyncBtn, autoHideMs, persistent);
+          return;
+        }
         greenToastDelayTimer = setTimeout(() => {
           greenToastDelayTimer = null;
           presentToastBannerNow('green', titleText, subText, showSyncBtn, autoHideMs, persistent);
@@ -7337,7 +7346,7 @@
       activeFieldEditSnapshot = null;
       hideTopToast();
       syncBundledBackupCode();
-      googleAccessToken = null;
+      clearGoogleToken();
       localStorage.removeItem(DAILY_AUTH_KEY);
       closeDataModal();
       setUnlocked(false);
@@ -7391,6 +7400,70 @@
       }, 25000);
     }
 
+    function isGoogleTokenValid() {
+      return Boolean(googleAccessToken) && (!googleTokenExpiresAt || Date.now() < googleTokenExpiresAt);
+    }
+
+    function clearGoogleToken() {
+      googleAccessToken = null;
+      googleTokenExpiresAt = 0;
+    }
+
+    function resolvePendingTokenRefresh(ok) {
+      if (typeof pendingTokenRefreshResolve === 'function') {
+        const resolver = pendingTokenRefreshResolve;
+        pendingTokenRefreshResolve = null;
+        resolver(Boolean(ok));
+      }
+    }
+
+    function requestGoogleTokenInternal(promptMode = '') {
+      return new Promise((resolve) => {
+        if (!tokenClient) {
+          resolve(false);
+          return;
+        }
+        let settled = false;
+        const finish = (ok) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timeoutId);
+          if (pendingTokenRefreshResolve === finish) {
+            pendingTokenRefreshResolve = null;
+          }
+          resolve(Boolean(ok));
+        };
+        const timeoutId = setTimeout(() => finish(false), promptMode === '' ? 12000 : 60000);
+        pendingTokenRefreshResolve = finish;
+        try {
+          tokenClient.requestAccessToken({ prompt: promptMode });
+        } catch (e) {
+          console.error('Token yenileme isteği başlatılamadı:', e);
+          finish(false);
+        }
+      });
+    }
+
+    async function ensureFreshGoogleToken(interactive = false) {
+      if (isGoogleTokenValid()) return true;
+      if (window.location.protocol === 'file:') return false;
+      if (!tokenClient) initGoogleClient(false);
+      if (!tokenClient) return false;
+      if (tokenRefreshPromise) return tokenRefreshPromise;
+
+      tokenRefreshPromise = (async () => {
+        const silentOk = await requestGoogleTokenInternal('');
+        if (silentOk && isGoogleTokenValid()) return true;
+        if (!interactive) return false;
+        const interactiveOk = await requestGoogleTokenInternal('select_account');
+        return interactiveOk && isGoogleTokenValid();
+      })().finally(() => {
+        tokenRefreshPromise = null;
+      });
+
+      return tokenRefreshPromise;
+    }
+
     function initGoogleClient(interactive = false) {
       if (!window.google || !google.accounts || !google.accounts.oauth2) {
         if (interactive) showAuthError('Google giriş servisi yükleniyor, birkaç saniye sonra tekrar basın.');
@@ -7401,17 +7474,25 @@
           client_id: GOOGLE_CLIENT_ID,
           scope: DRIVE_SCOPE,
           error_callback: () => {
+            if (pendingTokenRefreshResolve) {
+              resolvePendingTokenRefresh(false);
+              return;
+            }
             if (interactive) showAuthError('Google Drive oturum penceresi açılamadı veya kapatıldı.');
           },
           callback: async (tokenResponse) => {
+            const isRefreshCall = Boolean(pendingTokenRefreshResolve);
             if (tokenResponse && tokenResponse.access_token) {
               googleAccessToken = tokenResponse.access_token;
+              const expiresInSec = Math.max(60, Number(tokenResponse.expires_in) || 3600);
+              googleTokenExpiresAt = Date.now() + expiresInSec * 1000 - 60000;
               await fetchGoogleUserProfile();
 
               if (ALLOWED_EMAIL && googleUserEmail && googleUserEmail.toLowerCase() !== ALLOWED_EMAIL.toLowerCase()) {
-                googleAccessToken = null;
+                clearGoogleToken();
                 setUnlocked(false);
                 showAuthError('Bu hesap yetkili değil. Sadece yetkili hesap ile giriş yapılabilir.');
+                resolvePendingTokenRefresh(false);
                 return;
               }
 
@@ -7420,14 +7501,25 @@
               saveTodayAuthorization(verifiedEmail);
               hideAuthError();
               syncFailedState = false;
+              clearErrorToastDelay();
+              startDrivePolling();
+
+              if (isRefreshCall) {
+                resolvePendingTokenRefresh(true);
+                return;
+              }
+
               setUnlocked(true);
               showTopToast('green', '🟢 Google Drive oturumu açıldı', `${DISPLAY_OWNER_NAME} • Senkronize ediliyor...`, false, 3000, false);
-              startDrivePolling();
               await pullFromGoogleDrive(false);
               if (hasUnsavedDriveChanges) syncDriveNow(false);
               updateGoogleUi();
-            } else if (interactive) {
-              showAuthError('Google Drive oturumu tamamlanamadı.');
+            } else {
+              if (isRefreshCall) {
+                resolvePendingTokenRefresh(false);
+              } else if (interactive) {
+                showAuthError('Google Drive oturumu tamamlanamadı.');
+              }
             }
           }
         });
@@ -7461,19 +7553,32 @@
       }
     }
 
+    function createDriveHttpError(message, status) {
+      const err = new Error(message);
+      err.status = status;
+      return err;
+    }
+
     async function findDriveBackupFile() {
       const q = encodeURIComponent(`name='${DRIVE_FILE_NAME}' and trashed=false`);
       const res = await fetch(
         `https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${q}&fields=files(id,name,modifiedTime)`,
         { headers: { Authorization: `Bearer ${googleAccessToken}` } }
       );
-      if (!res.ok) throw new Error('Drive dosya araması başarısız');
+      if (res.status === 401) {
+        throw createDriveHttpError('Google oturum süresi doldu', 401);
+      }
+      if (!res.ok) throw createDriveHttpError('Drive dosya araması başarısız', res.status);
       const data = await res.json();
       return (data.files && data.files.length > 0) ? data.files[0] : null;
     }
 
     async function checkForNewerDriveBackup() {
-      if (!googleAccessToken || hasUnsavedDriveChanges || isAutoPullingDrive) return;
+      if (!googleAccessToken || hasUnsavedDriveChanges || isAutoPullingDrive || isBackingUpNow) return;
+      if (!isGoogleTokenValid()) {
+        const refreshed = await ensureFreshGoogleToken(false);
+        if (!refreshed) return;
+      }
       try {
         const file = await findDriveBackupFile();
         if (!file || !file.modifiedTime) {
@@ -7495,15 +7600,22 @@
           updateNewDriveBackupBar();
         }
       } catch (e) {
+        if (e && e.status === 401) {
+          clearGoogleToken();
+          await ensureFreshGoogleToken(false);
+          return;
+        }
         console.error('Drive yeni yedek kontrolü başarısız:', e);
       }
     }
 
-    async function pullFromGoogleDrive(showAlert = false) {
-      if (!googleAccessToken) {
-        setCloudStatus('Yedekleme / indirme yapılamadı — Drive oturumu kapalı', true, false, true);
-        if (showAlert) connectGoogleDrive();
-        return;
+    async function pullFromGoogleDrive(showAlert = false, _isRetry = false) {
+      if (!isGoogleTokenValid()) {
+        const refreshed = await ensureFreshGoogleToken(showAlert);
+        if (!refreshed) {
+          setCloudStatus('Yedekleme / indirme yapılamadı — Oturum süresi doldu, tekrar giriş yapın', true, false, true);
+          return;
+        }
       }
       isAutoPullingDrive = true;
       isBackingUpNow = true;
@@ -7522,7 +7634,10 @@
           `https://www.googleapis.com/drive/v3/files/${file.id}?alt=media`,
           { headers: { Authorization: `Bearer ${googleAccessToken}` } }
         );
-        if (!dl.ok) throw new Error('Drive verisi indirilemedi');
+        if (dl.status === 401) {
+          throw createDriveHttpError('Google oturum süresi doldu', 401);
+        }
+        if (!dl.ok) throw createDriveHttpError('Drive verisi indirilemedi', dl.status);
         const cloudState = await dl.json();
         if (cloudState && typeof cloudState === 'object') {
           const preservedMode = state.colorMode;
@@ -7556,11 +7671,23 @@
           if (showAlert) alert('Google Drive\'daki son sürüm bu ekrana yüklendi!');
         }
       } catch (err) {
+        if (err && err.status === 401 && !_isRetry) {
+          clearGoogleToken();
+          isAutoPullingDrive = false;
+          isBackingUpNow = false;
+          const refreshed = await ensureFreshGoogleToken(showAlert);
+          if (refreshed) {
+            return await pullFromGoogleDrive(showAlert, true);
+          }
+        }
         console.error(err);
         isAutoPullingDrive = false;
         isBackingUpNow = false;
         updateNewDriveBackupBar();
-        setCloudStatus('Yedekleme yapılamadı — Drive yükleme hatası', true, false, true);
+        const errMsg = (err && err.status === 401)
+          ? 'Oturum süresi doldu — Eşitle\'ye basıp yeniden bağlanın'
+          : 'Yedekleme yapılamadı — Drive yükleme hatası';
+        setCloudStatus(errMsg, true, false, true);
         if (showAlert) alert('Drive yükleme hatası: ' + err.message);
       } finally {
         isAutoPullingDrive = false;
@@ -7569,24 +7696,27 @@
       }
     }
 
-    async function syncDriveNow(showAlert = false) {
-      if (!googleAccessToken) {
-        setCloudStatus('Yedekleme yapılamadı — Google oturumu açık değil', true, false, true);
-        if (showAlert) connectGoogleDrive();
-        return false;
+    async function syncDriveNow(showAlert = false, _isRetry = false) {
+      if (!isGoogleTokenValid()) {
+        const refreshed = await ensureFreshGoogleToken(showAlert);
+        if (!refreshed) {
+          setCloudStatus('Yedekleme yapılamadı — Oturum süresi doldu, Eşitle\'ye basın', true, false, true);
+          return false;
+        }
       }
       isBackingUpNow = true;
       updateGoogleUi();
       try {
         syncSelectedMonthToState();
         const nowIso = new Date().toISOString();
-        state.lastDriveBackupAt = nowIso;
-        if (!state.lastLocalSaveAt) state.lastLocalSaveAt = nowIso;
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        syncBundledBackupCode();
+        const payloadObj = {
+          ...state,
+          lastDriveBackupAt: nowIso,
+          lastLocalSaveAt: state.lastLocalSaveAt || nowIso
+        };
 
         const existing = await findDriveBackupFile();
-        const jsonPayload = JSON.stringify(state, null, 2);
+        const jsonPayload = JSON.stringify(payloadObj, null, 2);
 
         if (existing) {
           const res = await fetch(
@@ -7600,7 +7730,8 @@
               body: jsonPayload
             }
           );
-          if (!res.ok) throw new Error('Drive güncelleme hatası');
+          if (res.status === 401) throw createDriveHttpError('Google oturum süresi doldu', 401);
+          if (!res.ok) throw createDriveHttpError('Drive güncelleme hatası', res.status);
         } else {
           const metadata = { name: DRIVE_FILE_NAME, parents: ['appDataFolder'] };
           const boundary = '-------cebim_boundary_' + Date.now();
@@ -7619,8 +7750,14 @@
               body: multipartBody
             }
           );
-          if (!res.ok) throw new Error('Drive kayıt hatası');
+          if (res.status === 401) throw createDriveHttpError('Google oturum süresi doldu', 401);
+          if (!res.ok) throw createDriveHttpError('Drive kayıt hatası', res.status);
         }
+
+        state.lastDriveBackupAt = nowIso;
+        if (!state.lastLocalSaveAt) state.lastLocalSaveAt = nowIso;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        syncBundledBackupCode();
 
         hasUnsavedDriveChanges = false;
         hasNewerDriveBackup = false;
@@ -7634,9 +7771,20 @@
         if (showAlert) alert('Veriler Google Drive\'a kaydedildi!');
         return true;
       } catch (err) {
+        if (err && err.status === 401 && !_isRetry) {
+          clearGoogleToken();
+          isBackingUpNow = false;
+          const refreshed = await ensureFreshGoogleToken(showAlert);
+          if (refreshed) {
+            return await syncDriveNow(showAlert, true);
+          }
+        }
         console.error(err);
         isBackingUpNow = false;
-        setCloudStatus('Yedekleme yapılamadı — Drive kayıt hatası', true, false, true);
+        const errMsg = (err && err.status === 401)
+          ? 'Oturum süresi doldu — Eşitle\'ye basıp yeniden bağlanın'
+          : 'Yedekleme yapılamadı — Drive kayıt hatası';
+        setCloudStatus(errMsg, true, false, true);
         if (showAlert) alert('Drive kayıt hatası: ' + err.message);
         return false;
       } finally {
