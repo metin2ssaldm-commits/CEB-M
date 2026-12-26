@@ -4146,7 +4146,7 @@
                 <span class="mini-face-badge" id="homeFaceRed"></span>
                 <span id="homeRedTitle">Abim Taksit</span>
               </div>
-              <button type="button" class="paid-tick-btn" id="homeTickRed" onclick="event.stopPropagation(); togglePersonMonthPaid('red')" title="Ödendi / Teslim Alındı olarak işaretle">✓</button>
+              <button type="button" class="paid-tick-btn" id="homeTickRed" onclick="event.stopPropagation(); togglePersonMonthPaid('red')" title="Tamamını öde (borçtan düş ve hesaba ekle) / Geri al">✓</button>
             </div>
             <div class="stat-value" style="color:#dc2626;" id="sumRed">0,00 ₺</div>
             <div class="stat-sub" id="sumRedCount">Bu ay 0 taksit</div>
@@ -4158,7 +4158,7 @@
                 <span class="mini-face-badge" id="homeFaceBlue"></span>
                 <span id="homeBlueTitle">Babam Taksit</span>
               </div>
-              <button type="button" class="paid-tick-btn" id="homeTickBlue" onclick="event.stopPropagation(); togglePersonMonthPaid('blue')" title="Ödendi / Teslim Alındı olarak işaretle">✓</button>
+              <button type="button" class="paid-tick-btn" id="homeTickBlue" onclick="event.stopPropagation(); togglePersonMonthPaid('blue')" title="Tamamını öde (borçtan düş ve hesaba ekle) / Geri al">✓</button>
             </div>
             <div class="stat-value" style="color:#2563eb;" id="sumBlue">0,00 ₺</div>
             <div class="stat-sub" id="sumBlueCount">Bu ay 0 taksit</div>
@@ -8631,7 +8631,62 @@
         if (!state.personMonthlyPaid[key]) {
           state.personMonthlyPaid[key] = { red: false, blue: false };
         }
-        state.personMonthlyPaid[key][person] = !state.personMonthlyPaid[key][person];
+        const wasPaid = Boolean(state.personMonthlyPaid[key][person]);
+
+        if (!state.personPartialPayments || typeof state.personPartialPayments !== 'object') {
+          state.personPartialPayments = {};
+        }
+        if (!state.personPartialPayments[key] || typeof state.personPartialPayments[key] !== 'object') {
+          state.personPartialPayments[key] = { red: [], blue: [] };
+        }
+        if (!Array.isArray(state.personPartialPayments[key][person])) {
+          state.personPartialPayments[key][person] = [];
+        }
+        if (!state.accountBalance || typeof state.accountBalance !== 'object') {
+          state.accountBalance = {};
+        }
+
+        if (!wasPaid) {
+          const snap = getBudgetSnapshot();
+          const remainingDebt = Number((person === 'red' ? snap.redTotal : snap.blueTotal).toFixed(2));
+          if (remainingDebt > 0.005) {
+            state.personPartialPayments[key][person].push({
+              id: Date.now() + Math.floor(Math.random() * 1000),
+              amount: remainingDebt,
+              desc: 'Tam Ödeme (Özet)',
+              date: new Date().toISOString(),
+              addedToAccountBalance: true,
+              fromHomeTick: true
+            });
+            const prevAcc = parseFloat(state.accountBalance[key]);
+            const safePrevAcc = isNaN(prevAcc) ? 0 : prevAcc;
+            state.accountBalance[key] = Number((safePrevAcc + remainingDebt).toFixed(2));
+          }
+          state.personMonthlyPaid[key][person] = true;
+        } else {
+          const list = state.personPartialPayments[key][person];
+          let revertTotal = 0;
+          state.personPartialPayments[key][person] = list.filter(p => {
+            if (p && p.fromHomeTick) {
+              if (p.addedToAccountBalance) {
+                revertTotal += parseFloat(p.amount) || 0;
+              }
+              return false;
+            }
+            return true;
+          });
+          if (revertTotal > 0.005) {
+            const curAcc = parseFloat(state.accountBalance[key]);
+            const safeCurAcc = isNaN(curAcc) ? 0 : curAcc;
+            const reverted = Number((safeCurAcc - revertTotal).toFixed(2));
+            if (Math.abs(reverted) < 0.005) {
+              delete state.accountBalance[key];
+            } else {
+              state.accountBalance[key] = reverted;
+            }
+          }
+          state.personMonthlyPaid[key][person] = false;
+        }
         saveState();
       });
       renderAll();
@@ -9215,6 +9270,9 @@
             } else {
               state.accountBalance[key] = reverted;
             }
+          }
+          if (target && target.fromHomeTick && state.personMonthlyPaid[key]) {
+            state.personMonthlyPaid[key][person] = false;
           }
           saveState();
         }
