@@ -826,6 +826,41 @@
       border-color: #ffffff;
     }
 
+    .whatsapp-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #25D366;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.24);
+      opacity: 1 !important;
+      filter: none !important;
+      transition: transform 0.14s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .whatsapp-icon-btn:hover {
+      background: #1ebe5d;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.3);
+    }
+
+    .whatsapp-icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    .whatsapp-icon-btn svg {
+      width: 19px;
+      height: 19px;
+      display: block;
+      fill: currentColor;
+    }
+
     .period-readonly-pill {
       display: none;
       align-items: center;
@@ -4378,6 +4413,9 @@
               <span class="hero-label" id="redHeroLabel">OCAK ABİM TAKSİT TOPLAMI</span>
               <span class="hero-badge" id="redHeroBadge"></span>
             </div>
+            <a class="whatsapp-icon-btn" id="redWhatsappBtn" href="#" onclick="return openPersonWhatsApp('red', this)" aria-label="WhatsApp" title="WhatsApp">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.87 9.87 0 0 1-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.87 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+            </a>
           </div>
           <div class="hero-amount" id="redHeroAmount">0,00 ₺</div>
           <div class="hero-footer">
@@ -4475,6 +4513,9 @@
               <span class="hero-label" id="blueHeroLabel">OCAK BABAM TAKSİT TOPLAMI</span>
               <span class="hero-badge" id="blueHeroBadge"></span>
             </div>
+            <a class="whatsapp-icon-btn" id="blueWhatsappBtn" href="#" onclick="return openPersonWhatsApp('blue', this)" aria-label="WhatsApp" title="WhatsApp">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.87 9.87 0 0 1-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.87 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+            </a>
           </div>
           <div class="hero-amount" id="blueHeroAmount">0,00 ₺</div>
           <div class="hero-footer">
@@ -8752,6 +8793,90 @@
       renderAll();
     }
 
+    const PERSON_WHATSAPP_NUMBERS = {
+      red: '905452699953',   // Abim (05452699953)
+      blue: '905457294063'   // Babam (05457294063)
+    };
+
+    function buildPersonWhatsAppMessage(person) {
+      const snap = getBudgetSnapshot();
+      const personName = getPersonName(person);
+      const monthName = MONTHS_TR[currentMonthIdx];
+      const list = person === 'red' ? snap.activeRedInst : snap.activeBlueInst;
+      const grossTotal = person === 'red' ? snap.redGrossTotal : snap.blueGrossTotal;
+      const partialPayments = person === 'red' ? snap.redPartialPayments : snap.bluePartialPayments;
+      const partialTotal = person === 'red' ? snap.redPartialTotal : snap.bluePartialTotal;
+      const remainingTotal = person === 'red' ? snap.redTotal : snap.blueTotal;
+      const isPaid = person === 'red' ? snap.redPaid : snap.bluePaid;
+
+      const lines = [];
+      lines.push(`*${monthName} ${currentYear} - ${personName} Hesap Dökümü*`);
+      lines.push('');
+
+      lines.push('*Taksit Bilgileri:*');
+      if (list.length === 0) {
+        lines.push('• Bu ay aktif taksit bulunmuyor.');
+      } else {
+        list.forEach(inst => {
+          const isCarryOver = inst.debtType === 'Devreden Borç';
+          const isLastInst = inst.prog && inst.prog.total > 0 && inst.prog.current === inst.prog.total;
+          let progText = '';
+          if (isCarryOver) {
+            progText = 'Devreden Borç';
+          } else if (inst.prog && inst.prog.total > 0) {
+            progText = `${inst.prog.current}/${inst.prog.total}${isLastInst ? ' Son Taksit' : ''}`;
+          }
+          const detailSuffix = progText ? ` (${progText})` : '';
+          lines.push(`• ${inst.title}${detailSuffix}: ${formatMoney(inst.amount)}`);
+        });
+      }
+      lines.push(`Toplam Taksit: *${formatMoney(grossTotal)}*`);
+      lines.push('');
+
+      lines.push('*Alınan Paralar:*');
+      if (partialPayments.length === 0) {
+        lines.push('• Alınan ödeme yok.');
+      } else {
+        partialPayments.forEach(p => {
+          lines.push(`• ${p.desc || 'Parçalı Ödeme'}: -${formatMoney(p.amount)}`);
+        });
+      }
+      lines.push(`Toplam Alınan: *${formatMoney(partialTotal)}*`);
+      lines.push('');
+
+      if (isPaid && remainingTotal <= 0.005) {
+        lines.push(`*Gönderilecek Tutar: ${formatMoney(0)} (Ödendi)*`);
+      } else {
+        lines.push(`*Gönderilecek Tutar: ${formatMoney(remainingTotal)}*`);
+      }
+
+      return lines.join('\n');
+    }
+
+    function getPersonWhatsAppUrl(person) {
+      const phone = PERSON_WHATSAPP_NUMBERS[person] || '';
+      const message = buildPersonWhatsAppMessage(person);
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+      if (isMobile) {
+        return `whatsapp://send?phone=${phone}&text=${encodeURIComponent(message)}`;
+      }
+      return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+    }
+
+    function openPersonWhatsApp(person, linkEl) {
+      const url = getPersonWhatsAppUrl(person);
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+      if (linkEl) {
+        linkEl.href = url;
+      }
+      if (isMobile) {
+        window.location.href = url;
+        return false;
+      }
+      window.open(url, '_blank', 'noopener,noreferrer');
+      return false;
+    }
+
     function getPersonName(person) {
       if (person === 'red') return state.customTabNames.red || 'Abim';
       return state.customTabNames.blue || 'Babam';
@@ -10591,6 +10716,11 @@
             </div>
           `).join('');
         }
+      }
+
+      const waBtn = document.getElementById(`${prefix}WhatsappBtn`);
+      if (waBtn) {
+        waBtn.href = getPersonWhatsAppUrl(person);
       }
 
       const heroBadge = document.getElementById(`${prefix}HeroBadge`);
